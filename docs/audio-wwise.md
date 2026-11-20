@@ -1,0 +1,397 @@
+# Wwise 사운드 관리 시스템
+
+> 대상 독자: 이 프로젝트에 새로 합류한 유니티 개발자.
+> Wwise를 처음 만져도 읽을 수 있게 썼다. **게임 코드를 짤 때는 Wwise를 몰라도 된다**는 것이 이 설계의 핵심이다.
+
+- 패키지: `com.kmj5515.audio` (코어) + `com.kmj5515.audio.wwise` (Wwise 구현)
+- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.0.0
+- Wwise SDK 2026.1.4 Build 9341 / Unity Integration 2026.1.4.4472
+
+---
+
+## 1. 왜 패키지가 두 개인가
+
+게임 코드가 Wwise API를 직접 부르면 이런 일이 생긴다.
+
+- Wwise 없이는 컴파일조차 안 된다 → 테스트를 돌릴 수 없다
+- 사운드 엔진을 바꾸려면 게임 코드를 전부 고쳐야 한다
+
+그래서 **인터페이스와 구현을 패키지 단위로 갈랐다.**
+
+```
+┌──────────────────────────────────────────┐
+│ 게임 코드 (Demo, AvatarDress, …)          │
+│   "Play_Footstep 틀어줘"                  │
+└───────────────┬──────────────────────────┘
+                │ IAudioService 만 본다
+                ▼
+┌──────────────────────────────────────────┐
+│ com.kmj5515.audio   (어셈블리: Audio)     │
+│   references: []  ← Wwise 참조가 0개      │
+│   인터페이스 + 존/발소리/볼륨 로직         │
+└───────────────┬──────────────────────────┘
+                │ 런타임에 구현체가 꽂힌다
+                ▼
+┌──────────────────────────────────────────┐
+│ com.kmj5515.audio.wwise (Audio.Wwise)    │
+│   AkUnitySoundEngine 호출은 여기에만      │
+└───────────────┬──────────────────────────┘
+                ▼
+        Wwise SDK + Addressables
+```
+
+**`AkUnitySoundEngine` 호출은 `Audio.Wwise` 어셈블리 안에만 존재한다.** 이 선을 넘지 않는 것이 규칙이다.
+
+실제로 데모 어셈블리를 보면 이 분리가 지켜진다:
+
+| 어셈블리 | Wwise 참조 |
+|---|---|
+| `Demo` (게임 런타임) | 없음. `Audio`만 참조 |
+| `Demo.Editor` (배치 도구) | 있음 |
+
+### `KMJ_WWISE` 조건부 컴파일
+
+`Audio.Wwise`에는 `defineConstraints: ["KMJ_WWISE"]`가 걸려 있고,
+`com.audiokinetic.wwise.addressables` 패키지가 설치돼 있을 때만 이 심볼이 정의된다.
+
+즉 **Wwise Addressables 패키지가 없으면 구현체 어셈블리가 통째로 컴파일되지 않는다.**
+코어는 멀쩡히 남으므로 게임 코드와 테스트는 계속 빌드된다.
+
+---
+
+## 2. 사운드를 재생하는 법
+
+### 참조는 전부 "문자열 이름"이다
+
+`AK.Wwise.Event` 같은 Wwise 타입이나 ScriptableObject를 쓰지 않는다.
+이벤트·스위치·스테이트·RTPC·Aux 버스·뱅크 모두 Wwise 프로젝트에 정의된 **이름 문자열**로 가리킨다.
+
+> 장단점이 분명하다. 코어가 Wwise를 몰라도 되는 대신, 이름 오타는 런타임 경고로만 드러난다.
+> (`AudioZoneProfile`에 "나중에 피커 드롭다운을 붙인다"는 주석이 있지만 아직 구현되지 않았다.)
+
+### `IAudioService` — 이것이 전부다
+
+```csharp
+AudioPlayback PostEvent(string eventName, GameObject emitter);
+void Stop(AudioPlayback playback, int fadeOutMs = 0);
+void StopAll(GameObject emitter);
+
+void SetSwitch(string group, string value, GameObject emitter);  // emitter 단위
+void SetState(string group, string value);                       // 전역
+void SetRtpc(string name, float value, GameObject emitter = null); // null이면 전역
+void SetAuxSend(string auxBusName, float level, GameObject emitter);
+```
+
+`PostEvent`가 돌려주는 `AudioPlayback`은 `uint Id`를 감싼 struct다.
+**실패해도 예외를 던지지 않는다.** `IsValid`(= `Id != 0`)로 확인한다.
+
+```csharp
+var pb = audio.PostEvent("Play_Amb_Village", gameObject);
+if (pb.IsValid)
+    audio.Stop(pb, fadeOutMs: 1000);
+```
+
+구현체가 챙기는 실무적인 것들:
+
+- emitter의 `AkGameObj` 등록은 Wwise 통합이 첫 호출 때 자동으로 한다
+- RTPC 실패 경고는 **같은 이름당 한 번만** 낸다 (매 프레임 로그가 도배되지 않게)
+- `SetAuxSend`의 레벨은 0~1로 clamp하고, 빈 이름을 넘기면 send를 전부 해제한다
+- **Wwise GameObject 하나당 Aux Send는 최대 4개**다
+
+---
+
+## 3. 사운드뱅크는 어드레서블로 로드한다
+
+이 시스템에서 가장 많은 코드가 들어간 부분이다. 4계층이다.
+
+```
+게임/존:  banks.Acquire("Amb_Village")   ← 문자열로 요청
+             │
+             ▼
+┌─────────────────────────────────────────────────┐
+│ SoundBankManager            [코어, Wwise 모름]   │
+│   참조 카운트 + 지연 언로드(기본 10초)            │
+└─────────────┬───────────────────────────────────┘
+              │ ISoundBankBackend
+              ▼
+┌─────────────────────────────────────────────────┐
+│ WwiseSoundBankBackend       [Wwise]             │
+│   LoadState 폴링, 언로드 예약 처리                │
+└─────────────┬───────────────────────────────────┘
+              │ 이름 → 에셋
+              ▼
+┌─────────────────────────────────────────────────┐
+│ WwiseBankRegistry (ScriptableObject)            │
+│   WwiseAddressableSoundBank 목록                 │
+└─────────────┬───────────────────────────────────┘
+              ▼
+        AkAddressableBankManager → Addressables
+```
+
+### `SoundBankManager` — AssetLoader와 같은 패턴
+
+[AssetLoader](asset-loader.md)의 지연 해제와 **똑같은 구조**다. 한쪽을 이해하면 다른 쪽도 이해된다.
+
+- 같은 뱅크는 한 번만 로드하고 참조 카운트만 올린다
+- 마지막 핸들을 놓으면 `UnloadDelaySeconds`(기본 10초) 뒤 `Tick()`에서 내린다
+- 유예 중에 다시 요청되면 재로드 없이 재사용한다
+- 시계를 `Func<float>`로 주입받아 테스트가 시간을 직접 움직인다
+
+```csharp
+using var handle = banks.Acquire("Amb_Village");  // 참조 획득
+// … 쓰는 동안 핸들을 살려 둔다 …
+// Dispose → 10초 뒤 실제 언로드
+```
+
+로드가 **즉시** 실패하면 예외를 던지고 등록하지 않는다.
+**비동기** 실패는 백엔드의 `LoadFailed` 이벤트로 항목을 제거해, 다음 `Acquire`가 재시도하게 한다.
+
+### `WwiseSoundBankBackend` — 까다로운 부분
+
+Wwise Addressables의 로드는 비동기인데 완료 콜백이 없어서 **`LoadState`를 폴링한다.**
+
+| LoadState | 처리 |
+|---|---|
+| `Loaded`, `WaitingForPrepareEvent` | 완료 |
+| `Loading`, `WaitingForInitBankToLoad` | 계속 대기 |
+| `LoadFailed`, `TimedOut`, `Unloaded` | 경고 + `LoadFailed` 이벤트 |
+
+두 가지 함정을 코드가 직접 처리한다:
+
+1. **로드 중에 언로드 요청이 오면** 바로 내리지 않고 `UnloadRequested`로 표시해 뒀다가 로드가 끝난 뒤 처리한다. (로드 중에 언로드하면 Wwise가 꼬인다.)
+2. **`UnloadBank`만 부르면 내려가지 않는다.** Wwise Addressables 패키지의 `UnloadBank`는 예약만 하므로, 뒤이어 `DoUnloadBank()`까지 불러야 실제로 내려간다.
+
+### `WwiseBankRegistry` — 이름을 에셋으로 바꾸는 표
+
+`WwiseAddressableSoundBank` 에셋 목록을 들고 있는 ScriptableObject다. 키는 에셋 이름.
+
+**Init 뱅크는 여기에 넣지 않는다.** Init은 Wwise 통합의 `InitBankHolder`가 직접 올린다.
+인스펙터의 "프로젝트의 뱅크 수집" 버튼이 프로젝트 전체에서 뱅크를 모으되 Init만 제외한다.
+
+### 이 프로젝트의 실제 구성
+
+| 어드레서블 그룹 | 내용 |
+|---|---|
+| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk` |
+| `WwiseData_Windows_InitBank` | `Init.bnk` |
+
+레지스트리 에셋: `Assets/LocalContent/Village/Demo/WwiseBankRegistry.asset` (뱅크 3개, Init 제외)
+
+---
+
+## 4. 오디오 존 — 장소에 따라 소리가 바뀐다
+
+마을에 들어가면 마을 앰비언스, 숲에 들어가면 숲 앰비언스와 리버브가 걸리는 기능이다.
+
+### 구성 요소
+
+| 타입 | 역할 |
+|---|---|
+| `AudioZone` | 로컬 공간 박스(`Bounds[]`) 여러 개 + `priority`. 활성 존을 정적 `Active` 리스트로 관리 |
+| `AudioZoneProfile` | 그 존이 내는 소리 정의 (ScriptableObject) |
+| `ZoneTracker` | 어느 존에 있는지 판정하고 전환을 수행하는 **순수 C# 로직** |
+| `AudioZoneListener` | `LateUpdate`에서 플레이어 위치를 tracker에 먹이는 MonoBehaviour |
+
+`ZoneTracker`가 MonoBehaviour가 아닌 덕분에 존 전환 규칙 19가지를 EditMode에서 전부 테스트한다.
+
+### 프로필에 들어가는 것
+
+```csharp
+string ambienceEvent;      // 앰비언스 이벤트 이름
+int    ambienceFadeOutMs;  // 기본 1000
+string reverbAuxBus;       // 리버브 Aux 버스 이름
+float  reverbSendLevel;
+string[] banks;            // 이 존에 필요한 뱅크
+```
+
+이 프로젝트의 세 프로필:
+
+| 프로필 | 앰비언스 | 리버브 | 뱅크 |
+|---|---|---|---|
+| `AZP_Village` | `Play_Amb_Village` | — | `Amb_Village` |
+| `AZP_Forest` | `Play_Amb_Forest` | `Reverb_Forest` (0.6) | `Amb_Forest` |
+| `AZP_CliffEcho` | — | `Reverb_Cliff` (1.0) | — |
+
+`AZP_CliffEcho`가 설계 의도를 잘 보여준다. 앰비언스 없이 리버브만 있어서,
+숲 존과 겹쳐 놓으면 **숲 소리는 그대로 두고 메아리만 더한다.**
+
+### 전환 규칙 (`ZoneTracker`)
+
+```
+앰비언스와 리버브를 각각 독립적으로 고른다
+   ↓
+우선순위 높은 쪽이 이긴다
+   ↓ 같으면
+부피가 작은 쪽이 이긴다   (작은 존이 큰 존 안에 박힌 구조를 위해)
+   ↓ 그래도 같으면
+현재 존을 유지한다        (경계에서 덜덜 떨리지 않게)
+```
+
+세부 동작:
+
+- 앰비언스는 **크로스페이드**한다. 단, 새 존이 같은 이벤트면 **끊지 않는다** (마을 존이 여러 개로 쪼개져 있어도 소리가 끊기지 않는다)
+- 뱅크는 **새 것을 먼저 Acquire하고 이전 것을 나중에 Release한다** — 두 존이 같은 뱅크를 쓰면 이동 중 언로드되지 않는다
+- **뱅크가 아직 안 올라왔으면 앰비언스를 보류**(`IsAmbiencePending`)했다가, 로드된 뒤의 Update에서 재생한다. 보류 중에 존을 벗어나면 재생하지 않는다
+
+---
+
+## 5. 발소리
+
+`FootstepAudio`. 기본값은 이벤트 `Play_Footstep`, 스위치 그룹 `Footstep_Surface`, 기본 재질 `Grass`, 뱅크 `Player`.
+
+```
+애니메이션 이벤트 OnFootstep
+      ↓
+FootstepEvents.sound.Play(발 위치)
+      ↓
+발 위에서 아래로 레이캐스트 (probeHeight 0.5, probeDistance 1.5)
+      ↓
+가장 가까운 FootstepSurface 를 찾는다 (부모의 것도 인식)
+      ↓
+재질이 바뀐 경우에만 SetSwitch → PostEvent
+```
+
+- 재질이 같으면 `SetSwitch`를 생략한다 (매 걸음 보내지 않는다)
+- **뱅크가 아직 로딩 중이면 그 걸음은 건너뛴다**
+- `FootstepSurface`가 없는 콜라이더는 무시한다
+
+존 리버브가 발소리에 걸리려면 **`AudioZoneListener`와 `FootstepAudio`가 같은 GameObject**에 있어야 한다.
+Wwise에서 Aux Send는 emitter 단위이기 때문이다. 배치 도구가 둘 다 플레이어 루트에 붙이는 이유다.
+
+---
+
+## 6. 볼륨 설정
+
+`VolumeSettings`. 채널 3개(`Master`, `Ambience`, `Sfx`), 값은 **0~100 정수**.
+
+```
+VolumeChannel.Master   → RTPC "Volume_Master"
+VolumeChannel.Ambience → RTPC "Volume_Ambience"
+VolumeChannel.Sfx      → RTPC "Volume_SFX"
+```
+
+- 저장은 `IVolumeStore`. 기본 구현 `PlayerPrefsVolumeStore`의 키는 `Audio.Volume.{채널}`
+- `Bind(IAudioService)` 시 전 채널 값을 한꺼번에 전송한다. **Bind 전에 바꾼 값도 그때 반영된다**
+- `Set`은 clamp → 저장 → 적용 → `Changed` 이벤트 순. 같은 값이면 아무것도 하지 않는다
+- 서비스가 없어도 값 저장과 UI는 동작한다 (일시정지 메뉴가 Wwise 없이도 열린다)
+
+일시정지 메뉴(`PauseMenu`)가 `IAudioClient`로 이걸 쓴다. UI 요소명은 `volume-master`, `volume-ambience`, `volume-sfx`.
+
+---
+
+## 7. 초기화 순서 — 누가 언제 켜지는가
+
+```
+[씬 로드]
+   │
+   ├─ WwiseGlobal (AkInitializer + InitBankHolder)
+   │     └ Wwise 엔진 초기화, Init 뱅크 로드   ← Wwise 통합의 몫
+   │
+   ├─ WwiseAudioBootstrap.Awake()   [DefaultExecutionOrder(-100)]
+   │     ├ new WwiseAudioService()
+   │     └ registry 가 있으면 WwiseSoundBankBackend + SoundBankManager 생성
+   │
+   ├─ WwiseAudioBootstrap.Start()
+   │     └ 씬의 모든 IAudioClient 를 찾아 Initialize(service, banks)
+   │          (비활성 오브젝트도 포함)
+   │
+   ├─ 매 프레임 Update()
+   │     └ backend.Tick()  →  banks.Tick()
+   │          로드 완료 감시 + 지연 언로드
+   │
+   └─ OnDestroy()
+         └ banks.Dispose() (전부 언로드) + service.Dispose()
+```
+
+### `IAudioClient` 규약
+
+```csharp
+public interface IAudioClient
+{
+    void Initialize(IAudioService service, SoundBankManager banks);
+}
+```
+
+**`Initialize` 전에는 아무 소리도 내지 않아야 한다.**
+
+`Initialize`는 bootstrap의 `Start`에서 불린다. 따라서 **각 컴포넌트의 `Awake`/`OnEnable` 시점에는 아직 서비스가 없다.**
+`DefaultExecutionOrder(-100)`이 보장하는 것은 bootstrap이 먼저 돈다는 것뿐이다.
+
+현재 구현체: `AudioZoneListener`, `FootstepAudio`, `PauseMenu`.
+
+> `Start` 이후에 생성된 오브젝트는 자동으로 연결되지 않는다. `bootstrap.Initialize(client)`를 직접 불러야 한다.
+
+레지스트리가 없으면 bootstrap이 경고를 내고 `banks`는 null이 된다. **이벤트 재생만 동작하고 뱅크 관리는 죽는다.**
+
+---
+
+## 8. 씬에 배치하기
+
+메뉴: `Tools/Demo/마을 데모 오디오 배치`
+
+**멱등하다** — 이미 있는 것은 건드리지 않으므로 몇 번 눌러도 안전하다.
+
+하는 일:
+
+1. `WwiseBankRegistry` 확보 (없으면 생성, 매번 뱅크 재수집)
+2. `WwiseGlobal` 루트 — `AkInitializer` + `InitBankHolder`
+   - `InitBank` 참조가 비어 있으면 찾아서 직렬화한다. **에디터에서는 자동으로 찾지만 빌드에는 직렬화된 참조가 필요하다**
+3. `Audio` 루트 — `WwiseAudioBootstrap`에 레지스트리 연결
+4. `MainCamera` 태그 카메라에 `AkAudioListener` (`isDefaultListener = true`)
+5. 플레이어 루트에 `AudioZoneListener` + `FootstepAudio`
+6. 플레이어 하위의 모든 `FootstepEvents.Sound`를 연결
+7. 지형 재질 — `Ground` → `Grass`, `RoadBed` → `MeshCollider` + `Dirt`
+
+"마을 데모 맵 생성"과 "마을 데모 플레이어 배치"도 내부적으로 이 단계를 호출한다.
+
+---
+
+## 9. 테스트
+
+### 코어 — EditMode 51개, Wwise 없이 돈다
+
+| 파일 | 개수 | 검증 |
+|---|---|---|
+| `ZoneTrackerTests` | 19 | 존 전환 규칙 전부 |
+| `SoundBankManagerTests` | 11 | 참조 카운트, 지연 언로드, 실패 처리 |
+| `FootstepAudioTests` | 11 | 레이캐스트 판정, 스위치 생략, 뱅크 대기 |
+| `VolumeSettingsTests` | 8 | clamp, 저장, Bind 타이밍 |
+| `AudioZoneDebugDrawTests` | 2 | |
+
+`FakeAudioService`, `FakeSoundBankBackend`, `MemoryVolumeStore`를 끼워 Wwise 없이 전부 검증한다.
+
+### Wwise — PlayMode 통합 테스트 4개
+
+실제 엔진과 실제 뱅크로 돈다. 귀로 확인할 수는 없으니 **엔진이 요청을 받아들였는지**를 본다.
+이벤트·뱅크 이름은 `HelloWorld_WwiseProject`와 일치해야 한다.
+
+| 테스트 | 확인 |
+|---|---|
+| `Registry_HasProjectBanks` | 뱅크 3개가 있고 Init은 없다 |
+| `ZoneEnter_WaitsForBank_PlaysAmbience_AndUnloadsAfterExit` | 보류 → 로드 → 재생 → 퇴장 후 언로드 전 과정 |
+| `Footstep_SwitchAndAuxSend_PostsEvent` | 스위치 + Aux Send + 이벤트 |
+| `UnknownBank_ThrowsWithoutTouchingEngine` | 모르는 뱅크는 엔진을 건드리지 않고 예외 |
+
+---
+
+## 10. 자주 하는 실수
+
+| 증상 | 원인 |
+|---|---|
+| 아무 소리도 안 난다 | `WwiseAudioBootstrap`이 씬에 없거나 `bankRegistry`가 비었다 |
+| 뱅크가 안 내려간다 | `Update`에서 `Tick()`이 안 돌고 있다 (bootstrap이 비활성) |
+| `Awake`에서 소리를 냈는데 무시된다 | `Initialize`는 `Start`에 온다. `IAudioClient`를 구현해서 거기서 시작하라 |
+| 존 리버브가 발소리에 안 걸린다 | `AudioZoneListener`와 `FootstepAudio`가 다른 GameObject에 있다 |
+| 이름을 고쳤는데 조용하다 | Wwise 프로젝트 이름과 불일치. 콘솔 경고를 확인하라 (RTPC는 한 번만 경고한다) |
+| 동적 생성한 오브젝트가 소리를 안 낸다 | `Start` 이후 생성분은 `bootstrap.Initialize(client)`를 직접 불러야 한다 |
+| 빌드에서만 Init 뱅크가 없다 | `InitBankHolder.InitBank` 직렬화 참조가 비었다. 배치 메뉴를 다시 돌려라 |
+| `Audio.Wwise`가 통째로 사라졌다 | `com.audiokinetic.wwise.addressables`가 빠져서 `KMJ_WWISE`가 정의되지 않았다 |
+
+---
+
+## 부록: 미해결 / 확인 필요
+
+- `Assets/Wwise/Resources/WwiseRuntimeSettings.json`의 `LoadBanksAsynchronously`가 작업 트리에서 `true → false`로 바뀐 채 커밋되지 않았다. 이 플래그는 Wwise 기본 뱅크 로더용이라 Addressables 경로에 영향을 주는지 확인되지 않았다.
+- `AudioZoneProfile`의 이름 피커 드롭다운은 주석만 있고 미구현이다.
+- `AudioZoneProfile`이 맵의 `AudioZone` 컴포넌트로 베이크되는 경로는 MapTool(`MapData`) 쪽이다 — [maptool.md](maptool.md) 참고.
+- `GamePause`는 `timeScale = 0`이어도 Wwise 소리가 계속 난다는 주석만 있고, 이를 처리하는 코드는 확인되지 않았다.
