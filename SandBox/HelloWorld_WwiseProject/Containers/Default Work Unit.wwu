@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{70156304-5F90-4865-9FBD-0BCFB9483B47}" SchemaVersion="139">
+	<Containers>
+		<WorkUnit Name="Default Work Unit" ID="{70156304-5F90-4865-9FBD-0BCFB9483B47}" PersistMode="Standalone">
+			<ChildrenList>
+				<Sound Name="Amb_Village" ID="{C8F062A0-8BAD-4E45-A74F-322A5ACCF27A}" ShortID="691883164">
+					<PropertyList>
+						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-6</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Vorbis Quality Medium" ID="{01D20CF3-9A4C-4EEE-AE3E-2942B47543E9}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<AudioFileSource Name="Amb_Village" ID="{186F0AC7-4EF3-48AD-B655-2AF76B8A46EB}">
+							<Language>SFX</Language>
+							<AudioFile>Amb_Village.wav</AudioFile>
+							<MediaIDList>
+								<MediaID ID="192273270"/>
+							</MediaIDList>
+						</AudioFileSource>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="Amb_Village" ID="{186F0AC7-4EF3-48AD-B655-2AF76B8A46EB}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+				<Sound Name="Amb_Forest" ID="{E86A388B-CE71-46D1-8678-59F360F46690}" ShortID="384754241">
+					<PropertyList>
+						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-6</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Vorbis Quality Medium" ID="{01D20CF3-9A4C-4EEE-AE3E-2942B47543E9}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<AudioFileSource Name="Amb_Forest" ID="{D64B5353-10C8-43CA-9B64-2161B97B31A5}">
+							<Language>SFX</Language>
+							<AudioFile>Amb_Forest.wav</AudioFile>
+							<MediaIDList>
+								<MediaID ID="698300835"/>
+							</MediaIDList>
+						</AudioFileSource>
+					</ChildrenList>
+					<ActiveSourceList>
+						<ActiveSource Name="Amb_Forest" ID="{D64B5353-10C8-43CA-9B64-2161B97B31A5}" Platform="Linked"/>
+					</ActiveSourceList>
+				</Sound>
+				<SwitchContainer Name="Footstep" ID="{3042AFF0-6A4F-4D50-9BF8-007A58C1ACBF}" ShortID="551118881">
+					<PropertyList>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-3</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+						</Reference>
+						<Reference Name="DefaultSwitchOrState">
+							<ObjectRef Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}" WorkUnitID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+						<Reference Name="SwitchGroupOrStateGroup">
+							<ObjectRef Name="Footstep_Surface" ID="{3F408FA3-2055-40BD-A54D-DDB283D37BFD}" WorkUnitID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}" ShortID="917443546">
+							<PropertyList>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Footstep_Grass_01" ID="{3B8CBEFD-F1AD-474F-9893-484876DC87AC}" ShortID="161754530">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Grass_01" ID="{D936B734-F960-45AE-A7F8-175815D3BB28}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Grass_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="482812089"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Grass_01" ID="{D936B734-F960-45AE-A7F8-175815D3BB28}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Grass_02" ID="{CCF6751C-C9C9-4345-B5E9-939583B6B1F0}" ShortID="777083866">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Grass_02" ID="{98FC6086-11A0-4C68-BA76-F9AFBAEA61A1}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Grass_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="560938880"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Grass_02" ID="{98FC6086-11A0-4C68-BA76-F9AFBAEA61A1}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Grass_03" ID="{34BDF020-75F1-4493-98BC-99D1D15D7B04}" ShortID="89906732">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Grass_03" ID="{24C741A1-79C1-4EE9-A44B-EE3401546376}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Grass_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="456364603"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Grass_03" ID="{24C741A1-79C1-4EE9-A44B-EE3401546376}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+						<RandomSequenceContainer Name="Footstep_Dirt" ID="{91480325-85D8-4CC9-9741-4176ED7D5174}" ShortID="97474304">
+							<PropertyList>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Footstep_Dirt_01" ID="{D3AAFDA6-ECF7-453D-9786-063D815D1912}" ShortID="820554859">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Dirt_01" ID="{451E7562-EEBF-49A4-AAAA-32A6E5C4AA86}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Dirt_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="557524287"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Dirt_01" ID="{451E7562-EEBF-49A4-AAAA-32A6E5C4AA86}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Dirt_02" ID="{0B4D268B-8701-43FD-95ED-C28CCA213FE1}" ShortID="138747852">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Dirt_02" ID="{FE51671D-85B8-4EE4-BEE8-01F14C3B0315}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Dirt_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="738267005"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Dirt_02" ID="{FE51671D-85B8-4EE4-BEE8-01F14C3B0315}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Dirt_03" ID="{F08E8058-819E-4D45-892F-97D3ABCAC006}" ShortID="522827649">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Dirt_03" ID="{D91F74F8-4EB9-4693-800E-166CDEFB36CB}">
+											<Language>SFX</Language>
+											<AudioFile>Footstep_Dirt_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="443812392"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Dirt_03" ID="{D91F74F8-4EB9-4693-800E-166CDEFB36CB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</RandomSequenceContainer>
+					</ChildrenList>
+					<GroupingInfo>
+						<GroupingBehaviorList>
+							<GroupingBehavior>
+								<ItemRef Name="Footstep_Dirt" ID="{91480325-85D8-4CC9-9741-4176ED7D5174}"/>
+							</GroupingBehavior>
+							<GroupingBehavior>
+								<ItemRef Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}"/>
+							</GroupingBehavior>
+						</GroupingBehaviorList>
+						<GroupingList>
+							<Grouping>
+								<SwitchRef Name="Dirt" ID="{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"/>
+								<ItemList>
+									<ItemRef Name="Footstep_Dirt" ID="{91480325-85D8-4CC9-9741-4176ED7D5174}"/>
+								</ItemList>
+							</Grouping>
+							<Grouping>
+								<SwitchRef Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}"/>
+								<ItemList>
+									<ItemRef Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}"/>
+								</ItemList>
+							</Grouping>
+						</GroupingList>
+					</GroupingInfo>
+				</SwitchContainer>
+			</ChildrenList>
+		</WorkUnit>
+	</Containers>
+</WwiseDocument>

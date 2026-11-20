@@ -1,0 +1,350 @@
+/* 커스터마이징 화면. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
+   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. */
+:root {
+    --dc-panel-bg: rgba(24, 26, 34, 0.92);
+    --dc-surface: rgb(42, 45, 58);
+    --dc-surface-hover: rgb(58, 62, 80);
+    --dc-accent: rgb(255, 196, 72);
+    --dc-text: rgb(240, 240, 245);
+    --dc-text-dim: rgb(160, 164, 180);
+    --dc-danger: rgb(220, 80, 80);
+    --dc-radius: 12px;
+}
+
+.dc-root {
+    flex-grow: 1;
+    color: var(--dc-text);
+    font-size: 22px;
+}
+
+.dc-screen {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+
+.dc-preview {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+}
+
+/* ── 왼쪽 패널 ── */
+.dc-panel {
+    position: absolute;
+    left: 24px; top: 24px; bottom: 24px;
+    width: 46%;
+    background-color: var(--dc-panel-bg);
+    border-radius: var(--dc-radius);
+    padding: 16px;
+}
+
+.dc-topbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.dc-group-toggle {
+    flex-direction: row;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.dc-group-button {
+    min-width: 170px;
+    height: 52px;
+    margin: 0 4px;
+    border-radius: 26px;
+    border-width: 0;
+    background-color: var(--dc-surface);
+    color: var(--dc-text-dim);
+    font-size: 22px;
+}
+
+.dc-group-button.dc-selected {
+    background-color: var(--dc-accent);
+    color: rgb(30, 30, 30);
+    -unity-font-style: bold;
+}
+
+.dc-body {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.dc-tabs {
+    width: 150px;
+    margin-right: 12px;
+}
+
+.dc-tab {
+    height: 96px;
+    margin-bottom: 8px;
+    border-radius: var(--dc-radius);
+    border-width: 0;
+    background-color: var(--dc-surface);
+    color: var(--dc-text-dim);
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+}
+
+.dc-tab:hover { background-color: var(--dc-surface-hover); }
+
+.dc-tab.dc-selected {
+    background-color: var(--dc-accent);
+    color: rgb(30, 30, 30);
+    -unity-font-style: bold;
+}
+
+.dc-tab-icon {
+    width: 48px;
+    height: 48px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.dc-content {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dc-slot-title {
+    font-size: 28px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.dc-grid-host {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 200px;
+}
+
+.dc-grid-host .unity-list-view {
+    flex-grow: 1;
+}
+
+/* 그리드 한 줄 = 셀 여러 개 */
+.dc-grid-row {
+    flex-direction: row;
+    height: 100%;
+}
+
+.dc-cell {
+    margin: 4px;
+    border-radius: var(--dc-radius);
+    background-color: var(--dc-surface);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dc-cell:hover { background-color: var(--dc-surface-hover); }
+
+.dc-cell.dc-selected { border-color: var(--dc-accent); }
+
+.dc-cell.dc-empty { visibility: hidden; }
+
+.dc-cell-icon {
+    position: absolute;
+    left: 6px; top: 6px; right: 6px; bottom: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.dc-cell-name {
+    font-size: 16px;
+    color: var(--dc-text-dim);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.dc-cell-badge {
+    position: absolute;
+    right: 6px; bottom: 4px;
+    font-size: 16px;
+    display: none;
+}
+
+.dc-cell.dc-loading .dc-cell-badge { display: flex; color: var(--dc-accent); }
+.dc-cell.dc-failed .dc-cell-badge { display: flex; color: var(--dc-danger); }
+.dc-cell.dc-failed { border-color: var(--dc-danger); }
+
+/* ── 색·외형 옵션 ── */
+.dc-options {
+    flex-shrink: 0;
+    max-height: 40%;
+    margin-top: 8px;
+}
+
+.dc-option-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.dc-option-label {
+    width: 120px;
+    color: var(--dc-text-dim);
+}
+
+.dc-swatches {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dc-swatch {
+    width: 40px;
+    height: 40px;
+    margin: 3px;
+    border-radius: 20px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.dc-swatch.dc-selected {
+    border-color: rgb(255, 255, 255);
+    border-width: 4px;
+}
+
+.dc-small-button {
+    height: 40px;
+    min-width: 72px;
+    margin-left: 8px;
+}
+
+.dc-option-row .unity-slider {
+    flex-grow: 1;
+    margin-right: 8px;
+}
+
+.dc-options-hint {
+    color: var(--dc-text-dim);
+    font-size: 18px;
+}
+
+/* ── 아래 바 ── */
+.dc-bottombar {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.dc-status {
+    flex-grow: 1;
+    color: var(--dc-text-dim);
+    font-size: 18px;
+    -unity-text-align: middle-right;
+}
+
+/* ── 공통 버튼 ── */
+.dc-button {
+    height: 52px;
+    min-width: 120px;
+    padding: 0 18px;
+    border-radius: 26px;
+    border-width: 0;
+    background-color: var(--dc-surface);
+    color: var(--dc-text);
+    font-size: 22px;
+}
+
+.dc-button:hover { background-color: var(--dc-surface-hover); }
+.dc-button:disabled { opacity: 0.4; }
+
+.dc-primary {
+    background-color: var(--dc-accent);
+    color: rgb(30, 30, 30);
+    -unity-font-style: bold;
+}
+
+.dc-primary:hover { background-color: rgb(255, 214, 120); }
+
+.dc-danger { background-color: var(--dc-danger); }
+
+/* ── 오른쪽 위 완료, 힌트 ── */
+.dc-finish-bar {
+    position: absolute;
+    top: 24px; right: 24px;
+}
+
+.dc-finish-bar .dc-button {
+    min-width: 180px;
+    height: 64px;
+    border-radius: 32px;
+    font-size: 26px;
+}
+
+.dc-hint {
+    position: absolute;
+    right: 24px; bottom: 24px;
+    color: var(--dc-text-dim);
+    font-size: 18px;
+}
+
+/* ── 오버레이 ── */
+.dc-overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.dc-overlay.dc-visible { display: flex; }
+
+.dc-busy-label {
+    font-size: 30px;
+    -unity-font-style: bold;
+}
+
+.dc-dialog {
+    width: 640px;
+    padding: 32px;
+    border-radius: var(--dc-radius);
+    background-color: var(--dc-panel-bg);
+}
+
+.dc-dialog-title {
+    font-size: 28px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.dc-dialog-body {
+    color: var(--dc-text-dim);
+    margin-bottom: 24px;
+}
+
+.dc-dialog-buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.dc-dialog-buttons .dc-button { margin-left: 12px; }
+
+/* 닫혀 있을 때만 보이는 다시 열기 버튼 */
+.dc-open-button {
+    position: absolute;
+    right: 24px; bottom: 24px;
+    min-width: 200px;
+    height: 64px;
+    border-radius: 32px;
+    font-size: 26px;
+}
+
+/* ListView 기본 호버·선택 배경을 끈다(선택 표시는 셀이 직접 한다). */
+.dc-grid-host .unity-collection-view__item,
+.dc-grid-host .unity-collection-view__item:hover,
+.dc-grid-host .unity-collection-view__item:checked,
+.dc-grid-host .unity-collection-view__item--selected {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.dc-grid-host .unity-scroll-view,
+.dc-options .unity-scroll-view__content-container {
+    background-color: rgba(0, 0, 0, 0);
+}

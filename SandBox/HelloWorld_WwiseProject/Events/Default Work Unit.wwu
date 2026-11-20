@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" SchemaVersion="139">
+	<Events>
+		<WorkUnit Name="Default Work Unit" ID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_Amb_Village" ID="{987BF102-35FA-4565-B980-0C8AF1254225}">
+					<ChildrenList>
+						<Action Name="" ID="{FBE89935-8863-4C3A-9236-66A54336734B}" ShortID="34969791">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Amb_Village" ID="{C8F062A0-8BAD-4E45-A74F-322A5ACCF27A}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Amb_Forest" ID="{35D3B2A9-90BA-4711-8597-1B8030BF951F}">
+					<ChildrenList>
+						<Action Name="" ID="{952B3809-796B-4DCE-ABDC-47133082A581}" ShortID="101270836">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Amb_Forest" ID="{E86A388B-CE71-46D1-8678-59F360F46690}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Footstep" ID="{55A2D51B-FB32-4682-B88D-D0273CF995B8}">
+					<ChildrenList>
+						<Action Name="" ID="{4C285842-E921-4E2D-B24E-CB22E470B1D5}" ShortID="513958303">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Footstep" ID="{3042AFF0-6A4F-4D50-9BF8-007A58C1ACBF}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

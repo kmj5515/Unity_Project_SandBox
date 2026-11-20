@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}" SchemaVersion="139">
+	<Switches>
+		<WorkUnit Name="Default Work Unit" ID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}" PersistMode="Standalone">
+			<ChildrenList>
+				<SwitchGroup Name="Footstep_Surface" ID="{3F408FA3-2055-40BD-A54D-DDB283D37BFD}">
+					<ChildrenList>
+						<Switch Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}"/>
+						<Switch Name="Dirt" ID="{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"/>
+					</ChildrenList>
+				</SwitchGroup>
+			</ChildrenList>
+		</WorkUnit>
+	</Switches>
+</WwiseDocument>

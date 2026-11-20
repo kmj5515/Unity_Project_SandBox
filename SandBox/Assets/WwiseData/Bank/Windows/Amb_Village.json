@@ -1,0 +1,45 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "2699383670",
+    "Type": "User",
+    "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
+    "Language": "SFX",
+    "Hash": "{80CE7BF7-6178-D6D4-344F-2D13DCD99140}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
+    "ShortName": "Amb_Village",
+    "Path": "Amb_Village.bnk",
+    "Media": [
+     {
+      "Id": "192273270",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Amb_Village.wav",
+      "CachePath": "9B/{9B31C988-E34F-C05A-03FE-69353354D2F3}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3131519631",
+      "Name": "Play_Amb_Village",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Village",
+      "GUID": "{987BF102-35FA-4565-B980-0C8AF1254225}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "192273270"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{4D796E66-920D-8327-4449-8DE5FDCF92D4}"
+ }
+}

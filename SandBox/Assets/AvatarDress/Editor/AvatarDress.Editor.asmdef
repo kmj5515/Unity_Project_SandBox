@@ -1,0 +1,24 @@
+{
+    "name": "AvatarDress.Editor",
+    "rootNamespace": "AvatarDress.Editor",
+    "references": [
+        "AvatarDress",
+        "AvatarDress.Demo",
+        "AvatarDress.UI",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.RenderPipelines.Core.Editor",
+        "Unity.RenderPipelines.Universal.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

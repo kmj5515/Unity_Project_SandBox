@@ -1,0 +1,388 @@
+/* 날씨 관리자 화면. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
+   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. */
+:root {
+    --wa-panel-bg: rgba(18, 21, 30, 0.88);
+    --wa-surface: rgba(255, 255, 255, 0.06);
+    --wa-surface-hover: rgba(255, 255, 255, 0.12);
+    --wa-border: rgba(255, 255, 255, 0.08);
+    --wa-accent: rgb(110, 190, 255);
+    --wa-warm: rgb(255, 205, 90);
+    --wa-text: rgb(238, 240, 246);
+    --wa-text-dim: rgb(150, 156, 175);
+    --wa-warn: rgb(255, 140, 120);
+    --wa-radius: 12px;
+}
+
+.wa-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--wa-text);
+    font-size: 20px;
+}
+
+/* ── 열기 버튼 ── */
+.wa-open {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    padding: 10px 18px;
+    margin: 0;
+    border-width: 1px;
+    border-color: var(--wa-border);
+    border-radius: 20px;
+    background-color: var(--wa-panel-bg);
+    color: var(--wa-text-dim);
+    font-size: 17px;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+.wa-open:hover {
+    color: var(--wa-text);
+    background-color: rgba(40, 46, 62, 0.95);
+}
+.wa-open--hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ── 패널 ── */
+.wa-panel {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    bottom: 24px;
+    width: 470px;
+    padding: 18px 18px 8px 18px;
+    border-width: 1px;
+    border-color: var(--wa-border);
+    border-radius: 18px;
+    background-color: var(--wa-panel-bg);
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out-cubic;
+}
+.wa-panel--hidden {
+    opacity: 0;
+    translate: -40px 0;
+    visibility: hidden;
+}
+
+.wa-header {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+.wa-header__titles {
+    flex-grow: 1;
+}
+.wa-title {
+    font-size: 26px;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+.wa-summary {
+    font-size: 18px;
+    color: var(--wa-text-dim);
+    padding: 0;
+    margin: 2px 0 0 0;
+}
+.wa-close {
+    margin: 0;
+    padding: 6px 12px;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: var(--wa-surface);
+    color: var(--wa-text-dim);
+    font-size: 15px;
+}
+.wa-close:hover {
+    background-color: var(--wa-surface-hover);
+    color: var(--wa-text);
+}
+
+.wa-body {
+    flex-grow: 1;
+}
+
+.wa-section {
+    font-size: 15px;
+    color: var(--wa-text-dim);
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    margin: 14px 0 6px 2px;
+    padding: 0;
+}
+.wa-section-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.wa-clock {
+    font-size: 30px;
+    -unity-font-style: bold;
+    margin: 0 2px 0 0;
+    padding: 0;
+}
+
+/* ── 카드(계절·날씨) ── */
+.wa-cards {
+    flex-direction: row;
+    justify-content: space-between;
+}
+.wa-card {
+    width: 24%;
+    height: 92px;
+    margin: 0;
+    padding: 8px 0 6px 0;
+    align-items: center;
+    justify-content: space-between;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: var(--wa-radius);
+    background-color: var(--wa-surface);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.15s;
+}
+.wa-card:hover {
+    background-color: var(--wa-surface-hover);
+}
+.wa-card:active {
+    scale: 0.96 0.96;
+}
+.wa-card.wa-selected {
+    border-color: var(--wa-accent);
+    background-color: rgba(110, 190, 255, 0.16);
+}
+.wa-card__label {
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+}
+.wa-card.wa-selected .wa-card__label {
+    -unity-font-style: bold;
+}
+
+.wa-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.wa-swatch {
+    width: 40px;
+    height: 40px;
+    margin-top: 3px;
+    border-radius: 20px;
+}
+.wa-swatch--spring { background-color: rgb(255, 170, 200); }
+.wa-swatch--summer { background-color: rgb(90, 200, 120); }
+.wa-swatch--autumn { background-color: rgb(235, 130, 60); }
+.wa-swatch--winter { background-color: rgb(200, 225, 255); }
+
+/* ── 시간 막대 ── */
+.wa-timebar-host {
+    margin-top: 2px;
+}
+.wa-timebar {
+    height: 40px;
+    justify-content: center;
+}
+.wa-timebar__track {
+    height: 22px;
+    margin: 0 14px;
+    border-radius: 11px;
+    overflow: hidden;
+}
+.wa-timebar__knob {
+    position: absolute;
+    top: 6px;
+    width: 28px;
+    height: 28px;
+    translate: -14px 0;
+    border-radius: 14px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.9);
+}
+.wa-timebar__knob.wa-sun {
+    background-color: var(--wa-warm);
+}
+.wa-timebar__knob.wa-moon {
+    background-color: rgb(205, 215, 245);
+    border-color: rgb(90, 100, 140);
+}
+
+.wa-ticks {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 0 2px;
+}
+.wa-ticks > Label {
+    font-size: 13px;
+    color: var(--wa-text-dim);
+    padding: 0;
+    margin: 0;
+    width: 24px;
+    -unity-text-align: middle-center;
+}
+
+/* ── 분절 버튼(시간 흐름) ── */
+.wa-segments {
+    flex-direction: row;
+    margin-top: 10px;
+    padding: 3px;
+    border-radius: 10px;
+    background-color: var(--wa-surface);
+}
+.wa-segment {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0;
+    padding: 7px 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--wa-text-dim);
+    font-size: 16px;
+}
+.wa-segment:hover {
+    color: var(--wa-text);
+}
+.wa-segment.wa-selected {
+    background-color: var(--wa-accent);
+    color: rgb(15, 25, 40);
+    -unity-font-style: bold;
+}
+
+/* ── 번개 ── */
+.wa-lightning-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 14px;
+}
+.wa-button {
+    margin: 0;
+    padding: 9px 18px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--wa-surface);
+    color: var(--wa-text);
+    font-size: 17px;
+}
+.wa-button--accent {
+    background-color: rgba(255, 205, 90, 0.18);
+    color: var(--wa-warm);
+    -unity-font-style: bold;
+}
+.wa-button--accent:hover {
+    background-color: rgba(255, 205, 90, 0.3);
+}
+.wa-toast {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 0 0 12px;
+    padding: 0;
+    font-size: 15px;
+    color: var(--wa-warm);
+    white-space: normal;
+    transition-property: opacity, color;
+    transition-duration: 0.25s;
+}
+.wa-toast--arrived {
+    color: var(--wa-text-dim);
+}
+.wa-toast--hidden {
+    opacity: 0;
+}
+
+/* ── 값 막대 ── */
+.wa-meters {
+    margin-top: 2px;
+}
+.wa-meter {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+.wa-meter__name {
+    width: 92px;
+    font-size: 16px;
+    color: var(--wa-text-dim);
+    padding: 0;
+    margin: 0;
+}
+.wa-meter__track {
+    flex-grow: 1;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.wa-meter__fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: var(--wa-accent);
+}
+.wa-meter__value {
+    width: 54px;
+    font-size: 16px;
+    -unity-text-align: middle-right;
+    padding: 0;
+    margin: 0;
+}
+
+.wa-meter--rtpc .wa-meter__name {
+    width: 160px;
+    font-size: 14px;
+}
+.wa-meter--rtpc .wa-meter__fill {
+    background-color: var(--wa-warm);
+}
+.wa-meter.wa-sent {
+    background-color: rgba(255, 205, 90, 0.18);
+    transition-duration: 0s;
+}
+
+/* ── 사운드 ── */
+.wa-foldout {
+    margin-top: 14px;
+}
+.wa-foldout > Toggle {
+    margin: 0;
+}
+.wa-foldout > Toggle Label {
+    font-size: 15px;
+    color: var(--wa-text-dim);
+    -unity-font-style: bold;
+}
+.wa-foldout #unity-content {
+    margin-left: 0;
+}
+.wa-status {
+    font-size: 15px;
+    color: var(--wa-text-dim);
+    white-space: normal;
+    margin: 4px 2px 6px 2px;
+    padding: 0;
+}
+.wa-status.wa-warn {
+    color: var(--wa-warn);
+}
+.wa-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+.wa-chip {
+    margin: 0 6px 6px 0;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: rgba(110, 190, 255, 0.14);
+    color: var(--wa-accent);
+    font-size: 14px;
+}

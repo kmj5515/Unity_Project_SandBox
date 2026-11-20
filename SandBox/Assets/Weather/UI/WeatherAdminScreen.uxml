@@ -1,0 +1,58 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="WeatherAdminScreen.uss" />
+    <ui:VisualElement name="root" class="wa-root" picking-mode="Ignore">
+        <!-- 닫혀 있을 때 왼쪽 아래 작은 버튼 -->
+        <ui:Button name="open-button" text="날씨 관리자  ·  F2" class="wa-open" />
+
+        <ui:VisualElement name="panel" class="wa-panel">
+            <ui:VisualElement class="wa-header">
+                <ui:VisualElement class="wa-header__titles">
+                    <ui:Label text="날씨 관리자" class="wa-title" />
+                    <ui:Label name="summary" text="봄 · 맑음 · 10:00" class="wa-summary" />
+                </ui:VisualElement>
+                <ui:Button name="close-button" text="닫기  F2" class="wa-close" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="body" class="wa-body" horizontal-scroller-visibility="Hidden">
+                <ui:Label text="계절" class="wa-section" />
+                <ui:VisualElement name="season-cards" class="wa-cards" />
+
+                <ui:Label text="날씨" class="wa-section" />
+                <ui:VisualElement name="weather-cards" class="wa-cards" />
+
+                <ui:VisualElement class="wa-section-row">
+                    <ui:Label text="시간" class="wa-section" />
+                    <ui:Label name="clock" text="10:00" class="wa-clock" />
+                </ui:VisualElement>
+                <ui:VisualElement name="time-bar-host" class="wa-timebar-host" />
+                <ui:VisualElement class="wa-ticks" picking-mode="Ignore">
+                    <ui:Label text="0" />
+                    <ui:Label text="6" />
+                    <ui:Label text="12" />
+                    <ui:Label text="18" />
+                    <ui:Label text="24" />
+                </ui:VisualElement>
+                <ui:VisualElement name="speed-buttons" class="wa-segments" />
+
+                <ui:VisualElement class="wa-lightning-row">
+                    <ui:Button name="lightning-button" text="번개 치기" class="wa-button wa-button--accent" />
+                    <ui:Label name="lightning-toast" class="wa-toast wa-toast--hidden" />
+                </ui:VisualElement>
+
+                <ui:Label text="디버그 표시" class="wa-section" />
+                <ui:VisualElement class="wa-segments">
+                    <ui:Button name="zones-button" text="사운드 존 영역 보기" class="wa-segment" />
+                </ui:VisualElement>
+
+                <ui:Label text="날씨 값" class="wa-section" />
+                <ui:VisualElement name="meters" class="wa-meters" />
+
+                <ui:Foldout name="sound" text="사운드 · Wwise 전송" value="true" class="wa-foldout">
+                    <ui:Label name="sound-status" class="wa-status" />
+                    <ui:VisualElement name="sound-states" class="wa-chips" />
+                    <ui:VisualElement name="sound-rtpcs" class="wa-meters" />
+                </ui:Foldout>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

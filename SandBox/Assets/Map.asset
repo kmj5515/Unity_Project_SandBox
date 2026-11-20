@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac129497ab7870e44b08b8caab545b66, type: 3}
+  m_Name: Map
+  m_EditorClassIdentifier: MapTool.Editor::MapTool.Editor.MapAsset
+  data:
+    size: {x: 20, y: 4, z: 20}
+    grid:
+      Origin: {x: 0, y: 0, z: 0}
+      CellSize: {x: 1, y: 1, z: 1}
+    objects:
+    - instanceId: 1
+      definitionId: bed
+      cell: {x: 11, y: 0, z: 7}
+      rotation: 0
+    - instanceId: 2
+      definitionId: shelf
+      cell: {x: 9, y: 0, z: 9}
+      rotation: 0
+    - instanceId: 3
+      definitionId: shelf
+      cell: {x: 9, y: 0, z: 8}
+      rotation: 0
+    - instanceId: 4
+      definitionId: shelf
+      cell: {x: 4, y: 0, z: 9}
+      rotation: 0
+    - instanceId: 5
+      definitionId: shelf
+      cell: {x: 4, y: 0, z: 7}
+      rotation: 0
+    - instanceId: 6
+      definitionId: sofa
+      cell: {x: 3, y: 0, z: 13}
+      rotation: 1
+    - instanceId: 7
+      definitionId: shelf
+      cell: {x: 3, y: 1, z: 13}
+      rotation: 0
+    - instanceId: 8
+      definitionId: shelf
+      cell: {x: 3, y: 1, z: 16}
+      rotation: 0
+    - instanceId: 9
+      definitionId: shelf
+      cell: {x: 3, y: 1, z: 14}
+      rotation: 0
+    - instanceId: 10
+      definitionId: shelf
+      cell: {x: 9, y: 1, z: 7}
+      rotation: 0
+    - instanceId: 11
+      definitionId: shelf
+      cell: {x: 9, y: 1, z: 6}
+      rotation: 0
+    - instanceId: 12
+      definitionId: shelf
+      cell: {x: 9, y: 2, z: 8}
+      rotation: 0
+    - instanceId: 13
+      definitionId: shelf
+      cell: {x: 9, y: 2, z: 9}
+      rotation: 0
+    nextInstanceId: 14
+    zones:
+    - id: 1
+      name: "\uC874 1"
+      profileId: 
+      priority: 0
+      boxes:
+      - min: {x: 15, y: 0, z: 2}
+        size: {x: 5, y: 4, z: 16}
+      - min: {x: 12, y: 0, z: 14}
+        size: {x: 1, y: 4, z: 6}
+    - id: 2
+      name: "\uC874 2"
+      profileId: 
+      priority: 0
+      boxes:
+      - min: {x: 12, y: 0, z: 17}
+        size: {x: 2, y: 4, z: 2}
+    - id: 3
+      name: "\uC874 3"
+      profileId: 
+      priority: 0
+      boxes:
+      - min: {x: 13, y: 0, z: 16}
+        size: {x: 2, y: 4, z: 2}
+    - id: 4
+      name: "\uC874 4"
+      profileId: 
+      priority: 0
+      boxes:
+      - min: {x: 14, y: 0, z: 10}
+        size: {x: 6, y: 4, z: 8}
+    nextZoneId: 5

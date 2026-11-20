@@ -1,0 +1,160 @@
+/* Esc 일시 정지 메뉴. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
+   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. 날씨 관리자 화면과 같은 톤이다. */
+:root {
+    --pm-dim: rgba(5, 7, 12, 0.55);
+    --pm-panel-bg: rgba(18, 21, 30, 0.94);
+    --pm-surface: rgba(255, 255, 255, 0.06);
+    --pm-surface-hover: rgba(255, 255, 255, 0.12);
+    --pm-border: rgba(255, 255, 255, 0.08);
+    --pm-accent: rgb(110, 190, 255);
+    --pm-text: rgb(238, 240, 246);
+    --pm-text-dim: rgb(150, 156, 175);
+    --pm-warn: rgb(255, 140, 120);
+}
+
+.pm-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--pm-text);
+    font-size: 20px;
+}
+
+.pm-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--pm-dim);
+    transition-property: opacity;
+    transition-duration: 0.12s;
+}
+.pm-overlay--hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.pm-panel {
+    width: 520px;
+    padding: 28px 30px 18px 30px;
+    border-width: 1px;
+    border-color: var(--pm-border);
+    border-radius: 18px;
+    background-color: var(--pm-panel-bg);
+}
+
+.pm-title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+/* ── 버튼 ── */
+.pm-button {
+    margin: 0;
+    padding: 12px 18px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--pm-surface);
+    color: var(--pm-text);
+    font-size: 20px;
+}
+.pm-button:hover,
+.pm-button:focus {
+    background-color: var(--pm-surface-hover);
+}
+.pm-button--primary {
+    background-color: rgba(110, 190, 255, 0.2);
+    color: var(--pm-accent);
+    -unity-font-style: bold;
+}
+.pm-button--primary:hover,
+.pm-button--primary:focus {
+    background-color: rgba(110, 190, 255, 0.32);
+}
+.pm-button--quit {
+    margin-top: 22px;
+    color: var(--pm-warn);
+}
+
+.pm-link {
+    margin: 0;
+    padding: 4px 10px;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--pm-text-dim);
+    font-size: 15px;
+}
+.pm-link:hover {
+    background-color: var(--pm-surface);
+    color: var(--pm-text);
+}
+
+/* ── 볼륨 ── */
+.pm-section-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 6px 2px;
+}
+.pm-section {
+    font-size: 15px;
+    color: var(--pm-text-dim);
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
+}
+
+.pm-row {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+}
+.pm-row__name {
+    width: 80px;
+    margin: 0;
+    padding: 0;
+}
+.pm-row__value {
+    width: 64px;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-right;
+    color: var(--pm-text-dim);
+}
+.pm-slider {
+    flex-grow: 1;
+    margin: 0 10px;
+}
+.pm-slider #unity-tracker {
+    height: 6px;
+    margin-top: -3px;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+.pm-slider #unity-dragger {
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    border-width: 0;
+    border-radius: 9px;
+    background-color: var(--pm-accent);
+}
+
+.pm-hint {
+    margin: 12px 0 0 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--pm-text-dim);
+    -unity-text-align: middle-center;
+}

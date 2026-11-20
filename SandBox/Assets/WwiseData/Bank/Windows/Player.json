@@ -1,0 +1,145 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "1069431850",
+    "Type": "User",
+    "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
+    "Language": "SFX",
+    "Hash": "{7BCB5959-1998-AF9D-28A4-4FA827B2FFDF}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
+    "ShortName": "Player",
+    "Path": "Player.bnk",
+    "Media": [
+     {
+      "Id": "443812392",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_03.wav",
+      "CachePath": "F1/{F1B1053F-C549-0E21-216A-72284901E5AF}.wem"
+     },
+     {
+      "Id": "456364603",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_03.wav",
+      "CachePath": "84/{845180A0-242C-5A1E-2816-CE1677734658}.wem"
+     },
+     {
+      "Id": "482812089",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_01.wav",
+      "CachePath": "25/{259D8038-8334-E566-A241-D3C75AF9884E}.wem"
+     },
+     {
+      "Id": "557524287",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_01.wav",
+      "CachePath": "D2/{D2EC0967-3407-EE84-5ECB-C7C93A863A62}.wem"
+     },
+     {
+      "Id": "560938880",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_02.wav",
+      "CachePath": "1E/{1E266E05-55AE-DE80-3F7E-C3D80CC536A8}.wem"
+     },
+     {
+      "Id": "738267005",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_02.wav",
+      "CachePath": "5E/{5E88E0D4-F2DD-838F-DA1A-1DDFBA73C559}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1602358412",
+      "Name": "Play_Footstep",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Footstep",
+      "GUID": "{55A2D51B-FB32-4682-B88D-D0273CF995B8}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "1833605183",
+         "Id": "2195636714",
+         "GUID": "{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "443812392"
+         },
+         {
+          "Id": "557524287"
+         },
+         {
+          "Id": "738267005"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "1833605183",
+         "Id": "4248645337",
+         "GUID": "{1A35AADB-2B57-4DE7-8759-43430925C420}",
+         "Default": "true"
+        },
+        "MediaRefs": [
+         {
+          "Id": "456364603"
+         },
+         {
+          "Id": "482812089"
+         },
+         {
+          "Id": "560938880"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "SwitchGroups": [
+     {
+      "Id": "1833605183",
+      "Name": "Footstep_Surface",
+      "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface",
+      "GUID": "{3F408FA3-2055-40BD-A54D-DDB283D37BFD}",
+      "Switches": [
+       {
+        "Id": "2195636714",
+        "Name": "Dirt",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Dirt",
+        "GUID": "{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"
+       },
+       {
+        "Id": "4248645337",
+        "Name": "Grass",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Grass",
+        "GUID": "{1A35AADB-2B57-4DE7-8759-43430925C420}"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{DA13671E-F9AF-B01F-D1D2-36F14B2C27B9}"
+ }
+}

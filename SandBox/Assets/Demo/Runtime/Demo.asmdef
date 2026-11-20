@@ -1,0 +1,22 @@
+{
+    "name": "Demo",
+    "rootNamespace": "Demo",
+    "references": [
+        "Audio",
+        "AvatarDress",
+        "AvatarDress.UI",
+        "AvatarDress.Demo",
+        "AssetLoader",
+        "UniTask",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

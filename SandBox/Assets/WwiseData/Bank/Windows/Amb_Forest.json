@@ -1,0 +1,45 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "1006024461",
+    "Type": "User",
+    "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
+    "Language": "SFX",
+    "Hash": "{7FFC7748-67A2-A708-4004-0192E25AB1DB}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
+    "ShortName": "Amb_Forest",
+    "Path": "Amb_Forest.bnk",
+    "Media": [
+     {
+      "Id": "698300835",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Amb_Forest.wav",
+      "CachePath": "86/{86F6D0A7-E809-900F-6056-B20C4B9C4FB4}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "994146778",
+      "Name": "Play_Amb_Forest",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Forest",
+      "GUID": "{35D3B2A9-90BA-4711-8597-1B8030BF951F}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "698300835"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{65A0578A-9C04-7052-5CF9-351A8A6A59A0}"
+ }
+}

@@ -1,0 +1,36 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="PauseMenu.uss" />
+    <ui:VisualElement name="root" class="pm-root" picking-mode="Ignore">
+        <!-- 화면 전체를 어둡게 덮어 뒤의 버튼(옷 갈아입기 등)이 눌리지 않게 한다 -->
+        <ui:VisualElement name="overlay" class="pm-overlay pm-overlay--hidden">
+            <ui:VisualElement name="panel" class="pm-panel">
+                <ui:Label text="일시 정지" class="pm-title" />
+                <ui:Button name="resume-button" text="계속하기" class="pm-button pm-button--primary" />
+
+                <ui:VisualElement class="pm-section-row">
+                    <ui:Label text="소리" class="pm-section" />
+                    <ui:Button name="reset-button" text="기본값으로" class="pm-link" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="pm-row">
+                    <ui:Label text="전체" class="pm-row__name" />
+                    <ui:SliderInt name="volume-master" low-value="0" high-value="100" value="100" class="pm-slider" />
+                    <ui:Label name="volume-master-value" text="100%" class="pm-row__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pm-row">
+                    <ui:Label text="환경음" class="pm-row__name" />
+                    <ui:SliderInt name="volume-ambience" low-value="0" high-value="100" value="100" class="pm-slider" />
+                    <ui:Label name="volume-ambience-value" text="100%" class="pm-row__value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pm-row">
+                    <ui:Label text="효과음" class="pm-row__name" />
+                    <ui:SliderInt name="volume-sfx" low-value="0" high-value="100" value="100" class="pm-slider" />
+                    <ui:Label name="volume-sfx-value" text="100%" class="pm-row__value" />
+                </ui:VisualElement>
+
+                <ui:Button name="quit-button" text="게임 종료" class="pm-button pm-button--quit" />
+                <ui:Label text="Esc  계속하기" class="pm-hint" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

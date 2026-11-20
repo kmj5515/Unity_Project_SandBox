@@ -144,3 +144,51 @@ crashlytics-build.properties
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# ---------------------------------------------------------------------
+# 외부 에셋 파생 콘텐츠 전용 어드레서블 그룹(Chibi 콘텐츠 생성 메뉴가 만듦)
+# ---------------------------------------------------------------------
+/SandBox/[Aa]ssets/AddressableAssetsData/AssetGroups/LocalContent_*
+/SandBox/[Aa]ssets/AddressableAssetsData/AssetGroups/Schemas/LocalContent_*
+
+# ---------------------------------------------------------------------
+# Wwise 2026.1.4 — 생성 사운드뱅크·캐시·설치 부산물 제외
+#   Wwise 저작 프로젝트: /SandBox/HelloWorld_WwiseProject (Launcher 통합 기본 위치)
+# ---------------------------------------------------------------------
+/SandBox/[Aa]ssets/StreamingAssets/Audio/GeneratedSoundBanks/
+/SandBox/[Aa]ssets/StreamingAssets/Audio/GeneratedSoundBanks.meta
+/SandBox/[Aa]ssets/Wwise/Deployment/
+/SandBox/HelloWorld_WwiseProject/.cache/
+/SandBox/HelloWorld_WwiseProject/GeneratedSoundBanks/
+/SandBox/HelloWorld_WwiseProject/*.validationcache
+/SandBox/HelloWorld_WwiseProject/*.wsettings
+/SandBox/HelloWorld_WwiseProject/**/*.prof
+
+# Addressables용 생성 뱅크(Assets/WwiseData, 약 0.4MB)는 커밋한다. Wwise 설치 없이도 클론해서 바로 소리가 나게.
+#   빈 폴더(맥 플랫폼, 언어별 폴더)의 meta만 제외 — 폴더가 없으면 짝 없는 meta가 된다.
+/SandBox/[Aa]ssets/WwiseData/Bank/Mac.meta
+/SandBox/[Aa]ssets/WwiseData/Bank/Windows/English(US).meta
+
+# 통합 설치 부산물 (Launcher가 남기는 소스 zip·로그)
+/SandBox/WwiseUnityIntegration_*_Src.zip
+/SandBox/logRunSetup.txt
+
+# 통합 플러그인의 디버그 심볼(약 540MB)·오프라인 문서(약 60MB): 실행에 불필요, LFS 미사용이라 제외
+#   필요하면 Launcher에서 통합을 다시 설치하면 복구된다.
+/SandBox/[Aa]ssets/Wwise/**/*.pdb
+/SandBox/[Aa]ssets/Wwise/**/*.pdb.meta
+/SandBox/[Aa]ssets/Wwise/**/*.dSYM/
+/SandBox/[Aa]ssets/Wwise/**/*.dSYM.meta
+/SandBox/[Aa]ssets/Wwise/Documentation/
+/SandBox/[Aa]ssets/Wwise/Documentation.meta
+
+# ---------------------------------------------------------------------
+# 외부 에셋 (에셋스토어 라이선스: 재배포 금지)
+# ---------------------------------------------------------------------
+/SandBox/[Aa]ssets/Cookii Studio/
+/SandBox/[Aa]ssets/Cookii Studio.meta
+/SandBox/[Aa]ssets/OccaSoftware/
+/SandBox/[Aa]ssets/OccaSoftware.meta
+# 위 에셋을 참조하는 파생 콘텐츠(프리팹, 아이템 정의, 데모 설정)
+/SandBox/[Aa]ssets/LocalContent/
+/SandBox/[Aa]ssets/LocalContent.meta

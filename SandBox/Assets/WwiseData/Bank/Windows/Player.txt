@@ -1,0 +1,18 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1602358412	Play_Footstep			\Default Work Unit\Play_Footstep	
+
+Switch Group	ID	Name			Wwise Object Path	Notes
+	1833605183	Footstep_Surface			\Default Work Unit\Footstep_Surface	
+
+Switch	ID	Name	Switch Group			Notes
+	2195636714	Dirt	Footstep_Surface			
+	4248645337	Grass	Footstep_Surface			
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	443812392	Footstep_Dirt_03	.cache\F1\{F1B1053F-C549-0E21-216A-72284901E5AF}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_03		19500
+	456364603	Footstep_Grass_03	.cache\84\{845180A0-242C-5A1E-2816-CE1677734658}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_03		19500
+	482812089	Footstep_Grass_01	.cache\25\{259D8038-8334-E566-A241-D3C75AF9884E}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_01		19500
+	557524287	Footstep_Dirt_01	.cache\D2\{D2EC0967-3407-EE84-5ECB-C7C93A863A62}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_01		19500
+	560938880	Footstep_Grass_02	.cache\1E\{1E266E05-55AE-DE80-3F7E-C3D80CC536A8}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_02		19500
+	738267005	Footstep_Dirt_02	.cache\5E\{5E88E0D4-F2DD-838F-DA1A-1DDFBA73C559}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_02		19500
+

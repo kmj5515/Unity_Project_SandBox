@@ -1,0 +1,327 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "RootPaths": {
+   "ProjectRoot": "../../../../HelloWorld_WwiseProject",
+   "SourceFilesRoot": "../../../../HelloWorld_WwiseProject/.cache",
+   "SoundBanksRoot": ".",
+   "ExternalSourcesInputFile": "",
+   "ExternalSourcesOutputRoot": "../../../../HelloWorld_WwiseProject/GeneratedSoundBanks/Windows"
+  },
+  "DialogueEvents": [],
+  "SoundBanks": [
+   {
+    "Id": "1006024461",
+    "Type": "User",
+    "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
+    "Language": "SFX",
+    "Hash": "{7FFC7748-67A2-A708-4004-0192E25AB1DB}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
+    "ShortName": "Amb_Forest",
+    "Path": "Amb_Forest.bnk",
+    "Media": [
+     {
+      "Id": "698300835",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Amb_Forest.wav",
+      "CachePath": "86/{86F6D0A7-E809-900F-6056-B20C4B9C4FB4}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "994146778",
+      "Name": "Play_Amb_Forest",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Forest",
+      "GUID": "{35D3B2A9-90BA-4711-8597-1B8030BF951F}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "698300835"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "Id": "1069431850",
+    "Type": "User",
+    "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
+    "Language": "SFX",
+    "Hash": "{7BCB5959-1998-AF9D-28A4-4FA827B2FFDF}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
+    "ShortName": "Player",
+    "Path": "Player.bnk",
+    "Media": [
+     {
+      "Id": "443812392",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_03.wav",
+      "CachePath": "F1/{F1B1053F-C549-0E21-216A-72284901E5AF}.wem"
+     },
+     {
+      "Id": "456364603",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_03.wav",
+      "CachePath": "84/{845180A0-242C-5A1E-2816-CE1677734658}.wem"
+     },
+     {
+      "Id": "482812089",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_01.wav",
+      "CachePath": "25/{259D8038-8334-E566-A241-D3C75AF9884E}.wem"
+     },
+     {
+      "Id": "557524287",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_01.wav",
+      "CachePath": "D2/{D2EC0967-3407-EE84-5ECB-C7C93A863A62}.wem"
+     },
+     {
+      "Id": "560938880",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Grass_02.wav",
+      "CachePath": "1E/{1E266E05-55AE-DE80-3F7E-C3D80CC536A8}.wem"
+     },
+     {
+      "Id": "738267005",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Footstep_Dirt_02.wav",
+      "CachePath": "5E/{5E88E0D4-F2DD-838F-DA1A-1DDFBA73C559}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1602358412",
+      "Name": "Play_Footstep",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Footstep",
+      "GUID": "{55A2D51B-FB32-4682-B88D-D0273CF995B8}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "1833605183",
+         "Id": "2195636714",
+         "GUID": "{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "443812392"
+         },
+         {
+          "Id": "557524287"
+         },
+         {
+          "Id": "738267005"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "1833605183",
+         "Id": "4248645337",
+         "GUID": "{1A35AADB-2B57-4DE7-8759-43430925C420}",
+         "Default": "true"
+        },
+        "MediaRefs": [
+         {
+          "Id": "456364603"
+         },
+         {
+          "Id": "482812089"
+         },
+         {
+          "Id": "560938880"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "SwitchGroups": [
+     {
+      "Id": "1833605183",
+      "Name": "Footstep_Surface",
+      "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface",
+      "GUID": "{3F408FA3-2055-40BD-A54D-DDB283D37BFD}",
+      "Switches": [
+       {
+        "Id": "2195636714",
+        "Name": "Dirt",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Dirt",
+        "GUID": "{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"
+       },
+       {
+        "Id": "4248645337",
+        "Name": "Grass",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Grass",
+        "GUID": "{1A35AADB-2B57-4DE7-8759-43430925C420}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "Id": "1355168291",
+    "Type": "User",
+    "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
+    "Language": "SFX",
+    "Hash": "{DF371D58-681F-DA5A-1257-ECE7E6F7D9A6}",
+    "ObjectPath": "Init",
+    "ShortName": "Init",
+    "Path": "Init.bnk",
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "48620415",
+       "Name": "Have_U_Ever_Been_Outside",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Exteriors\\Have_U_Ever_Been_Outside",
+       "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      },
+      {
+       "Id": "1588715066",
+       "Name": "Echoes_Linear",
+       "ObjectPath": "\\Effects\\Factory Effects\\Delay\\Echoes_Linear",
+       "GUID": "{D20F3717-EBA2-4E3A-84F8-C8BD431563FB}",
+       "LibName": "Wwise Delay",
+       "LibId": "6946819"
+      }
+     ],
+     "AudioDevices": [
+      {
+       "Id": "2317455096",
+       "Name": "No_Output",
+       "ObjectPath": "\\Devices\\Default Work Unit\\No_Output",
+       "GUID": "{D85F1C28-AA33-401F-A8C7-5E04C188B236}",
+       "LibName": "No Output",
+       "LibId": "11862023"
+      },
+      {
+       "Id": "3859886410",
+       "Name": "System",
+       "ObjectPath": "\\Devices\\Default Work Unit\\System",
+       "GUID": "{6D72F894-958C-4A36-943D-C97C40484EB2}",
+       "LibName": "System",
+       "LibId": "11403271"
+      }
+     ]
+    },
+    "Busses": [
+     {
+      "Id": "2246998526",
+      "Name": "Main Audio Bus",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
+      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
+     }
+    ],
+    "AuxBusses": [
+     {
+      "Id": "432743731",
+      "Name": "Reverb_Forest",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
+      "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "48620415"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "3342813066",
+      "Name": "Reverb_Cliff",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
+      "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "1588715066"
+        }
+       ]
+      }
+     }
+    ],
+    "SwitchGroups": [
+     {
+      "Id": "1833605183",
+      "Name": "Footstep_Surface",
+      "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface",
+      "GUID": "{3F408FA3-2055-40BD-A54D-DDB283D37BFD}",
+      "Switches": [
+       {
+        "Id": "2195636714",
+        "Name": "Dirt",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Dirt",
+        "GUID": "{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"
+       },
+       {
+        "Id": "4248645337",
+        "Name": "Grass",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Grass",
+        "GUID": "{1A35AADB-2B57-4DE7-8759-43430925C420}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "Id": "2699383670",
+    "Type": "User",
+    "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
+    "Language": "SFX",
+    "Hash": "{80CE7BF7-6178-D6D4-344F-2D13DCD99140}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
+    "ShortName": "Amb_Village",
+    "Path": "Amb_Village.bnk",
+    "Media": [
+     {
+      "Id": "192273270",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Amb_Village.wav",
+      "CachePath": "9B/{9B31C988-E34F-C05A-03FE-69353354D2F3}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3131519631",
+      "Name": "Play_Amb_Village",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Village",
+      "GUID": "{987BF102-35FA-4565-B980-0C8AF1254225}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "192273270"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{5E841B8D-A080-1A44-6488-A25DE1BD6AB4}"
+ }
+}

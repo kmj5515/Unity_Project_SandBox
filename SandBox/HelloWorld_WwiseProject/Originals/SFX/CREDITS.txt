@@ -1,0 +1,14 @@
+발소리 원본 출처
+================
+
+Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
+라이선스: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) - 표기 의무 없음
+
+  Footstep_Grass_01.wav  <- footstep_grass_000.ogg
+  Footstep_Grass_02.wav  <- footstep_grass_001.ogg
+  Footstep_Grass_03.wav  <- footstep_grass_002.ogg
+  Footstep_Dirt_01.wav   <- footstep_concrete_000.ogg   (길: 흙 위 포장석이라 돌길 소리 사용)
+  Footstep_Dirt_02.wav   <- footstep_concrete_002.ogg
+  Footstep_Dirt_03.wav   <- footstep_concrete_003.ogg
+
+변환: 모노 합치기, 피크 0.8로 정규화, -60 dB 아래 꼬리 자르고 10 ms 페이드 아웃, 16비트 44.1 kHz WAV.

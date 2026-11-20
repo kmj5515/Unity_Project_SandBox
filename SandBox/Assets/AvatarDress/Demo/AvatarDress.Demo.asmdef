@@ -1,0 +1,20 @@
+{
+    "name": "AvatarDress.Demo",
+    "rootNamespace": "AvatarDress.Demo",
+    "references": [
+        "AvatarDress",
+        "AvatarDress.UI",
+        "AssetLoader",
+        "UniTask",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

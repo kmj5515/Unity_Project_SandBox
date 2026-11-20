@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="DressCustomizeScreen.uss" />
+    <ui:VisualElement name="root" class="dc-root" picking-mode="Ignore">
+        <ui:VisualElement name="screen" class="dc-screen" picking-mode="Ignore">
+            <!-- 패널 뒤 전체 영역. 드래그 = 아바타 회전, 휠/핀치 = 확대 -->
+            <ui:VisualElement name="preview-area" class="dc-preview" />
+
+            <ui:VisualElement name="panel" class="dc-panel">
+                <ui:VisualElement class="dc-topbar">
+                    <ui:Button name="return-button" text="돌아가기" class="dc-button" />
+                    <ui:VisualElement name="group-toggle" class="dc-group-toggle" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="dc-body">
+                    <ui:ScrollView name="tabs" class="dc-tabs" />
+                    <ui:VisualElement class="dc-content">
+                        <ui:Label name="slot-title" class="dc-slot-title" />
+                        <ui:VisualElement name="grid-host" class="dc-grid-host" />
+                        <ui:ScrollView name="options" class="dc-options" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="dc-bottombar">
+                    <ui:Button name="random-outfit-button" text="랜덤 코디" class="dc-button" />
+                    <ui:Button name="random-character-button" text="랜덤 캐릭터" class="dc-button" />
+                    <ui:Label name="status" class="dc-status" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="dc-finish-bar" picking-mode="Ignore">
+                <ui:Button name="finish-button" text="완료" class="dc-button dc-primary" />
+            </ui:VisualElement>
+            <ui:Label class="dc-hint" text="드래그: 회전 · 휠/핀치: 확대" picking-mode="Ignore" />
+
+            <ui:VisualElement name="busy" class="dc-overlay">
+                <ui:Label text="적용 중…" class="dc-busy-label" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="confirm" class="dc-overlay">
+                <ui:VisualElement class="dc-dialog">
+                    <ui:Label text="바꾼 내용을 버리고 돌아갈까요?" class="dc-dialog-title" />
+                    <ui:Label text="화면을 열기 전 모습으로 되돌립니다." class="dc-dialog-body" />
+                    <ui:VisualElement class="dc-dialog-buttons">
+                        <ui:Button name="confirm-cancel" text="계속 편집" class="dc-button" />
+                        <ui:Button name="confirm-discard" text="버리고 돌아가기" class="dc-button dc-danger" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="open-button" text="옷 갈아입기" class="dc-button dc-primary dc-open-button" />
+    </ui:VisualElement>
+</ui:UXML>

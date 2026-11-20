@@ -14,7 +14,7 @@ namespace AssetLoader
         /// key에 해당하는 에셋을 로드한다.
         /// - 같은 key의 동시 요청은 하나의 로드를 공유하고 참조 카운트만 증가한다.
         /// - ct 취소 시 OperationCanceledException. 이미 로드가 끝나 핸들이 만들어졌다면 provider가 내부에서 해제한다(누수 없음).
-        /// - 실패 시 예외를 던진다.
+        /// - 실패 시 예외를 던진다(콜백 + State 폴링 방식 대체).
         /// </summary>
         /// <param name="priority">값이 클수록 먼저 로드 대기열에서 빠진다.</param>
         UniTask<IAssetHandle<T>> LoadAsync<T>(object key, int priority = 0, CancellationToken ct = default)

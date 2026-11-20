@@ -1,0 +1,755 @@
+using System;
+using System.Collections.Generic;
+using AssetLoader;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.TextCore.Text;
+using UnityEngine.UIElements;
+
+namespace AvatarDress.UI
+{
+    /// <summary>화면이 쓰는 데이터. 게임이 가진 에셋을 그대로 넘긴다.</summary>
+    public sealed class DressCustomizeSetup
+    {
+        public DressCustomizeSetup(DressCatalog catalog, DressTabLayout tabLayout,
+            DressColorPalette palette = null, DressRandomRules randomRules = null)
+        {
+            Catalog = catalog;
+            TabLayout = tabLayout;
+            Palette = palette;
+            RandomRules = randomRules;
+        }
+
+        public DressCatalog Catalog { get; }
+        public DressTabLayout TabLayout { get; }
+        /// <summary>비우면 기본 색 목록을 쓴다.</summary>
+        public DressColorPalette Palette { get; }
+        /// <summary>비우면 랜덤 버튼을 숨긴다.</summary>
+        public DressRandomRules RandomRules { get; }
+    }
+
+    /// <summary>
+    /// 아바타 커스터마이징 화면(UI Toolkit).
+    ///  - 왼쪽: 그룹 토글(옷/외형) + 슬롯 탭 + 썸네일 그리드 + 색/외형 옵션.
+    ///  - 오른쪽: 씬 카메라로 아바타를 비춘다. 드래그 = 회전, 휠/핀치 = 확대.
+    ///  - 완료: 현재 모습을 프리셋으로 만들어 <see cref="Finished"/> 로 넘긴다(저장은 게임이 한다).
+    ///  - 돌아가기: 열 때 모습으로 되돌린다. 바뀐 게 있으면 먼저 확인을 받는다.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class DressCustomizeScreen : MonoBehaviour
+    {
+        [Tooltip("미리보기에 쓸 카메라. 비우면 Main Camera")]
+        [SerializeField] private Camera previewCamera;
+        [SerializeField] private DressPreviewSettings preview = new();
+
+        [Header("글꼴")]
+        [Tooltip("한글이 들어 있는 폰트 에셋. 비우면 아래 OS 글꼴에서 찾아 만든다")]
+        [SerializeField] private FontAsset font;
+        [SerializeField] private string[] osFontFamilies = { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR" };
+
+        [Header("화면")]
+        [Tooltip("닫혀 있을 때 오른쪽 아래에 '옷 갈아입기' 버튼을 띄운다")]
+        [SerializeField] private bool showOpenButtonWhenClosed = true;
+        [Tooltip("피부색·체형 탭 이름. 아바타에 외형 파라미터가 있을 때 마지막 그룹 끝에 붙는다")]
+        [SerializeField] private string bodyTabName = "피부·체형";
+        [Tooltip("썸네일 칸 높이(px, 기준 해상도 1920x1080)")]
+        [SerializeField] private float cellSize = 132f;
+        [Tooltip("썸네일 칸 최소 너비. 패널 너비를 이 값으로 나눠 열 수를 정한다")]
+        [SerializeField] private float minCellWidth = 124f;
+
+        /// <summary>완료를 눌렀을 때. 인자는 지금 모습의 프리셋.</summary>
+        public event Action<DressPreset> Finished;
+        /// <summary>돌아가기로 닫혔을 때(모습은 열기 전으로 되돌아간 상태).</summary>
+        public event Action Returned;
+
+        public bool IsOpen { get; private set; }
+
+        private sealed class TabEntry
+        {
+            public SlotDefinition Slot; // null 이면 피부·체형 탭
+            public Sprite Icon;
+            public string Name;
+            public Button Button;
+        }
+
+        private sealed class GroupEntry
+        {
+            public string Name;
+            public readonly List<TabEntry> Tabs = new();
+            public Button Button;
+            public int LastTab;
+        }
+
+        // 화면 요소
+        private VisualElement root, screen, preview_, groupToggle, gridHost, busyOverlay, confirmOverlay;
+        private ScrollView tabsView, optionsView;
+        private Label slotTitle, statusLabel;
+        private Button returnButton, finishButton, openButton, randomOutfitButton, randomCharacterButton;
+        private DressItemGrid grid;
+
+        // 열려 있는 동안의 상태
+        private DressController dress;
+        private AvatarAppearance appearance;
+        private IAssetProvider provider;
+        private DressCustomizeSetup setup;
+        private DressIconLoader icons;
+        private DressPreviewRig rig;
+        private DressPreset snapshot;
+        private string snapshotJson;
+        private readonly List<GroupEntry> groups = new();
+        private GroupEntry currentGroup;
+        private TabEntry currentTab;
+        private readonly List<DressItemDefinition> entries = new();
+        private readonly List<DressItemDefinition> iconItems = new();
+        private readonly Dictionary<SlotDefinition, DressItemDefinition> pending = new();
+        private readonly HashSet<DressItemDefinition> failed = new();
+        private readonly Dictionary<int, Vector2> pointers = new();
+        private readonly System.Random rng = new();
+        private bool busy;
+        private bool finishEnabled = true;
+
+        private static FontAsset osFont;
+
+        // ───────────────────────── 생명주기 ─────────────────────────
+
+        private void Awake() => rig = new DressPreviewRig(preview);
+
+        // UIDocument 는 켜질 때마다 화면 트리를 새로 만들므로 요소 연결도 여기서 한다.
+        private void OnEnable()
+        {
+            BindElements();
+            ApplyFont();
+            SetOpen(false);
+        }
+
+        private void OnDisable()
+        {
+            if (IsOpen) Close();
+        }
+
+        private void LateUpdate()
+        {
+            if (!IsOpen) return;
+            rig.Tick(Time.unscaledDeltaTime);
+
+            bool canFinish = !busy && dress != null && dress.PendingCount == 0;
+            if (canFinish != finishEnabled)
+            {
+                finishEnabled = canFinish;
+                finishButton.SetEnabled(canFinish);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (IsOpen) Close();
+            icons?.Dispose();
+            icons = null;
+        }
+
+        // ───────────────────────── 공개 API ─────────────────────────
+
+        /// <summary>화면을 연다. 지금 모습을 기억해 두었다가 돌아가기 때 되돌린다.</summary>
+        public void Open(DressController controller, IAssetProvider assetProvider, DressCustomizeSetup data)
+        {
+            if (SetTarget(controller, assetProvider, data)) Open();
+        }
+
+        /// <summary>
+        /// 열지 않고 대상만 정한다. 닫힌 상태에서 '옷 갈아입기' 버튼이나 <see cref="Open()"/> 으로 열 수 있게 된다.
+        /// </summary>
+        public bool SetTarget(DressController controller, IAssetProvider assetProvider, DressCustomizeSetup data)
+        {
+            if (controller == null || data == null || data.Catalog == null || data.TabLayout == null)
+            {
+                Debug.LogError("[DressCustomizeScreen] DressController, Catalog, TabLayout 이 모두 있어야 엽니다.", this);
+                return false;
+            }
+            if (IsOpen) Close();
+
+            if (provider != assetProvider)
+            {
+                icons?.Dispose();
+                icons = null;
+            }
+            dress = controller;
+            provider = assetProvider;
+            setup = data;
+            appearance = controller.GetComponent<AvatarAppearance>();
+            if (icons == null && provider != null)
+            {
+                icons = new DressIconLoader(provider);
+                icons.Loaded += (item, _) => grid.Refresh(item);
+            }
+            SetOpen(false);
+            return true;
+        }
+
+        /// <summary>마지막으로 정한 아바타·데이터로 연다.</summary>
+        public void Open()
+        {
+            if (IsOpen || dress == null || setup == null) return;
+
+            snapshot = DressPresets.Capture(dress, appearance);
+            snapshotJson = snapshot.ToJson();
+            pending.Clear();
+            failed.Clear();
+            dress.SlotChanged += OnSlotChanged;
+
+            rig.Begin(previewCamera != null ? previewCamera : Camera.main, dress.transform);
+
+            bool canRandom = setup.RandomRules != null;
+            randomOutfitButton.style.display = canRandom ? DisplayStyle.Flex : DisplayStyle.None;
+            randomCharacterButton.style.display = canRandom ? DisplayStyle.Flex : DisplayStyle.None;
+            SetStatus("");
+
+            BuildGroups();
+            IsOpen = true;
+            SetOpen(true);
+            SelectGroup(groups.Count > 0 ? groups[0] : null);
+        }
+
+        /// <summary>이벤트 없이 닫는다. 모습은 지금 그대로 둔다.</summary>
+        public void Close()
+        {
+            if (!IsOpen) return;
+            IsOpen = false;
+            if (dress != null) dress.SlotChanged -= OnSlotChanged;
+            icons?.Clear();
+            rig.End();
+            pointers.Clear();
+            SetBusy(false);
+            confirmOverlay.EnableInClassList("dc-visible", false);
+            SetOpen(false);
+        }
+
+        /// <summary>
+        /// 뒤로 가기 입력(Esc 등)용. 확인창이 떠 있으면 확인창만 닫고,
+        /// 아니면 '돌아가기'를 누른 것과 같다(바뀐 게 있으면 확인창을 띄운다).
+        /// </summary>
+        public void RequestReturn()
+        {
+            if (!IsOpen) return;
+            if (confirmOverlay.ClassListContains("dc-visible"))
+            {
+                confirmOverlay.EnableInClassList("dc-visible", false);
+                return;
+            }
+            OnReturnClicked();
+        }
+
+        // ───────────────────────── 화면 구성 ─────────────────────────
+
+        private void BindElements()
+        {
+            var doc = GetComponent<UIDocument>();
+            root = doc.rootVisualElement.Q("root") ?? doc.rootVisualElement;
+            screen = root.Q("screen");
+            preview_ = root.Q("preview-area");
+            groupToggle = root.Q("group-toggle");
+            tabsView = root.Q<ScrollView>("tabs");
+            slotTitle = root.Q<Label>("slot-title");
+            gridHost = root.Q("grid-host");
+            optionsView = root.Q<ScrollView>("options");
+            statusLabel = root.Q<Label>("status");
+            busyOverlay = root.Q("busy");
+            confirmOverlay = root.Q("confirm");
+            returnButton = root.Q<Button>("return-button");
+            finishButton = root.Q<Button>("finish-button");
+            openButton = root.Q<Button>("open-button");
+            randomOutfitButton = root.Q<Button>("random-outfit-button");
+            randomCharacterButton = root.Q<Button>("random-character-button");
+
+            grid = new DressItemGrid(gridHost, cellSize, minCellWidth, StateOf, IconOf, OnCellClicked);
+
+            returnButton.clicked += OnReturnClicked;
+            finishButton.clicked += OnFinishClicked;
+            openButton.clicked += () => Open();
+            randomOutfitButton.clicked += () => Randomize(withAppearance: false);
+            randomCharacterButton.clicked += () => Randomize(withAppearance: true);
+            root.Q<Button>("confirm-cancel").clicked += () => confirmOverlay.EnableInClassList("dc-visible", false);
+            root.Q<Button>("confirm-discard").clicked += () => DiscardAndReturn().Forget();
+
+            preview_.RegisterCallback<PointerDownEvent>(OnPointerDown);
+            preview_.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+            preview_.RegisterCallback<PointerUpEvent>(e => ReleasePointer(e.pointerId));
+            preview_.RegisterCallback<PointerCancelEvent>(e => ReleasePointer(e.pointerId));
+            preview_.RegisterCallback<PointerCaptureOutEvent>(e => pointers.Remove(e.pointerId));
+            preview_.RegisterCallback<WheelEvent>(e =>
+            {
+                if (Mathf.Abs(e.delta.y) > 0.001f) rig.Zoom(-Mathf.Sign(e.delta.y) * 0.08f);
+                e.StopPropagation();
+            });
+        }
+
+        private void ApplyFont()
+        {
+            var fa = font != null ? font : GetOsFont(osFontFamilies);
+            if (fa != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(fa);
+        }
+
+        private static FontAsset GetOsFont(string[] families)
+        {
+            if (osFont != null) return osFont;
+            if (families == null) return null;
+            foreach (var family in families)
+            {
+                if (string.IsNullOrEmpty(family)) continue;
+                var fa = FontAsset.CreateFontAsset(family, "Regular");
+                if (fa == null) continue;
+                fa.hideFlags = HideFlags.DontSave;
+                return osFont = fa;
+            }
+            Debug.LogWarning("[DressCustomizeScreen] 한글 글꼴을 찾지 못했습니다. Font 칸에 한글 폰트 에셋을 넣어 주세요.");
+            return null;
+        }
+
+        private void SetOpen(bool open)
+        {
+            screen.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            bool showOpen = !open && showOpenButtonWhenClosed && dress != null;
+            openButton.style.display = showOpen ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void BuildGroups()
+        {
+            groups.Clear();
+            groupToggle.Clear();
+            foreach (var g in setup.TabLayout.Groups)
+            {
+                if (g == null) continue;
+                var group = new GroupEntry { Name = g.Name };
+                foreach (var t in g.Tabs)
+                {
+                    if (t?.Slot == null) continue;
+                    group.Tabs.Add(new TabEntry { Slot = t.Slot, Icon = t.Icon, Name = t.Slot.DisplayName });
+                }
+                if (group.Tabs.Count > 0) groups.Add(group);
+            }
+
+            bool hasBody = appearance != null && (appearance.Colors.Count > 0 || appearance.Scales.Count > 0);
+            if (hasBody)
+            {
+                if (groups.Count == 0) groups.Add(new GroupEntry { Name = bodyTabName });
+                groups[^1].Tabs.Add(new TabEntry { Slot = null, Name = bodyTabName });
+            }
+
+            foreach (var group in groups)
+            {
+                var g = group;
+                g.Button = new Button(() => SelectGroup(g)) { text = g.Name };
+                g.Button.AddToClassList("dc-group-button");
+                groupToggle.Add(g.Button);
+            }
+            // 그룹이 하나뿐이면 토글은 필요 없다.
+            groupToggle.style.visibility = groups.Count > 1 ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        private void SelectGroup(GroupEntry group)
+        {
+            if (currentGroup != null && currentTab != null) currentGroup.LastTab = currentGroup.Tabs.IndexOf(currentTab);
+            currentGroup = group;
+            foreach (var g in groups) g.Button.EnableInClassList("dc-selected", g == group);
+
+            tabsView.Clear();
+            if (group == null)
+            {
+                SelectTab(null);
+                return;
+            }
+            foreach (var tab in group.Tabs)
+            {
+                var t = tab;
+                t.Button = new Button(() => SelectTab(t));
+                t.Button.AddToClassList("dc-tab");
+                if (t.Icon != null)
+                {
+                    var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+                    icon.AddToClassList("dc-tab-icon");
+                    icon.style.backgroundImage = new StyleBackground(t.Icon);
+                    t.Button.Add(icon);
+                }
+                t.Button.Add(new Label(t.Name) { pickingMode = PickingMode.Ignore });
+                tabsView.Add(t.Button);
+            }
+            SelectTab(group.Tabs[Mathf.Clamp(group.LastTab, 0, group.Tabs.Count - 1)]);
+        }
+
+        private void SelectTab(TabEntry tab)
+        {
+            currentTab = tab;
+            if (currentGroup != null)
+            {
+                foreach (var t in currentGroup.Tabs) t.Button?.EnableInClassList("dc-selected", t == tab);
+            }
+
+            entries.Clear();
+            iconItems.Clear();
+            if (tab == null)
+            {
+                slotTitle.text = "";
+                gridHost.style.display = DisplayStyle.None;
+                icons?.Clear();
+                optionsView.Clear();
+                return;
+            }
+
+            slotTitle.text = tab.Name;
+            if (tab.Slot == null)
+            {
+                // 피부·체형: 그리드 대신 옵션만 크게 보여 준다.
+                gridHost.style.display = DisplayStyle.None;
+                optionsView.style.maxHeight = new StyleLength(StyleKeyword.None);
+                optionsView.style.flexGrow = 1;
+                icons?.Clear();
+                grid.SetItems(entries);
+                BuildBodyOptions();
+                return;
+            }
+
+            gridHost.style.display = DisplayStyle.Flex;
+            optionsView.style.maxHeight = StyleKeyword.Null;
+            optionsView.style.flexGrow = StyleKeyword.Null;
+            entries.Add(null); // "없음"
+            setup.Catalog.GetItems(tab.Slot, iconItems);
+            entries.AddRange(iconItems);
+            grid.SetItems(entries);
+            icons?.Show(iconItems);
+            BuildSlotOptions();
+        }
+
+        // ───────────────────────── 그리드 ─────────────────────────
+
+        private DressCellState StateOf(DressItemDefinition item)
+        {
+            var slot = currentTab?.Slot;
+            if (slot == null) return DressCellState.Normal;
+            bool hasPending = pending.TryGetValue(slot, out var waiting);
+            if (item == null)
+                return !hasPending && !dress.TryGetEquipped(slot, out _) ? DressCellState.Selected : DressCellState.Normal;
+            if (hasPending && waiting == item) return DressCellState.Loading;
+            if (failed.Contains(item)) return DressCellState.Failed;
+            if (!hasPending && dress.TryGetEquipped(slot, out var eq) && eq.Definition == item) return DressCellState.Selected;
+            return DressCellState.Normal;
+        }
+
+        private Sprite IconOf(DressItemDefinition item) => icons != null && icons.TryGet(item, out var s) ? s : null;
+
+        private void OnCellClicked(DressItemDefinition item)
+        {
+            if (busy || currentTab?.Slot == null) return;
+            var slot = currentTab.Slot;
+            if (item == null)
+            {
+                pending.Remove(slot);
+                dress.Unequip(slot);
+                RefreshCurrent();
+                return;
+            }
+            if (!pending.ContainsKey(slot) && dress.TryGetEquipped(slot, out var eq) && eq.Definition == item) return;
+            EquipAsync(slot, item).Forget();
+        }
+
+        private async UniTaskVoid EquipAsync(SlotDefinition slot, DressItemDefinition item)
+        {
+            failed.Remove(item);
+            pending[slot] = item;
+            SetStatus("");
+            RefreshCurrent();
+
+            var result = await dress.EquipAsync(item, destroyCancellationToken);
+            if (pending.TryGetValue(slot, out var waiting) && waiting == item) pending.Remove(slot);
+            if (result == EquipResult.LoadFailed)
+            {
+                failed.Add(item);
+                SetStatus($"'{DressItemGrid.ShortName(item)}'을(를) 불러오지 못했습니다");
+            }
+            if (IsOpen) RefreshCurrent();
+        }
+
+        private void OnSlotChanged(SlotDefinition slot, EquippedItem _)
+        {
+            if (currentTab != null && currentTab.Slot == slot) RefreshCurrent();
+        }
+
+        private void RefreshCurrent()
+        {
+            if (!IsOpen || currentTab == null) return;
+            if (currentTab.Slot == null)
+            {
+                BuildBodyOptions();
+                return;
+            }
+            grid.RefreshAll();
+            BuildSlotOptions();
+        }
+
+        // ───────────────────────── 색·외형 옵션 ─────────────────────────
+
+        private void BuildSlotOptions()
+        {
+            optionsView.Clear();
+            var slot = currentTab.Slot;
+            if (pending.ContainsKey(slot))
+            {
+                AddHint("불러오는 중…");
+                return;
+            }
+            if (!dress.TryGetEquipped(slot, out var eq))
+            {
+                AddHint("아이템을 고르면 색을 바꿀 수 있어요");
+                return;
+            }
+            var channels = eq.Definition.ColorChannels;
+            if (channels == null || channels.Count == 0)
+            {
+                AddHint("이 아이템은 색을 바꿀 수 없어요");
+                return;
+            }
+
+            var palette = setup.Palette != null && setup.Palette.ItemColors.Count > 0
+                ? setup.Palette.ItemColors
+                : DressFallbackPalette.ItemColors;
+            for (int ch = 0; ch < channels.Count && ch < DressColors.MaxChannels; ch++)
+            {
+                int channel = ch;
+                var def = channels[ch];
+                dress.TryGetColor(slot, channel, out var current);
+                AddColorRow(string.IsNullOrEmpty(def?.Name) ? $"색 {ch + 1}" : def.Name, palette, current,
+                    c => dress.SetColor(slot, channel, c),
+                    def != null ? def.DefaultColor : Color.white);
+            }
+        }
+
+        private void BuildBodyOptions()
+        {
+            optionsView.Clear();
+            if (appearance == null) return;
+
+            var skins = setup.Palette != null && setup.Palette.SkinColors.Count > 0
+                ? setup.Palette.SkinColors
+                : DressFallbackPalette.SkinColors;
+            foreach (var p in appearance.Colors)
+            {
+                var param = p;
+                appearance.TryGetColor(param.Id, out var current);
+                AddColorRow(string.IsNullOrEmpty(param.Name) ? param.Id : param.Name, skins, current,
+                    c => appearance.SetColor(param.Id, c), param.DefaultColor);
+            }
+
+            foreach (var p in appearance.Scales)
+            {
+                var param = p;
+                appearance.TryGetValue(param.Id, out var value);
+                var row = NewRow(string.IsNullOrEmpty(param.Name) ? param.Id : param.Name);
+                var slider = new Slider(0f, 1f) { value = value };
+                slider.RegisterValueChangedCallback(e => appearance.SetValue(param.Id, e.newValue));
+                row.Add(slider);
+                var reset = new Button(() =>
+                {
+                    appearance.SetValue(param.Id, param.DefaultValue);
+                    slider.SetValueWithoutNotify(param.DefaultValue);
+                }) { text = "기본" };
+                reset.AddToClassList("dc-button");
+                reset.AddToClassList("dc-small-button");
+                row.Add(reset);
+                optionsView.Add(row);
+            }
+
+            var resetAll = new Button(() =>
+            {
+                appearance.ResetAll();
+                BuildBodyOptions();
+            }) { text = "외형 모두 기본으로" };
+            resetAll.AddToClassList("dc-button");
+            resetAll.style.alignSelf = Align.FlexStart;
+            resetAll.style.marginTop = 12;
+            optionsView.Add(resetAll);
+        }
+
+        private void AddColorRow(string label, IReadOnlyList<Color> palette, Color current, Action<Color> set, Color defaultColor)
+        {
+            var row = NewRow(label);
+            var swatches = new VisualElement();
+            swatches.AddToClassList("dc-swatches");
+            string currentHex = ColorUtility.ToHtmlStringRGB(current);
+            foreach (var color in palette)
+            {
+                var c = color;
+                var swatch = new VisualElement();
+                swatch.AddToClassList("dc-swatch");
+                swatch.style.backgroundColor = c;
+                swatch.EnableInClassList("dc-selected", ColorUtility.ToHtmlStringRGB(c) == currentHex);
+                swatch.RegisterCallback<ClickEvent>(_ =>
+                {
+                    if (busy) return;
+                    set(c);
+                    RefreshCurrent();
+                });
+                swatches.Add(swatch);
+            }
+            row.Add(swatches);
+
+            var reset = new Button(() =>
+            {
+                if (busy) return;
+                set(defaultColor);
+                RefreshCurrent();
+            }) { text = "기본" };
+            reset.AddToClassList("dc-button");
+            reset.AddToClassList("dc-small-button");
+            row.Add(reset);
+            optionsView.Add(row);
+        }
+
+        private VisualElement NewRow(string label)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("dc-option-row");
+            var l = new Label(label);
+            l.AddToClassList("dc-option-label");
+            row.Add(l);
+            return row;
+        }
+
+        private void AddHint(string text)
+        {
+            var hint = new Label(text);
+            hint.AddToClassList("dc-options-hint");
+            optionsView.Add(hint);
+        }
+
+        // ───────────────────────── 랜덤 · 완료 · 돌아가기 ─────────────────────────
+
+        private void Randomize(bool withAppearance)
+        {
+            if (busy || setup.RandomRules == null) return;
+            var preset = DressRandomizer.CreateOutfit(setup.Catalog, setup.RandomRules, setup.Palette, rng);
+            if (withAppearance) DressRandomizer.AddRandomAppearance(preset, appearance, setup.RandomRules, setup.Palette, rng);
+            ApplyPresetAsync(preset, withAppearance, withAppearance ? "랜덤 캐릭터" : "랜덤 코디").Forget();
+        }
+
+        private async UniTask<bool> ApplyPresetAsync(DressPreset preset, bool withAppearance, string label)
+        {
+            SetBusy(true);
+            pending.Clear();
+            failed.Clear();
+            PresetApplyResult result;
+            try
+            {
+                result = await DressPresets.ApplyAsync(preset, setup.Catalog, dress, withAppearance ? appearance : null,
+                    destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+            finally
+            {
+                SetBusy(false);
+            }
+            SetStatus(result.Failed > 0 || result.MissingItemIds.Count > 0
+                ? $"{label}: {result.Failed + result.MissingItemIds.Count}개를 입히지 못했습니다"
+                : "");
+            RefreshCurrent();
+            return true;
+        }
+
+        private void OnFinishClicked()
+        {
+            if (busy || dress.PendingCount > 0) return;
+            var preset = DressPresets.Capture(dress, appearance);
+            Close();
+            Finished?.Invoke(preset);
+        }
+
+        private void OnReturnClicked()
+        {
+            if (busy) return;
+            bool changed = dress.PendingCount > 0 || DressPresets.Capture(dress, appearance).ToJson() != snapshotJson;
+            if (!changed)
+            {
+                Close();
+                Returned?.Invoke();
+                return;
+            }
+            confirmOverlay.EnableInClassList("dc-visible", true);
+        }
+
+        private async UniTaskVoid DiscardAndReturn()
+        {
+            confirmOverlay.EnableInClassList("dc-visible", false);
+            if (!await ApplyPresetAsync(snapshot, withAppearance: true, "되돌리기")) return;
+            Close();
+            Returned?.Invoke();
+        }
+
+        private void SetBusy(bool value)
+        {
+            busy = value;
+            busyOverlay.EnableInClassList("dc-visible", value);
+        }
+
+        private void SetStatus(string text) => statusLabel.text = text;
+
+        // ───────────────────────── 미리보기 입력 ─────────────────────────
+
+        private void OnPointerDown(PointerDownEvent e)
+        {
+            if (!IsOpen) return;
+            pointers[e.pointerId] = e.position;
+            preview_.CapturePointer(e.pointerId);
+            e.StopPropagation();
+        }
+
+        private void OnPointerMove(PointerMoveEvent e)
+        {
+            if (!pointers.TryGetValue(e.pointerId, out var last)) return;
+            Vector2 now = e.position;
+
+            if (pointers.Count == 1)
+            {
+                rig.Rotate(now.x - last.x);
+            }
+            else if (pointers.Count == 2)
+            {
+                // 핀치: 두 손가락 거리 변화 비율만큼 확대.
+                Vector2 other = default;
+                foreach (var kv in pointers)
+                {
+                    if (kv.Key != e.pointerId) other = kv.Value;
+                }
+                float before = Vector2.Distance(last, other);
+                float after = Vector2.Distance(now, other);
+                if (before > 1f) rig.Zoom((after - before) / before);
+            }
+            pointers[e.pointerId] = now;
+        }
+
+        private void ReleasePointer(int pointerId)
+        {
+            pointers.Remove(pointerId);
+            if (preview_.HasPointerCapture(pointerId)) preview_.ReleasePointer(pointerId);
+        }
+    }
+
+    /// <summary>팔레트 에셋이 없을 때 쓰는 기본 색.</summary>
+    internal static class DressFallbackPalette
+    {
+        public static readonly Color[] ItemColors =
+        {
+            new Color32(0xF4, 0xF4, 0xF4, 0xFF), new Color32(0x8C, 0x8C, 0x8C, 0xFF), new Color32(0x2A, 0x2A, 0x2E, 0xFF),
+            new Color32(0x6B, 0x4A, 0x2E, 0xFF), new Color32(0xE3, 0xCD, 0xA4, 0xFF), new Color32(0xD9, 0x41, 0x41, 0xFF),
+            new Color32(0xF0, 0x8C, 0x3C, 0xFF), new Color32(0xF2, 0xD2, 0x4B, 0xFF), new Color32(0x5B, 0xB5, 0x5B, 0xFF),
+            new Color32(0x6C, 0xCF, 0xC0, 0xFF), new Color32(0x5A, 0xA9, 0xE6, 0xFF), new Color32(0x2B, 0x3F, 0x7A, 0xFF),
+            new Color32(0x8E, 0x62, 0xC9, 0xFF), new Color32(0xEF, 0xA3, 0xC8, 0xFF),
+        };
+
+        public static readonly Color[] SkinColors =
+        {
+            new Color32(0xFF, 0xEC, 0xE2, 0xFF), new Color32(0xFF, 0xE0, 0xD2, 0xFF), new Color32(0xF5, 0xD0, 0xB5, 0xFF),
+            new Color32(0xE8, 0xBE, 0x9C, 0xFF), new Color32(0xD6, 0xA4, 0x80, 0xFF), new Color32(0xB9, 0x84, 0x60, 0xFF),
+            new Color32(0x96, 0x66, 0x48, 0xFF), new Color32(0x6E, 0x4A, 0x35, 0xFF),
+        };
+    }
+}

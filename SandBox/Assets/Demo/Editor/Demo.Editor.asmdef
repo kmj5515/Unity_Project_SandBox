@@ -1,0 +1,30 @@
+{
+    "name": "Demo.Editor",
+    "rootNamespace": "Demo.Editor",
+    "references": [
+        "MapTool.Core",
+        "MapTool.Editor",
+        "MapTool.Runtime",
+        "Audio",
+        "Audio.Wwise",
+        "Audio.Wwise.Editor",
+        "AK.Wwise.Unity.MonoBehaviour",
+        "AK.Wwise.Unity.Addressables",
+        "Demo",
+        "AvatarDress",
+        "AvatarDress.UI",
+        "AvatarDress.Editor",
+        "Weather"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
