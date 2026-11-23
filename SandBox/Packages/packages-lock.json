@@ -33,11 +33,11 @@
       "hash": "1fc11b740b76c2f478c94d6acfa5667dd03557b2"
     },
     "com.kmj5515.maptool": {
-      "version": "https://github.com/kmj5515/unity-maptool.git#v1.0.0",
+      "version": "https://github.com/kmj5515/unity-maptool.git#v1.0.1",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "17f8a955e67e9133ac6bf4f23a6a08f916834fd5"
+      "hash": "57b89a472e5b2631ad43840275b363450563d069"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",

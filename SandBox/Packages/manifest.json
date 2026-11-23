@@ -4,7 +4,7 @@
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.10",
     "com.kmj5515.audio": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio#v1.0.0",
     "com.kmj5515.audio.wwise": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio.wwise#v1.0.0",
-    "com.kmj5515.maptool": "https://github.com/kmj5515/unity-maptool.git#v1.0.0",
+    "com.kmj5515.maptool": "https://github.com/kmj5515/unity-maptool.git#v1.0.1",
     "com.unity.addressables": "2.9.0",
     "com.unity.ai.assistant": "2.22.0-pre.1",
     "com.unity.ai.inference": "2.6.1",
