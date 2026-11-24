@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using MapTool.Core;
 using MapTool.Editor;
@@ -76,13 +77,26 @@ namespace Demo.Editor
             Debug.Log("[VillageDemo] Color.mat 에 팔레트 텍스처(Gradient.png)를 연결했습니다.");
         }
 
-        /// <summary>정의 에셋이 없는 원본 프리팹마다 래퍼와 정의를 만든다. 새로 만든 정의 개수를 돌려준다.</summary>
+        private sealed class Pending
+        {
+            public string Name;
+            public Kind Kind;
+            public Vector3Int Size;
+            public string WrapperPath;
+            public string DefinitionPath;
+        }
+
+        /// <summary>
+        /// 정의 에셋이 없는 원본 프리팹마다 정의를 만든다. 새로 만든 정의 개수를 돌려준다.
+        /// 래퍼 프리팹은 없을 때만 만든다. 이미 있으면(손으로 고쳤을 수 있다) 덮어쓰지 않고 그대로 정의에 연결한다.
+        /// 래퍼를 다시 만들려면 래퍼와 정의를 둘 다 지우고 실행한다.
+        /// </summary>
         internal static int GenerateDefinitions()
         {
             EnsureFolder(Root + "/Prefabs");
             EnsureFolder(Root + "/Definitions");
 
-            int created = 0;
+            var pending = new List<Pending>();
             foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { SourceRoot + "/Prefabs" }))
             {
                 string sourcePath = AssetDatabase.GUIDToAssetPath(guid);
@@ -92,55 +106,69 @@ namespace Demo.Editor
                 string definitionPath = $"{Root}/Definitions/{name}.asset";
                 if (AssetDatabase.LoadAssetAtPath<MapObjectDefinition>(definitionPath) != null) continue;
 
-                var kind = Kinds.First(k => name.StartsWith(k.Prefix));
-                var source = AssetDatabase.LoadAssetAtPath<GameObject>(sourcePath);
-                var prefab = BuildWrapper(source, name, kind.Footprint, out var size);
+                pending.Add(new Pending
+                {
+                    Name = name,
+                    Kind = Kinds.First(k => name.StartsWith(k.Prefix)),
+                    WrapperPath = $"{Root}/Prefabs/{name}.prefab",
+                    DefinitionPath = definitionPath,
+                });
+            }
+            if (pending.Count == 0) return 0;
 
-                var definition = ScriptableObject.CreateInstance<MapObjectDefinition>();
-                definition.Configure(IdOf(name), size, prefab, kind.Category);
-                AssetDatabase.CreateAsset(definition, definitionPath);
-                created++;
+            // 1) 래퍼 저장. 임포트를 묶어 한 번에 처리한다(프리팹마다 임포트가 돌지 않게).
+            //    묶는 동안 저장한 프리팹은 아직 불러올 수 없으므로 정의 연결은 끝난 뒤에 한다.
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (var p in pending)
+                {
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>($"{SourceRoot}/Prefabs/{p.Name}.prefab");
+                    bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(p.WrapperPath) != null;
+                    p.Size = BuildWrapper(source, p.Name, p.Kind.Footprint, exists ? null : p.WrapperPath);
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+
+            // 2) 정의 생성. 임포트가 끝난 래퍼를 경로로 다시 잡아 연결한다.
+            int created = 0;
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (var p in pending)
+                {
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(p.WrapperPath);
+                    if (prefab == null)
+                    {
+                        Debug.LogError($"[VillageDemo] 래퍼 프리팹을 불러오지 못해 정의를 건너뜁니다: {p.WrapperPath}");
+                        continue;
+                    }
+                    var definition = ScriptableObject.CreateInstance<MapObjectDefinition>();
+                    definition.Configure(IdOf(p.Name), p.Size, prefab, p.Kind.Category);
+                    AssetDatabase.CreateAsset(definition, p.DefinitionPath);
+                    created++;
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
             }
             AssetDatabase.SaveAssets();
-            EnsurePathLift();
             return created;
         }
 
         private static bool IsPath(string prefabName) => prefabName.StartsWith("Path");
 
-        /// <summary>이미 만든 길 래퍼도 <see cref="VillageDemoConfig.PathLift"/>만큼 띄운다. 맞춰져 있으면 건드리지 않는다.</summary>
-        internal static int EnsurePathLift()
-        {
-            int changed = 0;
-            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { Root + "/Prefabs" }))
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (!IsPath(System.IO.Path.GetFileNameWithoutExtension(path))) continue;
-
-                var contents = PrefabUtility.LoadPrefabContents(path);
-                try
-                {
-                    if (contents.transform.childCount == 0) continue;
-                    var inner = contents.transform.GetChild(0);
-                    if (Mathf.Approximately(inner.localPosition.y, PathLift)) continue;
-                    var p = inner.localPosition;
-                    inner.localPosition = new Vector3(p.x, PathLift, p.z);
-                    PrefabUtility.SaveAsPrefabAsset(contents, path);
-                    changed++;
-                }
-                finally
-                {
-                    PrefabUtility.UnloadPrefabContents(contents);
-                }
-            }
-            return changed;
-        }
-
         /// <summary>
-        /// 원본을 자식(중첩 프리팹)으로 두고 점유 영역 바닥 중심이 원점에 오게 옮긴 래퍼를 만든다.
+        /// 원본을 자식(중첩 프리팹)으로 두고 점유 영역 바닥 중심이 원점에 오게 옮긴 래퍼를 만들어 점유 크기를 잰다.
+        /// <paramref name="savePath"/>가 null 이면 크기만 재고 저장하지 않는다(이미 있는 래퍼를 지키기 위해).
         /// 원본 높이(y)는 그대로 둔다. 바위·절벽처럼 땅에 묻힌 부분은 원본 의도대로 묻힌다.
+        /// 길은 <see cref="VillageDemoConfig.PathLift"/>만큼 띄운다(새로 만들 때만 적용된다).
         /// </summary>
-        private static GameObject BuildWrapper(GameObject source, string name, Footprint footprint, out Vector3Int size)
+        private static Vector3Int BuildWrapper(GameObject source, string name, Footprint footprint, string savePath)
         {
             var wrapper = new GameObject(name);
             try
@@ -148,6 +176,7 @@ namespace Demo.Editor
                 var inner = (GameObject)PrefabUtility.InstantiatePrefab(source, wrapper.transform);
                 var bounds = MeasureBounds(inner);
 
+                Vector3Int size;
                 int height = Mathf.Clamp(Mathf.CeilToInt(bounds.max.y - 0.05f), 1, MapSize.y);
                 if (footprint == Footprint.Trunk)
                 {
@@ -164,7 +193,8 @@ namespace Demo.Editor
                     inner.transform.localPosition = new Vector3(-bounds.center.x, IsPath(name) ? PathLift : 0f, -bounds.center.z);
                 }
 
-                return PrefabUtility.SaveAsPrefabAsset(wrapper, $"{Root}/Prefabs/{name}.prefab");
+                if (savePath != null) PrefabUtility.SaveAsPrefabAsset(wrapper, savePath);
+                return size;
             }
             finally
             {

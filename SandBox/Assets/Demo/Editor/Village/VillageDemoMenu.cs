@@ -87,7 +87,7 @@ namespace Demo.Editor
 
         /// <summary>
         /// 흙길 바닥·남쪽 숲띠·배경 산을 지우고 다시 만든다. 맵 데이터가 아니라 씬에만 있는 것들이다.
-        /// 길 래퍼 높이 보정도 함께 한다. 플레이어·맵 배치는 건드리지 않는다.
+        /// 플레이어·맵 배치와 래퍼 프리팹은 건드리지 않는다.
         /// </summary>
         [MenuItem("Tools/Demo/마을 데모 배경 새로 고침", priority = 12)]
         private static void RebuildDecorMenu()
@@ -100,11 +100,10 @@ namespace Demo.Editor
                 return;
 
             int group = VillageUndo.Begin(title);
-            int lifted = VillageDefinitionBuilder.EnsurePathLift();
             VillageDecor.RebuildDecor(scene);
             VillageUndo.End(group);
             EditorSceneManager.MarkSceneDirty(scene);
-            Debug.Log($"[VillageDemo] 배경 새로 고침 완료(저장 안 함) — 흙길·남쪽 숲·배경 산" + (lifted > 0 ? $", 길 래퍼 {lifted}개 높이 보정" : ""));
+            Debug.Log("[VillageDemo] 배경 새로 고침 완료(저장 안 함) — 흙길·남쪽 숲·배경 산");
         }
 
         [MenuItem("Tools/Demo/마을 데모 오디오 배치", priority = 13)]
