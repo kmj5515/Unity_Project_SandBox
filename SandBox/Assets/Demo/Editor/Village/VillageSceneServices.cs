@@ -16,39 +16,45 @@ namespace Demo.Editor
         /// <summary>
         /// Wwise 오브젝트(WwiseGlobal·부트스트랩·리스너)와 플레이어 소리(존 리스너·발소리), 바닥 재질을 둔다.
         /// 이미 있는 것은 그대로 둔다. 뱅크 레지스트리는 매번 다시 수집한다.
+        /// 씬 변경은 Undo 에 남는다. Wwise 설정 코드(패키지)는 Undo 를 쓰지 않으므로 새로 생긴 것만 등록한다.
         /// </summary>
         internal static string SetupAudio(Scene scene)
         {
             var registry = WwiseSceneSetup.EnsureRegistry(BankRegistryPath);
-            WwiseSceneSetup.EnsureWwiseGlobal(scene);
-            WwiseSceneSetup.EnsureBootstrap(scene, registry);
+            var camera = scene.GetRootGameObjects().Select(r => r.GetComponent<Camera>()).FirstOrDefault(c => c != null && c.CompareTag("MainCamera"));
+            VillageUndo.TrackCreated(scene, () =>
+            {
+                WwiseSceneSetup.EnsureWwiseGlobal(scene);
+                WwiseSceneSetup.EnsureBootstrap(scene, registry);
+                if (camera != null) WwiseSceneSetup.EnsureListener(camera.gameObject);
+            });
 
             var roots = scene.GetRootGameObjects();
-            var camera = roots.Select(r => r.GetComponent<Camera>()).FirstOrDefault(c => c != null && c.CompareTag("MainCamera"));
-            if (camera != null) WwiseSceneSetup.EnsureListener(camera.gameObject);
 
             var player = roots.FirstOrDefault(r => r.name == PlayerName && r.GetComponent<PlayerMover>() != null);
             if (player != null)
             {
                 // 존 앰비언스·리버브와 발소리를 같은 오브젝트에서 내야 리버브가 발소리에 걸린다.
-                if (!player.TryGetComponent<AudioZoneListener>(out _)) player.AddComponent<AudioZoneListener>();
-                if (!player.TryGetComponent<FootstepAudio>(out var footsteps)) footsteps = player.AddComponent<FootstepAudio>();
+                VillageUndo.Ensure<AudioZoneListener>(player);
+                var footsteps = VillageUndo.Ensure<FootstepAudio>(player);
                 foreach (var events in player.GetComponentsInChildren<FootstepEvents>(true))
                 {
+                    if (events.Sound == footsteps) continue;
+                    Undo.RecordObject(events, VillageUndo.Name);
                     events.Sound = footsteps;
-                    EditorUtility.SetDirty(events);
                 }
             }
 
             foreach (var root in roots)
             {
                 if (root.name == "Ground" && !root.TryGetComponent<FootstepSurface>(out _))
-                    root.AddComponent<FootstepSurface>().SetSurface(GrassSurface);
+                    Undo.AddComponent<FootstepSurface>(root).SetSurface(GrassSurface);
                 if (root.name == RoadBedName && !root.TryGetComponent<FootstepSurface>(out _))
                 {
-                    if (!root.TryGetComponent<MeshCollider>(out var collider)) collider = root.AddComponent<MeshCollider>();
+                    var collider = VillageUndo.Ensure<MeshCollider>(root);
+                    Undo.RecordObject(collider, VillageUndo.Name);
                     collider.sharedMesh = root.GetComponent<MeshFilter>().sharedMesh;
-                    root.AddComponent<FootstepSurface>().SetSurface(DirtSurface);
+                    Undo.AddComponent<FootstepSurface>(root).SetSurface(DirtSurface);
                 }
             }
 
@@ -73,15 +79,20 @@ namespace Demo.Editor
         {
             var go = scene.GetRootGameObjects().FirstOrDefault(r => r.TryGetComponent<PauseMenu>(out _));
             bool created = go == null;
-            if (created) go = new GameObject(PauseMenuName);
-            if (go.scene != scene) SceneManager.MoveGameObjectToScene(go, scene);
+            if (created)
+            {
+                go = new GameObject(PauseMenuName);
+                SceneManager.MoveGameObjectToScene(go, scene);
+                Undo.RegisterCreatedObjectUndo(go, VillageUndo.Name);
+            }
 
-            if (!go.TryGetComponent<UnityEngine.UIElements.UIDocument>(out var doc)) doc = go.AddComponent<UnityEngine.UIElements.UIDocument>();
-            if (!go.TryGetComponent<PauseMenu>(out _)) go.AddComponent<PauseMenu>();
-            doc.panelSettings = EnsurePauseMenuPanelSettings();
+            var doc = VillageUndo.Ensure<UnityEngine.UIElements.UIDocument>(go);
+            VillageUndo.Ensure<PauseMenu>(go);
+            var panelSettings = EnsurePauseMenuPanelSettings();
+            Undo.RecordObject(doc, VillageUndo.Name);
+            doc.panelSettings = panelSettings;
             doc.visualTreeAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.VisualTreeAsset>(PauseMenuUxmlPath);
             if (doc.visualTreeAsset == null) Debug.LogError($"[Demo] Esc 메뉴 UXML이 없습니다: {PauseMenuUxmlPath}");
-            EditorUtility.SetDirty(doc);
             return created;
         }
 
@@ -119,21 +130,26 @@ namespace Demo.Editor
             var roots = scene.GetRootGameObjects();
             var go = roots.FirstOrDefault(r => r.TryGetComponent<Weather.WeatherDirector>(out _));
             bool created = go == null;
-            if (created) go = new GameObject(WeatherName);
-            if (go.scene != scene) SceneManager.MoveGameObjectToScene(go, scene);
+            if (created)
+            {
+                go = new GameObject(WeatherName);
+                SceneManager.MoveGameObjectToScene(go, scene);
+                Undo.RegisterCreatedObjectUndo(go, VillageUndo.Name);
+            }
 
-            if (!go.TryGetComponent<Weather.WeatherDirector>(out _)) go.AddComponent<Weather.WeatherDirector>();
-            if (!go.TryGetComponent<Weather.WeatherVisuals>(out var visuals)) visuals = go.AddComponent<Weather.WeatherVisuals>();
-            if (!go.TryGetComponent<UnityEngine.UIElements.UIDocument>(out var doc)) doc = go.AddComponent<UnityEngine.UIElements.UIDocument>();
-            if (!go.TryGetComponent<Weather.WeatherAdminPanel>(out _)) go.AddComponent<Weather.WeatherAdminPanel>();
-            doc.panelSettings = EnsureWeatherPanelSettings();
+            VillageUndo.Ensure<Weather.WeatherDirector>(go);
+            var visuals = VillageUndo.Ensure<Weather.WeatherVisuals>(go);
+            var doc = VillageUndo.Ensure<UnityEngine.UIElements.UIDocument>(go);
+            VillageUndo.Ensure<Weather.WeatherAdminPanel>(go);
+            var panelSettings = EnsureWeatherPanelSettings();
+            Undo.RecordObject(doc, VillageUndo.Name);
+            doc.panelSettings = panelSettings;
             doc.visualTreeAsset = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.VisualTreeAsset>(WeatherScreenUxmlPath);
             if (doc.visualTreeAsset == null) Debug.LogError($"[Demo] 날씨 관리자 화면 UXML이 없습니다: {WeatherScreenUxmlPath}");
-            EditorUtility.SetDirty(doc);
 
             var sun = roots.SelectMany(r => r.GetComponentsInChildren<Light>(true)).FirstOrDefault(l => l.type == LightType.Directional);
+            Undo.RecordObject(visuals, VillageUndo.Name);
             visuals.Configure(sun, camera != null ? camera.transform : null);
-            EditorUtility.SetDirty(visuals);
             return created;
         }
 

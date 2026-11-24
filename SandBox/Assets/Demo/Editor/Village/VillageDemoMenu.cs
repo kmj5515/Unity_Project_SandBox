@@ -61,50 +61,63 @@ namespace Demo.Editor
             }
         }
 
+        // 아래 고치기 메뉴는 씬을 저장하지 않는다. 메뉴 하나가 Undo 한 번(Ctrl+Z)으로 되돌아가고, 저장은 사용자가 한다.
+        // 맵 에셋의 스폰·래퍼 프리팹·메시 같은 에셋 파일 변경은 Undo 대상이 아니다.
+
         /// <summary>
-        /// 이미 만든 데모 씬에 플레이어와 추적 카메라를 넣거나 새로 고친다.
+        /// 이미 만든 데모 씬에 플레이어와 추적 카메라를 넣거나 고친다.
         /// 맵의 스폰 지점을 씬에 맞춘 뒤(없으면 데모 스폰 추가) 플레이어를 기본 스폰에 세운다.
-        /// 스폰이 없으면 기존 플레이어 자리를 그대로 쓴다.
+        /// 기존 플레이어는 지우지 않고 빠진 컴포넌트·참조만 채운다. 스폰이 없으면 기존 자리를 그대로 쓴다.
         /// </summary>
         [MenuItem("Tools/Demo/마을 데모 플레이어 배치", priority = 11)]
         private static void PlacePlayerMenu()
         {
-            if (!TryOpenDemoScene("마을 데모 플레이어 배치", out var scene)) return;
+            const string title = "마을 데모 플레이어 배치";
+            if (!TryOpenDemoScene(title, out var scene)) return;
 
+            int group = VillageUndo.Begin(title);
             VillagePlayerSetup.SyncSpawns(scene);
-            var player = VillagePlayerSetup.PlacePlayer(scene);
+            var player = VillagePlayerSetup.PlacePlayer(scene, out bool created);
             VillageSceneServices.SetupAudio(scene);
+            VillageUndo.End(group);
             EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
             Selection.activeGameObject = player;
-            Debug.Log($"[VillageDemo] 플레이어 배치 완료 — {(AssetDatabase.LoadAssetAtPath<GameObject>(VillagePlayerSetup.AvatarPrefabPath) != null ? "Chibi 아바타" : "캡슐(아바타 없음)")}, 위치 {player.transform.position}");
+            Debug.Log($"[VillageDemo] 플레이어 배치 완료(저장 안 함) — {(created ? "새로 만듦" : "기존 플레이어 유지")}, 위치 {player.transform.position}");
         }
 
         /// <summary>
-        /// 흙길 바닥·남쪽 숲띠·배경 산을 다시 만든다. 맵 데이터가 아니라 씬에만 있는 것들이다.
+        /// 흙길 바닥·남쪽 숲띠·배경 산을 지우고 다시 만든다. 맵 데이터가 아니라 씬에만 있는 것들이다.
         /// 길 래퍼 높이 보정도 함께 한다. 플레이어·맵 배치는 건드리지 않는다.
         /// </summary>
         [MenuItem("Tools/Demo/마을 데모 배경 새로 고침", priority = 12)]
         private static void RebuildDecorMenu()
         {
-            if (!TryOpenDemoScene("마을 데모 배경 새로 고침", out var scene)) return;
+            const string title = "마을 데모 배경 새로 고침";
+            if (!TryOpenDemoScene(title, out var scene)) return;
+            if (!EditorUtility.DisplayDialog(title,
+                    "흙길 바닥·남쪽 숲·배경 산을 지우고 다시 만듭니다.\n그 안을 손으로 고친 내용은 사라집니다.\n\n씬은 저장하지 않으며 Ctrl+Z 로 되돌릴 수 있습니다.",
+                    "다시 만들기", "취소"))
+                return;
 
+            int group = VillageUndo.Begin(title);
             int lifted = VillageDefinitionBuilder.EnsurePathLift();
             VillageDecor.RebuildDecor(scene);
+            VillageUndo.End(group);
             EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-            Debug.Log($"[VillageDemo] 배경 새로 고침 완료 — 흙길·남쪽 숲·배경 산" + (lifted > 0 ? $", 길 래퍼 {lifted}개 높이 보정" : ""));
+            Debug.Log($"[VillageDemo] 배경 새로 고침 완료(저장 안 함) — 흙길·남쪽 숲·배경 산" + (lifted > 0 ? $", 길 래퍼 {lifted}개 높이 보정" : ""));
         }
 
         [MenuItem("Tools/Demo/마을 데모 오디오 배치", priority = 13)]
         private static void SetupAudioMenu()
         {
-            if (!TryOpenDemoScene("마을 데모 오디오 배치", out var scene)) return;
+            const string title = "마을 데모 오디오 배치";
+            if (!TryOpenDemoScene(title, out var scene)) return;
 
+            int group = VillageUndo.Begin(title);
             string report = VillageSceneServices.SetupAudio(scene);
+            VillageUndo.End(group);
             EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-            Debug.Log($"[VillageDemo] 오디오 배치 완료 — {report}");
+            Debug.Log($"[VillageDemo] 오디오 배치 완료(저장 안 함) — {report}");
         }
 
         /// <summary>

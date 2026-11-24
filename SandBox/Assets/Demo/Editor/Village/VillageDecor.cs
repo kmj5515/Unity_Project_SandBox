@@ -5,7 +5,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using static Demo.Editor.VillageDemoConfig;
-using Object = UnityEngine.Object;
 using Random = System.Random;
 
 namespace Demo.Editor
@@ -15,15 +14,31 @@ namespace Demo.Editor
     /// </summary>
     internal static class VillageDecor
     {
-        /// <summary>흙길 바닥·남쪽 숲띠·배경 산을 다시 만든다. 플레이어·맵 배치는 건드리지 않는다.</summary>
+        /// <summary>
+        /// 흙길 바닥·남쪽 숲띠·배경 산을 다시 만든다. 플레이어·맵 배치는 건드리지 않는다.
+        /// <see cref="GeneratedDecor"/> 표시가 붙은 루트만 지운다. 표시가 하나도 없는 예전 씬이면 이름으로 찾는다.
+        /// 지우기·만들기는 Undo 에 남는다(흙길 메시 에셋은 같은 시드로 다시 쓰므로 결과가 같다).
+        /// </summary>
         internal static void RebuildDecor(Scene scene)
         {
-            foreach (var root in scene.GetRootGameObjects())
-                if (root.name is BackdropName or RoadBedName or OutskirtsName) Object.DestroyImmediate(root);
+            foreach (var root in FindDecorRoots(scene)) Undo.DestroyObjectImmediate(root);
 
             var center = new Vector3(MapSize.x * 0.5f, 0f, MapSize.z * 0.5f);
             foreach (var go in new[] { CreateRoadBed(), CreateOutskirts(), CreateBackdrop(center) })
+            {
+                go.AddComponent<GeneratedDecor>();
                 SceneManager.MoveGameObjectToScene(go, scene);
+                Undo.RegisterCreatedObjectUndo(go, "배경 새로 고침");
+            }
+        }
+
+        private static GameObject[] FindDecorRoots(Scene scene)
+        {
+            var roots = scene.GetRootGameObjects();
+            var marked = roots.Where(r => r.TryGetComponent<GeneratedDecor>(out _)).ToArray();
+            return marked.Length > 0
+                ? marked
+                : roots.Where(r => r.name is BackdropName or RoadBedName or OutskirtsName).ToArray();
         }
 
         /// <summary>

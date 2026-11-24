@@ -52,7 +52,7 @@ namespace Demo.Editor
             using (var zones = ZoneBridge.Current?.CreateSceneSync(service, mapRoot)) zones?.Sync();
             using (var spawns = new SpawnSceneSync(service, mapRoot)) spawns.Sync();
 
-            VillagePlayerSetup.PlacePlayer(scene);
+            VillagePlayerSetup.PlacePlayer(scene, out _);
             VillageSceneServices.SetupAudio(scene);
             EditorSceneManager.SaveScene(scene, path);
             return path;
