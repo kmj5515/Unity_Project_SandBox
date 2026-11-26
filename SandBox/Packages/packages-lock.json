@@ -17,27 +17,27 @@
       "hash": "7c0f199fe0d3fc528024488ccd671e6c7b27745b"
     },
     "com.kmj5515.audio": {
-      "version": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio#v1.0.0",
+      "version": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "1fc11b740b76c2f478c94d6acfa5667dd03557b2"
+      "hash": "c8fe0eea3722d3600c64a693309db22652634bd0"
     },
     "com.kmj5515.audio.wwise": {
-      "version": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio.wwise#v1.0.0",
+      "version": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio.wwise#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.kmj5515.audio": "1.0.0"
+        "com.kmj5515.audio": "1.1.0"
       },
-      "hash": "1fc11b740b76c2f478c94d6acfa5667dd03557b2"
+      "hash": "c8fe0eea3722d3600c64a693309db22652634bd0"
     },
     "com.kmj5515.maptool": {
-      "version": "https://github.com/kmj5515/unity-maptool.git#v1.0.1",
+      "version": "https://github.com/kmj5515/unity-maptool.git#v1.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "57b89a472e5b2631ad43840275b363450563d069"
+      "hash": "7450eee371ca66aef5afe458b254b6e887764d29"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",

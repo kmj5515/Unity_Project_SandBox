@@ -344,21 +344,63 @@ public interface IAudioClient
 
 "마을 데모 맵 생성"과 "마을 데모 플레이어 배치"도 내부적으로 이 단계를 호출한다.
 
+### 이름 검증과 빌드 게이트
+
+메뉴: `Tools/Audio/Wwise 이름 검사`. 빌드할 때는 자동으로 실행된다.
+
+이름이 틀리면 컴파일 오류도 예외도 없이 소리만 나지 않는다. 그래서 게임이 쓰는 이름을 **Wwise가 뱅크와 함께 생성하는 `SoundbanksInfo.json`**과 대조한다. 이 파일에는 실제로 뱅크에 들어간 이름만 있으므로, 런타임이 쓸 수 있는 이름과 정확히 같다. 이 파일은 Wwise에서 뱅크를 다시 생성할 때마다 갱신된다.
+
+| 검사 대상 | 어디서 모으나 |
+|---|---|
+| 앰비언스 이벤트, 리버브 Aux 버스, 뱅크 | 모든 `AudioZoneProfile` 에셋 |
+| 볼륨 RTPC | `VolumeSettings`의 채널 3개 |
+| 발소리 이벤트, Switch 그룹, 기본 표면, 뱅크 | 프리팹과 씬의 `FootstepAudio` |
+| 표면 Switch 값 | 프리팹과 씬의 `FootstepSurface` (같은 오브젝트에 `FootstepAudio`가 없으면 그룹은 `Footstep_Surface`로 본다) |
+
+| 심각도 | 종류 | 이유 |
+|---|---|---|
+| **오류** (빌드 실패) | 이벤트, 뱅크, Aux 버스 | 소리가 아예 나지 않는다 |
+| 경고 | RTPC, Switch 그룹, Switch 값 | 기본값으로 동작은 한다 |
+
+- Wwise는 이름을 소문자로 해시하므로 **대소문자 차이는 문제로 보지 않는다.**
+- 오타에는 가장 가까운 이름을 제안한다(`'Play_Amb_Forrest' … 'Play_Amb_Forest'을(를) 말한 건가요?`).
+- 빌드 게이트(`WwiseNameBuildGate`)는 빌드 시작 시 에셋을 검사하고, 씬은 **빌드에 들어가는 씬이 처리될 때 그 씬만** 검사한다. 플레이 모드 진입에서는 돌지 않는다.
+- `SoundbanksInfo.json`이 없으면(뱅크를 아직 생성하지 않음) 기준이 없으므로 경고만 남기고 빌드를 통과시킨다.
+- 메뉴는 **열려 있는 씬만** 검사한다. 프리팹 검사는 `Assets`의 프리팹을 전부 읽으므로 프로젝트가 커지면 느려질 수 있다.
+
+첫 실행 결과(이름 17개): 오류 0, 경고 3. **볼륨 RTPC 3개(`Volume_Master`, `Volume_Ambience`, `Volume_SFX`)가 Wwise 프로젝트에 없다.** 볼륨 슬라이더는 저장되고 움직이지만 실제 소리에는 영향이 없는 상태다(부록 참고).
+
 ---
 
 ## 9. 테스트
 
-### 코어 — EditMode 51개, Wwise 없이 돈다
+### 코어 — EditMode 69개, Wwise 없이 돈다
 
 | 파일 | 개수 | 검증 |
 |---|---|---|
 | `ZoneTrackerTests` | 19 | 존 전환 규칙 전부 |
+| `AudioNameValidatorTests` | 14 | 이름 대조, 대소문자 무시, 오타 제안, 심각도, Switch 그룹별 검사 |
 | `SoundBankManagerTests` | 11 | 참조 카운트, 지연 언로드, 실패 처리 |
 | `FootstepAudioTests` | 11 | 레이캐스트 판정, 스위치 생략, 뱅크 대기 |
 | `VolumeSettingsTests` | 8 | clamp, 저장, Bind 타이밍 |
+| `BankChurnTests` | 4 | 존 왕복 시 뱅크 로드 횟수 계측 (아래 표) |
 | `AudioZoneDebugDrawTests` | 2 | |
 
 `FakeAudioService`, `FakeSoundBankBackend`, `MemoryVolumeStore`를 끼워 Wwise 없이 전부 검증한다.
+
+`BankChurnTests`는 마을 존(뱅크 `Amb_Village`)과 숲 존(뱅크 `Amb_Forest`)을 10회 왕복하는 시나리오다. 지연 언로드 값을 바꾸면 이 수치가 바뀌어 테스트가 깨진다.
+
+| 언로드 지연 | 존 체류 | 뱅크 로드 | 언로드 | 최대 상주 뱅크 |
+|---|---|---|---|---|
+| 0초 | 3초 | 21 | 20 | 1 |
+| 10초 (기본) | 3초 | 2 | 0 | 2 |
+| 10초 (기본) | 30초 | 21 | 20 | 1 |
+
+짧게 오갈 때는 로드가 90% 줄고 뱅크 하나를 더 들고 있다. 지연보다 오래 머물면 지연이 없는 경우와 같다.
+
+### Wwise 에디터 — EditMode 6개
+
+`SoundbanksInfoReaderTests`: `SoundbanksInfo.json`에서 종류별 이름 읽기, 미디어 파일명을 이벤트로 오인하지 않기, 여러 플랫폼 파일 합치기, 비었거나 일부만 있는 JSON.
 
 ### Wwise — PlayMode 통합 테스트 4개
 
@@ -382,7 +424,8 @@ public interface IAudioClient
 | 뱅크가 안 내려간다 | `Update`에서 `Tick()`이 안 돌고 있다 (bootstrap이 비활성) |
 | `Awake`에서 소리를 냈는데 무시된다 | `Initialize`는 `Start`에 온다. `IAudioClient`를 구현해서 거기서 시작하라 |
 | 존 리버브가 발소리에 안 걸린다 | `AudioZoneListener`와 `FootstepAudio`가 다른 GameObject에 있다 |
-| 이름을 고쳤는데 조용하다 | Wwise 프로젝트 이름과 불일치. 콘솔 경고를 확인하라 (RTPC는 한 번만 경고한다) |
+| 이름을 고쳤는데 조용하다 | Wwise 프로젝트 이름과 불일치. `Tools/Audio/Wwise 이름 검사`를 돌려라. Wwise에서 이름을 바꿨다면 뱅크를 다시 생성해야 검사 기준도 바뀐다 |
+| 빌드가 "Wwise 이름 오류"로 실패한다 | 콘솔 목록의 에셋·씬에서 이름을 고친다. 제안된 이름이 있으면 대개 오타다 |
 | 동적 생성한 오브젝트가 소리를 안 낸다 | `Start` 이후 생성분은 `bootstrap.Initialize(client)`를 직접 불러야 한다 |
 | 빌드에서만 Init 뱅크가 없다 | `InitBankHolder.InitBank` 직렬화 참조가 비었다. 배치 메뉴를 다시 돌려라 |
 | `Audio.Wwise`가 통째로 사라졌다 | `com.audiokinetic.wwise.addressables`가 빠져서 `KMJ_WWISE`가 정의되지 않았다 |
@@ -392,6 +435,7 @@ public interface IAudioClient
 ## 부록: 미해결 / 확인 필요
 
 - `Assets/Wwise/Resources/WwiseRuntimeSettings.json`의 `LoadBanksAsynchronously`가 작업 트리에서 `true → false`로 바뀐 채 커밋되지 않았다. 이 플래그는 Wwise 기본 뱅크 로더용이라 Addressables 경로에 영향을 주는지 확인되지 않았다.
-- `AudioZoneProfile`의 이름 피커 드롭다운은 주석만 있고 미구현이다.
+- `AudioZoneProfile`의 이름 피커 드롭다운은 주석만 있고 미구현이다. 이름 오류는 지금은 검사 메뉴와 빌드 게이트로 잡는다.
+- Wwise 프로젝트의 Game Parameters가 비어 있다. `VolumeSettings`가 쓰는 RTPC `Volume_Master`, `Volume_Ambience`, `Volume_SFX`를 Wwise에 만들고 버스 볼륨에 연결해야 볼륨 슬라이더가 실제로 동작한다.
 - `AudioZoneProfile`이 맵의 `AudioZone` 컴포넌트로 베이크되는 경로는 MapTool(`MapData`) 쪽이다 — [maptool.md](maptool.md) 참고.
 - `GamePause`는 `timeScale = 0`이어도 Wwise 소리가 계속 난다는 주석만 있고, 이를 처리하는 코드는 확인되지 않았다.

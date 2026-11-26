@@ -111,6 +111,15 @@ InvalidScatter, InvalidZone, DuplicateId, NoSpawn, SpawnBlocked
 
 `TryFindSpawnBlocker(map, catalog, cell, out blocker)`는 public이라 외부에서도 쓴다 (데모 생성기가 빈 칸을 고를 때 쓴다).
 
+#### 빌드 전 검사 — `MapBuildCheck` / `MapBuildGate` (Editor)
+
+검증 탭은 누군가 열어야 돈다. 정의를 지우거나 크기를 바꾸면 아무도 열지 않은 맵이 깨진 채 빌드에 들어갈 수 있다. 그래서 **같은 규칙**(`EditorMapValidator`)을 프로젝트의 모든 `MapAsset`에 돌린다.
+
+- 메뉴: `Tools/Map Tool/모든 맵 검사`. 빌드할 때는 자동으로 실행된다.
+- 오류(겹침, 범위 이탈, 없는 정의, 중복 ID 등)가 하나라도 있으면 **빌드를 멈춘다.** 경고(스폰 없음, 프로필 비어 있음)는 통과한다.
+- 맵은 씬에 구워지므로 씬만 보고는 어느 맵이 빌드에 쓰이는지 알 수 없다. 그래서 **전부 검사하고**, 연습용이나 작업 중인 맵은 에셋 라벨 `MapTool-SkipBuildCheck`를 붙여 뺀다.
+- 현재 프로젝트 결과: 맵 2개, 오류 0, 경고 5(`Assets/Map.asset`의 프로필 미지정 존 4, 스폰 없음 1).
+
 ### `MapJson` — 텍스트 직렬화 (Core)
 
 `ToJson(map, pretty)` / `FromJson(string)`. `format: "MapTool.Map"`, `version: 1`.
@@ -294,7 +303,7 @@ new SpawnSceneSync(service, mapRoot).Sync();
 | 어셈블리 | 파일 (개수) |
 |---|---|
 | `MapTool.Core.Tests` | GridTests(7), PlacementTests(15), UndoTests(10), MapValidatorTests(12), MapJsonTests(10), ScatterTests(22), SpawnTests(19), ZoneTests(15) |
-| `MapTool.Editor.Tests` | MapSceneViewTests(8), ScatterSceneViewTests(8), ScatterBrushSceneTests(8), ScatterBrushStateTests(14), SpawnSceneSyncTests(11), IssueQuickFixTests(9), EditorMapValidatorTests(4), MapJsonSceneTests(2), FloorDetectionTests(2) |
+| `MapTool.Editor.Tests` | MapSceneViewTests(8), ScatterSceneViewTests(8), ScatterBrushSceneTests(8), ScatterBrushStateTests(14), SpawnSceneSyncTests(11), IssueQuickFixTests(9), EditorMapValidatorTests(4), MapBuildCheckTests(4), MapJsonSceneTests(2), FloorDetectionTests(2) |
 | `MapTool.Audio.Editor.Tests` | AudioZoneSceneSyncTests(8) |
 
 코어 테스트는 엔진과 무관해서 빠르게 돈다. 규칙을 바꿀 때 먼저 여기를 깨뜨려 보면 된다.
@@ -314,6 +323,7 @@ new SpawnSceneSync(service, mapRoot).Sync();
 | 저장했는데 다음에 열면 비어 있다 | **맵 에셋만 저장하면 안 된다. 씬도 저장해야 한다** |
 | 플레이하면 플레이어가 엉뚱한 데 있다 | `PlayerSpawner`가 기본 스폰으로 옮긴 것이다. 에디터라면 "여기서 플레이"로 고른 스폰일 수도 있다 |
 | 검증에 "스폰 지점이 없습니다" | 스폰을 추가하지 않은 옛 맵이다 |
+| 빌드가 "맵 검증 오류"로 실패한다 | 콘솔에 적힌 맵을 Map Tool 검증 탭에서 고친다. 빌드에 쓰지 않는 맵이면 라벨 `MapTool-SkipBuildCheck`를 붙인다 |
 
 ---
 
