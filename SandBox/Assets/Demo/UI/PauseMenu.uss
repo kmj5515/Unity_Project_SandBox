@@ -79,8 +79,38 @@
 .pm-button--primary:focus {
     background-color: rgba(110, 190, 255, 0.32);
 }
-.pm-button--quit {
+.pm-button--gap {
+    margin-top: 8px;
+}
+.pm-button--gap-large {
     margin-top: 22px;
+}
+.pm-button--quit {
+    margin-top: 8px;
+    color: var(--pm-warn);
+}
+
+.pm-panel--hidden {
+    display: none;
+}
+
+/* ── 저장 알림 ── */
+.pm-toast {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: rgba(18, 21, 30, 0.9);
+    color: var(--pm-text);
+    font-size: 17px;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+.pm-toast--hidden {
+    opacity: 0;
+}
+.pm-toast--error {
     color: var(--pm-warn);
 }
 

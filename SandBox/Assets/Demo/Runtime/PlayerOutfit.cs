@@ -45,6 +45,28 @@ namespace Demo
         public DressController Avatar => avatar;
         public DressDemoSettings Settings => settings;
 
+        /// <summary>
+        /// 시작할 때 입을 모습(DressPreset JSON). Start 전에 정하면 저장 파일·기본 구성 대신 이걸 입는다(불러오기용).
+        /// 깨진 JSON이면 경고 후 평소대로 입는다.
+        /// </summary>
+        public string StartPresetJson { get; set; }
+
+        /// <summary>
+        /// 지금 모습(저장용). 다 입기 전이면 입으려던 모습을 돌려준다. 아무것도 모르면 null.
+        /// </summary>
+        public string CurrentPresetJson
+        {
+            get
+            {
+                if (dressed && avatar != null && avatar.PendingCount == 0)
+                    return DressPresets.Capture(avatar, avatar.GetComponent<AvatarAppearance>()).ToJson();
+                return startedFromJson;
+            }
+        }
+
+        private bool dressed;
+        private string startedFromJson;
+
         private void Awake()
         {
             if (customizeScreen == null)
@@ -104,16 +126,34 @@ namespace Demo
         private async UniTaskVoid DressAsync()
         {
             var ct = this.GetCancellationTokenOnDestroy();
-            if (useSavedPreset && DressPresetFile.TryLoad(DressDemo.PresetPath, out var saved))
-                await DressPresets.ApplyAsync(saved, settings.Catalog, avatar, avatar.GetComponent<AvatarAppearance>(), ct);
+            if (TryGetStartPreset(out var preset))
+            {
+                startedFromJson = preset.ToJson();
+                await DressPresets.ApplyAsync(preset, settings.Catalog, avatar, avatar.GetComponent<AvatarAppearance>(), ct);
+            }
             else
+            {
                 await avatar.EquipManyAsync(settings.DefaultLoadout.Where(i => i != null), ct);
+            }
+            dressed = true;
 
             // 다 입은 뒤에 대상을 정해야 '돌아가기'가 되돌릴 기준 모습이 완성된 상태로 잡힌다.
             // 그 전까지는 버튼도 숨어 있고 단축키도 무시된다.
             if (customizeScreen == null) return;
             var setup = new DressCustomizeSetup(settings.Catalog, settings.TabLayout, settings.Palette, settings.RandomRules);
             screenReady = customizeScreen.SetTarget(avatar, provider, setup);
+        }
+
+        // 불러온 저장의 모습 → 꾸미기 데모에서 저장한 모습 → 없음(기본 구성) 순.
+        private bool TryGetStartPreset(out DressPreset preset)
+        {
+            preset = null;
+            if (!string.IsNullOrEmpty(StartPresetJson))
+            {
+                if (DressPreset.TryParse(StartPresetJson, out preset)) return true;
+                Debug.LogWarning("[PlayerOutfit] 저장된 옷차림을 읽을 수 없어 평소 모습으로 입습니다.", this);
+            }
+            return useSavedPreset && DressPresetFile.TryLoad(DressDemo.PresetPath, out preset);
         }
 
         private void OnOpenPressed(InputAction.CallbackContext _)

@@ -1,0 +1,91 @@
+/* 타이틀 화면. 버튼·패널·슬라이더는 PauseMenu.uss를 그대로 쓰고 배치와 로고만 여기서 정한다. */
+.title-root {
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(12, 14, 20);
+}
+
+.title-column {
+    width: 520px;
+    align-items: stretch;
+}
+
+.title-logo {
+    font-size: 72px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+    margin: 0;
+    padding: 0;
+}
+.title-subtitle {
+    font-size: 20px;
+    color: var(--pm-text-dim);
+    -unity-text-align: middle-center;
+    margin: 4px 0 36px 0;
+    padding: 0;
+}
+
+.title-panel {
+    width: auto;
+    padding-bottom: 24px;
+}
+
+.title-continue {
+    align-items: flex-start;
+}
+.title-continue__name {
+    margin: 0;
+    padding: 0;
+    -unity-font-style: bold;
+}
+.title-continue__detail {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 14px;
+    -unity-font-style: normal;
+    color: var(--pm-text-dim);
+    white-space: normal;
+}
+
+.title-message {
+    margin: 14px 0 0 0;
+    padding: 0;
+    font-size: 16px;
+    color: var(--pm-warn);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    display: none;
+}
+
+.title-loading {
+    padding: 24px 6px;
+}
+.title-loading__text {
+    margin: 0 0 12px 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    color: var(--pm-text-dim);
+}
+.title-loading__bar {
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+.title-loading__fill {
+    width: 0;
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--pm-accent);
+}
+
+.title-version {
+    position: absolute;
+    right: 24px;
+    bottom: 18px;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--pm-text-dim);
+}

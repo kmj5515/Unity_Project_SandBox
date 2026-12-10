@@ -25,7 +25,12 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
    - Cookii Studio *3D Low-Poly Modular Chibi Everyday Citizens* → `Assets/Cookii Studio/…`
 2. `Tools/AvatarDress/Chibi 콘텐츠 생성` → 캐릭터·옷 Addressables 콘텐츠
 3. `Tools/Demo/마을 데모 맵 생성` → `Assets/LocalContent/Village/Demo/VillageDemo.unity`가 열린다
-4. 플레이
+4. `Assets/Scenes/Title.unity`(타이틀)에서 플레이. 마을 씬을 바로 플레이해도 된다(새 게임과 같다)
+
+타이틀: 이어하기(가장 최근 저장) / 새 게임 / 불러오기 / 설정(볼륨) / 종료.
+저장은 자동 저장 1칸 + 수동 3칸(`persistentDataPath/saves/*.json`)이고 플레이 시간, 옷차림, 날씨·계절·시각, 플레이어 위치·방향을 담는다.
+일시정지 메뉴 '저장'으로 수동 저장하고, 5분마다·게임 종료 때·'타이틀로' 갈 때 자동 저장한다.
+타이틀 씬은 `Tools/Demo/타이틀 씬 만들기`로 다시 만들 수 있다(빌드 설정 맨 앞에 둔다).
 
 | 동작 | 키보드·마우스 | 패드 |
 |---|---|---|
@@ -33,12 +38,12 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 | 카메라 회전 | Q / E | LB / RB |
 | 줌 | 휠 | 오른쪽 스틱 위아래 |
 | 옷 갈아입기 | C | Y |
-| 일시정지 메뉴 (볼륨, 종료) | Esc | Start (닫기 B) |
+| 일시정지 메뉴 (저장, 볼륨, 타이틀로, 종료) | Esc | Start (닫기·돌아가기 B) |
 | 디버그: 로더 통계 / 날씨 관리자 | F1 / F2 (개발 빌드만) | — |
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 399개(엔진 없이 몇 초), PlayMode 4개(실제 Wwise 엔진).
+`Window > General > Test Runner` → EditMode 429개(엔진 없이 몇 초), PlayMode 4개(실제 Wwise 엔진).
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 
 빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 날씨·일시정지 이름, 맵. 오류가 있으면 빌드가 멈춘다.

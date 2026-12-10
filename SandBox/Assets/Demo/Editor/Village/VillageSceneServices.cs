@@ -97,7 +97,7 @@ namespace Demo.Editor
         }
 
         /// <summary>Esc 메뉴용 패널 설정. 꾸미기(0)·날씨 관리자(100) 화면보다 위에 그려 뒤를 가린다. 없을 때만 만든다.</summary>
-        private static UnityEngine.UIElements.PanelSettings EnsurePauseMenuPanelSettings()
+        internal static UnityEngine.UIElements.PanelSettings EnsurePauseMenuPanelSettings()
         {
             var settings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(PauseMenuPanelSettingsPath);
             if (settings != null) return settings;

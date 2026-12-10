@@ -1,0 +1,68 @@
+/* 저장 슬롯 목록(SaveSlotListView). 일시 정지 메뉴와 타이틀 화면이 함께 쓴다. */
+
+.slot-list {
+    margin: 4px 0 8px 0;
+}
+
+.slot-row {
+    flex-direction: row;
+    align-items: stretch;
+    margin: 0 0 8px 0;
+}
+
+.slot {
+    flex-grow: 1;
+    margin: 0;
+    padding: 12px 16px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+    align-items: flex-start;
+    color: rgb(238, 240, 246);
+}
+.slot:hover,
+.slot:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(110, 190, 255, 0.5);
+}
+.slot:disabled {
+    opacity: 0.45;
+}
+.slot--armed {
+    border-color: rgb(255, 196, 110);
+    background-color: rgba(255, 196, 110, 0.12);
+}
+
+.slot__name {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+.slot__detail {
+    margin: 4px 0 0 0;
+    padding: 0;
+    font-size: 15px;
+    color: rgb(150, 156, 175);
+}
+.slot--empty .slot__detail {
+    -unity-font-style: italic;
+}
+.slot--armed .slot__detail {
+    color: rgb(255, 196, 110);
+}
+
+.slot__delete {
+    margin: 0 0 0 8px;
+    padding: 0 14px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgb(255, 140, 120);
+    font-size: 15px;
+}
+.slot__delete:hover,
+.slot__delete:focus {
+    background-color: rgba(255, 140, 120, 0.18);
+}

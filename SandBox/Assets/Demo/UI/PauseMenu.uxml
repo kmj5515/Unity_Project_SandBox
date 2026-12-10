@@ -1,11 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="PauseMenu.uss" />
+    <Style src="SaveSlots.uss" />
     <ui:VisualElement name="root" class="pm-root" picking-mode="Ignore">
         <!-- 화면 전체를 어둡게 덮어 뒤의 버튼(옷 갈아입기 등)이 눌리지 않게 한다 -->
         <ui:VisualElement name="overlay" class="pm-overlay pm-overlay--hidden">
             <ui:VisualElement name="panel" class="pm-panel">
                 <ui:Label text="일시 정지" class="pm-title" />
                 <ui:Button name="resume-button" text="계속하기" class="pm-button pm-button--primary" />
+                <ui:Button name="save-button" text="저장" class="pm-button pm-button--gap" />
 
                 <ui:VisualElement class="pm-section-row">
                     <ui:Label text="소리" class="pm-section" />
@@ -28,9 +30,20 @@
                     <ui:Label name="volume-sfx-value" text="100%" class="pm-row__value" />
                 </ui:VisualElement>
 
+                <ui:Button name="title-button" text="타이틀로" class="pm-button pm-button--gap-large" />
                 <ui:Button name="quit-button" text="게임 종료" class="pm-button pm-button--quit" />
-                <ui:Label text="Esc  계속하기" class="pm-hint" />
+                <ui:Label text="Esc / B  계속하기" class="pm-hint" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="save-panel" class="pm-panel pm-panel--hidden">
+                <ui:Label text="저장" class="pm-title" />
+                <ui:VisualElement name="save-slots" class="slot-list" />
+                <ui:Button name="save-back-button" text="돌아가기" class="pm-button" />
+                <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- 저장 알림. 메뉴가 닫혀 있어도(자동 저장) 잠깐 보인다 -->
+        <ui:Label name="toast" text="" class="pm-toast pm-toast--hidden" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

@@ -1,17 +1,20 @@
+using System.Linq;
 using Audio;
 using AvatarDress.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
 namespace Demo
 {
     /// <summary>
-    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 볼륨(전체·환경음·효과음) / 기본값으로 / 게임 종료.
+    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 저장 / 볼륨(전체·환경음·효과음) / 타이틀로 / 게임 종료.
     /// 열린 동안 게임을 멈추고(GamePause) 볼륨은 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
     /// 멈춘 동안에는 일시정지 RTPC(기본 Game_Paused = 1)를 보내 Wwise가 효과음을 끄고 환경음을 낮춘다.
-    /// 열린 동안 패드 B는 메뉴를 닫는다.
+    /// '저장'은 수동 슬롯 3칸 중 하나에 저장한다(차 있는 칸은 한 번 더 눌러야 덮어쓴다). '타이틀로'는 자동 저장 후 타이틀 씬을 연다.
+    /// Esc·패드 B는 저장 화면이면 돌아가기, 아니면 메뉴 닫기. 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다.
     /// 옷 갈아입기 화면이 열려 있으면 Esc는 그 화면의 '돌아가기'가 쓰므로 이 메뉴는 열리지 않는다.
     /// 화면은 UI Toolkit(PauseMenu.uxml/uss)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
     /// 오디오 서비스는 WwiseAudioBootstrap이 IAudioClient로 넘겨준다. 없으면 값 저장·화면만 동작한다.
@@ -26,6 +29,8 @@ namespace Demo
         [SerializeField] private DressCustomizeScreen customizeScreen;
         [Tooltip("멈춘 동안 1, 아니면 0을 보내는 Wwise RTPC. 비우면 보내지 않는다")]
         [SerializeField] private string pausedRtpc = DefaultPausedRtpc;
+        [Tooltip("'타이틀로'가 여는 씬. 빌드 설정에 없으면 버튼을 숨긴다")]
+        [SerializeField] private string titleScene = TitleMenu.DefaultSceneName;
 
         public const string DefaultPausedRtpc = "Game_Paused";
         private const string GamepadToggle = "<Gamepad>/start";
@@ -37,13 +42,14 @@ namespace Demo
         [Header("글꼴")]
         [Tooltip("비우면 아래 OS 글꼴 중 처음 찾은 것을 쓴다.")]
         [SerializeField] private FontAsset font;
-        [SerializeField] private string[] osFontFamilies = { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR" };
+        [SerializeField] private string[] osFontFamilies = UiFonts.DefaultFamilies;
 
-        private static FontAsset osFont;
         private UIDocument document;
         private PauseMenuView view;
         private VolumeSettings volume;
+        private GameSaveController saves;
         private bool open;
+        private bool leaving;
         private bool dressOpenLastFrame;
         private bool warned;
 
@@ -58,6 +64,8 @@ namespace Demo
         private bool DressHasEscape =>
             customizeScreen != null && (customizeScreen.IsOpen || dressOpenLastFrame);
 
+        private bool CanGoToTitle => !string.IsNullOrEmpty(titleScene) && Application.CanStreamedLevelBeLoaded(titleScene);
+
         private void Awake()
         {
             document = GetComponent<UIDocument>();
@@ -66,6 +74,14 @@ namespace Demo
             Volume.Changed += OnVolumeChanged;
             InputDefaults.EnsureGamepadBinding(toggle, GamepadToggle);
             GamePause.Changed += OnPauseChanged;
+        }
+
+        // 저장 담당은 씬이 열린 직후(sceneLoaded) 만들어질 수 있어서 Start에서 잡는다.
+        private void Start()
+        {
+            saves = GameSaveController.Current;
+            if (saves != null) saves.Saved += OnSaved;
+            view?.SetAvailable(saves != null, CanGoToTitle);
         }
 
         public void Initialize(IAudioService audioService, SoundBankManager bankManager)
@@ -98,6 +114,7 @@ namespace Demo
         private void OnDestroy()
         {
             if (volume != null) volume.Changed -= OnVolumeChanged;
+            if (saves != null) saves.Saved -= OnSaved;
             GamePause.Changed -= OnPauseChanged;
             back.Dispose();
         }
@@ -109,7 +126,9 @@ namespace Demo
 
         private void OnBackPressed(InputAction.CallbackContext _)
         {
-            if (open) Close();
+            if (!open) return;
+            if (view != null && view.IsSaveOpen) view.ShowMain();
+            else Close();
         }
 
         private static InputAction DefaultToggle()
@@ -123,7 +142,7 @@ namespace Demo
 
         public void Open()
         {
-            if (open || view == null) return;
+            if (open || leaving || view == null) return;
             open = true;
             GamePause.Pause();
             foreach (var channel in VolumeSettings.Channels) view.ShowVolume(channel, Volume.Get(channel));
@@ -141,14 +160,56 @@ namespace Demo
 
         private void OnTogglePressed(InputAction.CallbackContext _)
         {
-            if (open) Close();
-            else if (!DressHasEscape) Open();
+            if (open)
+            {
+                if (view != null && view.IsSaveOpen) view.ShowMain();
+                else Close();
+            }
+            else if (!DressHasEscape)
+            {
+                Open();
+            }
         }
 
         private void OnVolumeChanged(VolumeChannel channel, int value) => view?.ShowVolume(channel, value);
 
+        // ───── 저장 ─────
+
+        private void ShowSaveSlots()
+        {
+            if (saves == null || view == null) return;
+            view.ShowSave(SaveStore.ManualSlots.Select(slot =>
+                new SaveSlotListView.Row(slot, saves.Store.TryLoad(slot, out var data) ? data : null)));
+        }
+
+        private void OnSlotChosen(string slot)
+        {
+            if (saves == null) return;
+            if (saves.SaveTo(slot)) view?.ShowMain();
+            else ShowSaveSlots();
+        }
+
+        private void OnSaved(string slot, bool ok, bool auto)
+        {
+            if (view == null) return;
+            if (!ok) view.ShowToast($"{SaveFormat.SlotName(slot)}에 저장하지 못했습니다", error: true);
+            else view.ShowToast(auto ? "자동 저장했습니다" : $"{SaveFormat.SlotName(slot)}에 저장했습니다");
+        }
+
+        // ───── 나가기 ─────
+
+        private void GoToTitle()
+        {
+            if (leaving || !CanGoToTitle) return;
+            leaving = true;
+            saves?.Autosave();
+            Close(); // 시간과 일시정지 RTPC를 되돌린 뒤 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
+            SceneManager.LoadSceneAsync(titleScene);
+        }
+
         private static void Quit()
         {
+            // 자동 저장은 GameSaveController.OnApplicationQuit가 한다.
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -175,31 +236,13 @@ namespace Demo
             view.ResumeClicked += Close;
             view.ResetClicked += Volume.ResetToDefaults;
             view.QuitClicked += Quit;
+            view.SaveClicked += ShowSaveSlots;
+            view.TitleClicked += GoToTitle;
             view.VolumeEdited += Volume.Set;
-            ApplyFont(root);
+            if (view.Slots != null) view.Slots.Chosen += OnSlotChosen;
+            UiFonts.Apply(root, font, osFontFamilies);
+            view.SetAvailable(saves != null, CanGoToTitle);
             view.SetOpen(open);
-        }
-
-        private void ApplyFont(VisualElement root)
-        {
-            var fa = font != null ? font : GetOsFont(osFontFamilies);
-            if (fa != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(fa);
-        }
-
-        private static FontAsset GetOsFont(string[] families)
-        {
-            if (osFont != null) return osFont;
-            if (families == null) return null;
-            foreach (var family in families)
-            {
-                if (string.IsNullOrEmpty(family)) continue;
-                var fa = FontAsset.CreateFontAsset(family, "Regular");
-                if (fa == null) continue;
-                fa.hideFlags = HideFlags.DontSave;
-                return osFont = fa;
-            }
-            Debug.LogWarning("[PauseMenu] 한글 글꼴을 찾지 못했습니다. PauseMenu의 Font 칸에 한글 폰트 에셋을 넣어 주세요.");
-            return null;
         }
     }
 }

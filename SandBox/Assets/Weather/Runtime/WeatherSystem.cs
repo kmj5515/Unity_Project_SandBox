@@ -79,6 +79,41 @@ namespace Weather
 
         public void SetTimeOfDay(float hours) => TimeOfDay = Mathf.Repeat(hours, 24f);
 
+        /// <summary>지금 상태를 저장용으로 뜬다.</summary>
+        public WeatherSnapshot Capture() => new()
+        {
+            Season = Season.ToString(),
+            Weather = Weather.ToString(),
+            TimeOfDay = TimeOfDay,
+            Precipitation = Precipitation,
+            Wind = Wind,
+            Cloudiness = Cloudiness,
+            Wetness = Wetness,
+            SnowCover = SnowCover,
+        };
+
+        /// <summary>
+        /// 저장한 상태로 전환 없이 바로 맞춘다. 모르는 계절·날씨 이름은 지금 값을 유지한다.
+        /// 세기 값은 0~1로 자르고, 번개는 새로 예약한다. 계절이나 날씨가 바뀌면 Changed를 낸다.
+        /// </summary>
+        public void Restore(WeatherSnapshot snapshot)
+        {
+            var season = Enum.TryParse(snapshot.Season, out Season s) && Enum.IsDefined(typeof(Season), s) ? s : Season;
+            var weather = Enum.TryParse(snapshot.Weather, out WeatherKind w) && Enum.IsDefined(typeof(WeatherKind), w) ? w : Weather;
+            bool changed = season != Season || weather != Weather;
+
+            Season = season;
+            Weather = weather;
+            TimeOfDay = Mathf.Repeat(snapshot.TimeOfDay, 24f);
+            Precipitation = Mathf.Clamp01(snapshot.Precipitation);
+            Wind = Mathf.Clamp01(snapshot.Wind);
+            Cloudiness = Mathf.Clamp01(snapshot.Cloudiness);
+            Wetness = Mathf.Clamp01(snapshot.Wetness);
+            SnowCover = Mathf.Clamp01(snapshot.SnowCover);
+            ScheduleLightning();
+            if (changed) Changed?.Invoke();
+        }
+
         /// <summary>날씨와 관계없이 지금 번개를 친다(시연용). 거리는 설정 범위에서 고른다.</summary>
         public LightningStrike StrikeLightning()
         {
