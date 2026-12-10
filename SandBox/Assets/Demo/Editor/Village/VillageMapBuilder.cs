@@ -87,6 +87,75 @@ namespace Demo.Editor
         }
 
         /// <summary>
+        /// 집 세 채의 자리(점유 최소 칸)와 방향. 문이 남쪽(기본 카메라 쪽)을 보게 돌려 길에서 문이 보이게 한다.
+        /// 동·서를 보는 문은 북쪽을 바라보는 기본 카메라에서 벽이 옆으로 누워 거의 보이지 않아 쓰지 않는다.
+        /// 원본(R0)에서 House_1·2 의 문은 +z 면, House_3 는 -x 면에 있다. R90 = 위에서 볼 때 시계 방향 90°.
+        ///  - House_1: R180 → 문이 남쪽, 남북 길(x 29~33) 쪽 모서리 가까이. 가로등 줄(x 27)과 1칸, 남쪽 울타리(z 3)와 5칸 띄운다.
+        ///  - House_2: R180 → 문이 남쪽. 남북 길 건너편.
+        ///  - House_3: R270 → 문이 남쪽, 동서 길(z 25~29)을 바로 본다.
+        /// 문 위치(집 기준)는 <see cref="VillageInteriors"/>가 집의 회전을 따라 옮긴다.
+        /// </summary>
+        internal static readonly (string Name, Vector3Int Cell, GridRotation Rotation)[] HouseLayout =
+        {
+            ("House_1", new Vector3Int(15, 0, 9), GridRotation.R180),
+            ("House_2", new Vector3Int(38, 0, 10), GridRotation.R180),
+            ("House_3", new Vector3Int(13, 0, 32), GridRotation.R270),
+        };
+
+        /// <summary>
+        /// 이미 만든 맵의 집을 <see cref="HouseLayout"/> 자리·방향으로 옮긴다. 맵툴 커맨드로 옮기므로 맵툴에서 그대로 고칠 수 있다.
+        /// 새 자리에 꽃·바위(흩뿌린 장식)가 걸리면 치우고, 그 밖의 것이 걸리면 그 집은 두고 이유를 돌려준다.
+        /// </summary>
+        internal static string ApplyHouseLayout(MapAsset map)
+        {
+            var catalog = EditorObjectCatalog.LoadAll();
+            var service = new PlacementService(map.Data, catalog, PlacementService.CreateDefaultRules());
+            var lines = new List<string>();
+            int cleared = 0;
+
+            foreach (var (name, cell, rotation) in HouseLayout)
+            {
+                string id = IdOf(name);
+                var house = map.Data.Objects.FirstOrDefault(o => o.DefinitionId == id);
+                if (house.DefinitionId == null)
+                {
+                    lines.Add($"{name}: 맵에 없음");
+                    continue;
+                }
+                if (house.Cell == cell && house.Rotation == rotation)
+                {
+                    lines.Add($"{name}: 그대로");
+                    continue;
+                }
+
+                // 새 자리에 걸리는 흩뿌린 장식(꽃·바위)을 먼저 치운다. 화분(flower_pot)은 손으로 놓은 소품이라 두지 않는다.
+                if (catalog.TryGet(id, out var definition))
+                {
+                    var target = house.WithPose(cell, rotation).GetBounds(definition);
+                    var decor = map.Data.Objects
+                        .Where(o => o.InstanceId != house.InstanceId && IsScatteredDecor(o.DefinitionId))
+                        .Where(o => catalog.TryGet(o.DefinitionId, out var d) && OverlapsXZ(o.GetBounds(d), target))
+                        .Select(o => o.InstanceId).ToList();
+                    foreach (int instance in decor)
+                        if (service.Execute(new RemoveCommand(instance)).IsValid) cleared++;
+                }
+
+                var result = service.Execute(new MoveCommand(house.InstanceId, cell, rotation));
+                lines.Add(result.IsValid ? $"{name}: {house.Cell} {house.Rotation} → {cell} {rotation}" : $"{name}: 옮기지 못함 — {result}");
+            }
+
+            EditorUtility.SetDirty(map);
+            AssetDatabase.SaveAssetIfDirty(map);
+            return string.Join(", ", lines) + (cleared > 0 ? $" (장식 {cleared}개 치움)" : "");
+        }
+
+        private static bool IsScatteredDecor(string id) =>
+            id.StartsWith(IdOf("Rock")) || (id.StartsWith(IdOf("Flower")) && id != IdOf("Flower Pot"));
+
+        private static bool OverlapsXZ(BoundsInt a, BoundsInt b) =>
+            a.xMin < b.xMax && b.xMin < a.xMax && a.zMin < b.zMax && b.zMin < a.zMax;
+
+        /// <summary>
         /// 스폰이 없는 예전 데모 맵에 데모 스폰을 넣는다(스폰 기능 전에 만든 맵 이전용). 이미 있으면 건드리지 않는다.
         /// 맵툴 커맨드로 넣으므로 아티스트가 나중에 맵툴에서 그대로 고칠 수 있다. 추가한 개수를 돌려준다.
         /// </summary>
@@ -197,9 +266,7 @@ namespace Demo.Editor
 
             private void Houses()
             {
-                Place(IdOf("House_1"), 14, 6);
-                Place(IdOf("House_2"), 38, 8);
-                Place(IdOf("House_3"), 13, 34);
+                foreach (var house in HouseLayout) Place(IdOf(house.Name), house.Cell.x, house.Cell.z, house.Rotation);
             }
 
             private void Props()

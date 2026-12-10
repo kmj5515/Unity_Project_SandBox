@@ -54,6 +54,7 @@ namespace Demo.Editor
 
             VillagePlayerSetup.PlacePlayer(scene, out _);
             VillageSceneServices.SetupAudio(scene);
+            VillageInteriors.Build(scene);
             EditorSceneManager.SaveScene(scene, path);
             return path;
         }

@@ -33,11 +33,14 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 저장은 자동 저장 1칸 + 수동 3칸(`persistentDataPath/saves/*.json`)이고 플레이 시간, 옷차림, 날씨·계절·시각, 플레이어 위치·방향을 담는다.
 일시정지 메뉴 '저장'으로 수동 저장하고, 5분마다·게임 종료 때·'타이틀로' 갈 때 자동 저장한다.
 타이틀 씬은 `Tools/Demo/타이틀 씬 만들기`로 다시 만들 수 있다(빌드 설정 맨 앞에 둔다).
+집 세 채는 문 앞에서 E로 드나든다. 카메라가 문 쪽으로 다가가며 화면이 검게 덮였다 걷히고, 실내(같은 씬의 마을 아래 방)로 옮겨진다.
+실내는 천장이 없고 카메라 쪽 벽이 낮아진다. 이미 만든 씬에는 `Tools/Demo/마을 데모 집(문·실내) 배치`로 넣는다. 집을 문이 길 쪽을 보게 돌려 놓고 실내를 새로 만든다.
 
 | 동작 | 키보드·마우스 | 패드 |
 |---|---|---|
 | 이동 | WASD / 방향키 | 왼쪽 스틱 |
-| 카메라 회전 | Q / E | LB / RB |
+| 카메라 회전 | Q / E (문 앞에서는 E가 문) | LB / RB |
+| 집 문 드나들기 | E | X |
 | 줌 | 휠 | 오른쪽 스틱 위아래 |
 | 옷 갈아입기 | C | Y |
 | 일시정지 메뉴 (저장, 설정, 타이틀로, 종료) | Esc | Start (닫기·돌아가기 B) |
@@ -47,7 +50,7 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 515개(엔진 없이 몇 초), PlayMode 40개(UI Stack 20, 성능 HUD 9, 데모 6, 실제 Wwise 엔진 5).
+`Window > General > Test Runner` → EditMode 515개(엔진 없이 몇 초), PlayMode 44개(UI Stack 20, 성능 HUD 9, 데모 10, 실제 Wwise 엔진 5).
 패키지 테스트도 `testables`에 등록해 두어 함께 돈다.
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 Wwise 엔진 테스트 5개가 시간 초과).

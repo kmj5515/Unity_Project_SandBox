@@ -1,5 +1,6 @@
 using System;
-using System.Collections;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,6 +9,7 @@ namespace Demo
 {
     /// <summary>
     /// 씬 전환 페이드. 검게 덮고(아래쪽에 얇은 진행 바) → 씬을 불러오고 → 한 프레임 뒤 걷어 낸다.
+    /// 씬을 바꾸지 않고 덮었다 걷기만 하는 <see cref="CoverAsync"/>(집 문 드나들기 등)도 같은 오버레이를 쓴다.
     /// 시간은 실제 시간(unscaled)이라 일시정지 중에도 돈다. 오버레이는 씬을 넘어 살아 있는 Canvas 하나다.
     /// 전환 중에는 IsBusy가 true이고 다른 전환 요청은 무시한다.
     /// </summary>
@@ -32,8 +34,22 @@ namespace Demo
             if (string.IsNullOrEmpty(sceneName) || IsBusy) return false;
             var runner = Instance;
             runner.busy = true;
-            runner.StartCoroutine(runner.Run(sceneName, beforeLoad, Mathf.Max(0f, fadeSeconds)));
+            runner.RunLoadAsync(sceneName, beforeLoad, Mathf.Max(0f, fadeSeconds)).Forget();
             return true;
+        }
+
+        /// <summary>
+        /// 씬을 바꾸지 않고 화면만 덮었다 걷는다. 진행 바는 감춘다.
+        /// fadingOut은 덮는 동안 매 프레임 진행도(0→1)로 부른다 — 카메라 줌인처럼 페이드에 맞춰 움직일 것을 여기서 한다.
+        /// whileCovered는 완전히 덮인 뒤 한 번 부른다. 다 걷힌 뒤 true로 끝난다. 이미 전환 중이면 바로 false.
+        /// </summary>
+        public static UniTask<bool> CoverAsync(Action whileCovered, Action<float> fadingOut = null,
+            float fadeSeconds = DefaultFadeSeconds, float holdSeconds = 0.1f)
+        {
+            if (IsBusy) return UniTask.FromResult(false);
+            var runner = Instance;
+            runner.busy = true;
+            return runner.RunCoverAsync(whileCovered, fadingOut, Mathf.Max(0f, fadeSeconds), Mathf.Max(0f, holdSeconds));
         }
 
         private static SceneTransition Instance
@@ -49,50 +65,106 @@ namespace Demo
             }
         }
 
-        private IEnumerator Run(string sceneName, Action beforeLoad, float fade)
+        private async UniTaskVoid RunLoadAsync(string sceneName, Action beforeLoad, float fade)
         {
-            group.blocksRaycasts = true;
-            SetProgress(0f);
-            yield return Fade(0f, 1f, fade);
-
+            var token = destroyCancellationToken;
             try
             {
-                beforeLoad?.Invoke();
+                group.blocksRaycasts = true;
+                SetProgress(0f);
+                await FadeAsync(0f, 1f, fade, null, token);
+
+                Invoke(beforeLoad);
+
+                var op = SceneManager.LoadSceneAsync(sceneName);
+                if (op == null)
+                {
+                    Debug.LogWarning($"[SceneTransition] 씬 '{sceneName}'을(를) 열 수 없습니다.");
+                }
+                else
+                {
+                    while (!op.isDone)
+                    {
+                        SetProgress(op.progress / 0.9f);
+                        await UniTask.Yield(PlayerLoopTiming.Update, token);
+                    }
+                }
+                SetProgress(1f);
+                await UniTask.NextFrame(token); // 새 씬의 첫 프레임(Start)이 지난 뒤 걷어 낸다
+
+                await FadeAsync(1f, 0f, fade, null, token);
+            }
+            catch (OperationCanceledException)
+            {
+                // 앱 종료로 오버레이가 사라졌다.
+            }
+            finally
+            {
+                Finish();
+            }
+        }
+
+        private async UniTask<bool> RunCoverAsync(Action whileCovered, Action<float> fadingOut, float fade, float hold)
+        {
+            var token = destroyCancellationToken;
+            try
+            {
+                group.blocksRaycasts = true;
+                bar.gameObject.SetActive(false);
+                await FadeAsync(0f, 1f, fade, fadingOut, token);
+
+                Invoke(whileCovered);
+
+                await UniTask.NextFrame(token); // 옮긴 자리에서 카메라·조명이 한 프레임 자리 잡은 뒤 걷어 낸다
+                if (hold > 0f) await UniTask.Delay(TimeSpan.FromSeconds(hold), DelayType.Realtime, cancellationToken: token);
+
+                await FadeAsync(1f, 0f, fade, null, token);
+                return true;
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+            finally
+            {
+                if (bar != null) bar.gameObject.SetActive(true);
+                Finish();
+            }
+        }
+
+        private void Finish()
+        {
+            if (group != null)
+            {
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+            }
+            busy = false;
+        }
+
+        private static void Invoke(Action action)
+        {
+            try
+            {
+                action?.Invoke();
             }
             catch (Exception e)
             {
                 Debug.LogException(e);
             }
-
-            var op = SceneManager.LoadSceneAsync(sceneName);
-            if (op == null)
-            {
-                Debug.LogWarning($"[SceneTransition] 씬 '{sceneName}'을(를) 열 수 없습니다.");
-            }
-            else
-            {
-                while (!op.isDone)
-                {
-                    SetProgress(op.progress / 0.9f);
-                    yield return null;
-                }
-            }
-            SetProgress(1f);
-            yield return null; // 새 씬의 첫 프레임(Start)이 지난 뒤 걷어 낸다
-
-            yield return Fade(1f, 0f, fade);
-            group.blocksRaycasts = false;
-            busy = false;
         }
 
-        private IEnumerator Fade(float from, float to, float seconds)
+        private async UniTask FadeAsync(float from, float to, float seconds, Action<float> progress, CancellationToken token)
         {
             for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
             {
-                group.alpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / seconds));
-                yield return null;
+                float k = Mathf.SmoothStep(0f, 1f, t / seconds);
+                group.alpha = Mathf.Lerp(from, to, k);
+                progress?.Invoke(k);
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
             group.alpha = to;
+            progress?.Invoke(1f);
         }
 
         private void SetProgress(float value)

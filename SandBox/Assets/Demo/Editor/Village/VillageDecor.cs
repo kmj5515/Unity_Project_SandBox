@@ -121,7 +121,9 @@ namespace Demo.Editor
                 .Concat(Enumerable.Range(1, 5).Select(i => $"Pine Tree_{i}")).ToArray();
             string[] rocks = Enumerable.Range(1, 4).Select(i => $"Rock_{i}").ToArray();
 
-            var area = new Rect(-14f, -34f, MapSize.x + 28f, 31f); // z -34 ~ -3
+            // z -34 ~ -10. 앞줄을 -10 까지 비운다: 집 문이 남쪽을 보고 있어 문 앞(z≈8)에 서면 카메라가 z≈-4 까지 내려오는데,
+            // 그보다 가까운 나무는 카메라 바로 앞에서 화면을 가린다. 마을 입구 스폰에서는 어차피 카메라 뒤라 보이지 않던 줄이다.
+            var area = new Rect(-14f, -34f, MapSize.x + 28f, 24f);
             float roadX = RoadNorthSouth.center.x;
             const float roadClear = 5.5f;
             const float spacing = 5f;
@@ -132,7 +134,7 @@ namespace Demo.Editor
                 var p = new Vector2(Lerp(area.xMin, area.xMax), Lerp(area.yMin, area.yMax));
                 // 길가에 가까울수록, 맵 가장자리에 가까울수록 듬성듬성: 앞줄이 벽처럼 막지 않게.
                 if (Mathf.Abs(p.x - roadX) < roadClear) continue;
-                if (p.y > -6f && rng.NextDouble() < 0.5) continue;
+                if (p.y > -14f && rng.NextDouble() < 0.5) continue;
                 if (placed.Any(q => (q - p).sqrMagnitude < spacing * spacing)) continue;
                 placed.Add(p);
                 Spawn(trees[rng.Next(trees.Length)], p, Lerp(0.85f, 1.25f));

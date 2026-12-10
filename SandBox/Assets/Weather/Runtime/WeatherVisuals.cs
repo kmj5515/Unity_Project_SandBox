@@ -40,6 +40,25 @@ namespace Weather
         private readonly System.Collections.Generic.List<Object> generated = new();
         private float flash;
 
+        /// <summary>
+        /// 지붕 아래(집 안 등)면 true. 비·눈을 그치고 이미 내리던 알갱이도 지운다. 해·안개·하늘은 그대로 간다.
+        /// 누가 지붕 아래인지 판단하는지는 게임 쪽이 정한다.
+        /// </summary>
+        public bool Sheltered
+        {
+            get => sheltered;
+            set
+            {
+                if (sheltered == value) return;
+                sheltered = value;
+                if (!value) return;
+                if (rain != null) rain.Clear();
+                if (snow != null) snow.Clear();
+            }
+        }
+
+        private bool sheltered;
+
         public void Configure(Light sunLight, Transform followTarget)
         {
             sun = sunLight;
@@ -110,8 +129,9 @@ namespace Weather
             Shader.SetGlobalFloat(SnowCoverId, state.SnowCover);
 
             var target = follow != null ? follow : Camera.main != null ? Camera.main.transform : null;
-            UpdatePrecipitation(rain, target, state.IsRaining ? state.Precipitation : 0f, maxRainPerSecond, state.Wind * 9f);
-            UpdatePrecipitation(snow, target, state.IsSnowing ? state.Precipitation : 0f, maxSnowPerSecond, state.Wind * 3f);
+            float open = sheltered ? 0f : 1f;
+            UpdatePrecipitation(rain, target, state.IsRaining ? state.Precipitation * open : 0f, maxRainPerSecond, state.Wind * 9f);
+            UpdatePrecipitation(snow, target, state.IsSnowing ? state.Precipitation * open : 0f, maxSnowPerSecond, state.Wind * 3f);
         }
 
         private void OnLightning(LightningStrike strike)

@@ -9,7 +9,7 @@ namespace Demo
     /// 걷기 클립이 없을 때는 <see cref="visual"/>을 위아래로 흔들고 진행 방향으로 기울여 걷는 느낌을 낸다.
     /// Animator 에 컨트롤러와 <see cref="animatorSpeedParameter"/> 파라미터가 있으면 속도(0~1)를 넘기고 절차적 연출은 끈다.
     /// UI가 게임플레이 입력을 막는 동안(UI 스택의 입력 모드가 Menu: 일시정지 메뉴, 꾸미기 화면)은 멈춰 서서 대기 자세로 있는다.
-    /// 어떤 화면이 열렸는지는 모르고 <see cref="UIRouter.GameplayInputAllowed"/> 하나만 본다.
+    /// 어떤 화면이 열렸는지는 모르고 <see cref="GameplayInput.IsBlocked"/> 하나만 본다(일시정지·화면 전환 중에도 선다).
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     [DisallowMultipleComponent]
@@ -62,7 +62,7 @@ namespace Demo
         /// <summary>0(정지) ~ 1(최고 속도).</summary>
         public float NormalizedSpeed => moveSpeed > 0f ? Mathf.Clamp01(velocity.magnitude / moveSpeed) : 0f;
 
-        private bool Blocked => uiRouter != null && !uiRouter.GameplayInputAllowed;
+        private bool Blocked => GameplayInput.IsBlocked(uiRouter);
 
         private void Reset() => AddDefaultMoveBindings(move);
 

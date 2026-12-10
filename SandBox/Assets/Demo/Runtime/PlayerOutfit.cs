@@ -32,7 +32,10 @@ namespace Demo
         [Tooltip("옷 갈아입기 화면. 비우면 씬에서 찾는다. 없으면 갈아입기 없이 옷만 입는다")]
         [SerializeField] private DressCustomizeScreen customizeScreen;
         [Tooltip("꾸미기 화면을 여는 키")]
-        [SerializeField] private InputAction openScreen = KeyAndPad("OpenDress", "<Keyboard>/c", GamepadOpen);
+        // 바인딩은 필드 초기화에서 붙이지 않는다. 초기화는 씬을 읽을 때(역직렬화)도 돌아서, 거기서 AddBinding 하면
+        // 액션이 초기화 때 만든 바인딩 맵을 쥔 채 저장된 바인딩을 받아 둘이 어긋난다
+        // (bindings 를 읽으면 "For singleton action, bindings array must match" 오류). 기본값은 Reset·Awake 에서 붙인다.
+        [SerializeField] private InputAction openScreen = new("OpenDress", InputActionType.Button);
         [Tooltip("단축키를 받아도 되는지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
         [SerializeField] private UIRouter uiRouter;
 
@@ -72,15 +75,17 @@ namespace Demo
         {
             if (customizeScreen == null)
                 customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
-            InputDefaults.EnsureGamepadBinding(openScreen, GamepadOpen);
+            if (openScreen.bindings.Count == 0) AddDefaultOpenBindings(openScreen);
+            else InputDefaults.EnsureGamepadBinding(openScreen, GamepadOpen);
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
         }
 
-        private static InputAction KeyAndPad(string name, string key, string pad)
+        private void Reset() => AddDefaultOpenBindings(openScreen);
+
+        private static void AddDefaultOpenBindings(InputAction action)
         {
-            var action = new InputAction(name, InputActionType.Button, key);
-            action.AddBinding(pad);
-            return action;
+            action.AddBinding("<Keyboard>/c");
+            action.AddBinding(GamepadOpen);
         }
 
         private void OnEnable()
@@ -153,11 +158,10 @@ namespace Demo
             return useSavedPreset && DressPresetFile.TryLoad(DressDemo.PresetPath, out preset);
         }
 
-        // C·패드 Y는 게임플레이 단축키다. 메뉴가 입력을 막고 있으면(일시정지 메뉴 등) 무시한다.
+        // C·패드 Y는 게임플레이 단축키다. 메뉴·일시정지·화면 전환(문 드나들기) 중에는 무시한다.
         private void OnOpenPressed(InputAction.CallbackContext _)
         {
-            bool gameplayAllowed = uiRouter == null || uiRouter.GameplayInputAllowed;
-            if (screenReady && gameplayAllowed) customizeScreen.Open(); // 이미 열려 있으면 입력 모드가 Menu라 여기 오지 않는다
+            if (screenReady && !GameplayInput.IsBlocked(uiRouter)) customizeScreen.Open(); // 이미 열려 있으면 입력 모드가 Menu라 여기 오지 않는다
         }
 
         private static void OnFinished(DressPreset preset)

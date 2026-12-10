@@ -41,11 +41,13 @@ namespace Demo
         [SerializeField, Min(0.1f)] private float padZoomSpeed = 14f;
 
         [Header("입력")]
-        [SerializeField] private InputAction zoom = DefaultZoom();
+        // 바인딩은 필드 초기화에서 붙이지 않는다(씬을 읽을 때도 초기화가 돌아 저장된 바인딩과 어긋난다). Reset·Awake 에서 붙인다.
+        [SerializeField] private InputAction zoom = new("Zoom", InputActionType.Value, expectedControlType: "Axis");
         // 스틱은 휠과 달리 계속 값이 들어오므로 칸 단위가 아니라 속도로 줌한다. 데드존은 Input System 기본값.
+        // 직렬화하지 않는 액션이라 여기서 바인딩을 붙여도 된다.
         private readonly InputAction padZoom = new("PadZoom", InputActionType.Value, "<Gamepad>/rightStick/y", expectedControlType: "Axis");
-        [SerializeField] private InputAction rotateLeft = DefaultButton("RotateLeft", "<Keyboard>/q", "<Gamepad>/leftShoulder");
-        [SerializeField] private InputAction rotateRight = DefaultButton("RotateRight", "<Keyboard>/e", "<Gamepad>/rightShoulder");
+        [SerializeField] private InputAction rotateLeft = new("RotateLeft", InputActionType.Button);
+        [SerializeField] private InputAction rotateRight = new("RotateRight", InputActionType.Button);
 
         [Header("참조 (비우면 자동)")]
         [Tooltip("게임플레이 입력을 막을지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
@@ -65,11 +67,13 @@ namespace Demo
         }
 
         // 일시 정지 중에는 timeScale 0이라 움직이지 않지만 휠·Q/E 목표값이 쌓이지 않게 입력도 막는다.
-        // GamePause는 UI 밖(코드)에서 걸 수도 있어서 따로 본다.
-        private bool Blocked => GamePause.IsPaused || (uiRouter != null && !uiRouter.GameplayInputAllowed);
+        private bool Blocked => GameplayInput.IsBlocked(uiRouter);
+
+        private void Reset() => AddDefaultBindings(onlyEmpty: false);
 
         private void Awake()
         {
+            AddDefaultBindings(onlyEmpty: true);
             if (target == null)
             {
                 var mover = FindAnyObjectByType<PlayerMover>();
@@ -112,7 +116,8 @@ namespace Demo
                 distance = Mathf.Clamp(distance - stick * padZoomSpeed * Time.deltaTime, distanceRange.x, distanceRange.y);
 
             if (rotateLeft.WasPressedThisFrame()) yaw += rotateStep;
-            if (rotateRight.WasPressedThisFrame()) yaw -= rotateStep;
+            // 문 앞에서는 E가 "들어가기"라 회전하지 않는다(패드 RB 도 같은 액션이라 함께 쉰다).
+            if (rotateRight.WasPressedThisFrame() && !DoorInteractor.ClaimsInteractKey) yaw -= rotateStep;
         }
 
         private void LateUpdate()
@@ -156,18 +161,18 @@ namespace Demo
 #endif
         }
 
-        private static InputAction DefaultZoom()
+        /// <summary>휠, Q/E, 패드 LB/RB. onlyEmpty 면 바인딩이 하나도 없는 액션에만 붙인다(씬에서 고친 값은 둔다).</summary>
+        private void AddDefaultBindings(bool onlyEmpty)
         {
-            var action = new InputAction("Zoom", InputActionType.Value, expectedControlType: "Axis");
-            action.AddBinding("<Mouse>/scroll/y");
-            return action;
+            AddIfEmpty(zoom, onlyEmpty, "<Mouse>/scroll/y");
+            AddIfEmpty(rotateLeft, onlyEmpty, "<Keyboard>/q", "<Gamepad>/leftShoulder");
+            AddIfEmpty(rotateRight, onlyEmpty, "<Keyboard>/e", "<Gamepad>/rightShoulder");
         }
 
-        private static InputAction DefaultButton(string name, params string[] paths)
+        private static void AddIfEmpty(InputAction action, bool onlyEmpty, params string[] paths)
         {
-            var action = new InputAction(name, InputActionType.Button);
+            if (onlyEmpty && action.bindings.Count > 0) return;
             foreach (var path in paths) action.AddBinding(path);
-            return action;
         }
     }
 }

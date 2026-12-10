@@ -120,6 +120,41 @@ namespace Demo.Editor
         }
 
         /// <summary>
+        /// 집 세 채를 문이 길 쪽을 보게 맵에서 돌려 놓고(<see cref="VillageMapBuilder.HouseLayout"/>), 씬을 맵에 맞춘 뒤
+        /// 문(E로 드나들기)과 실내 방을 만든다. 실내는 마을 아래 같은 씬에 있다.
+        /// 다시 실행하면 실내를 지우고 새로 만든다(손으로 고친 실내 내용은 사라진다).
+        /// 맵 에셋 변경(집 이동)은 Undo 대상이 아니다 — 맵툴에서 되돌리거나 고친다.
+        /// </summary>
+        [MenuItem("Tools/Demo/마을 데모 집(문·실내) 배치", priority = 14)]
+        private static void BuildInteriorsMenu()
+        {
+            const string title = "마을 데모 집(문·실내) 배치";
+            if (!TryOpenDemoScene(title, out var scene)) return;
+            var map = AssetDatabase.LoadAssetAtPath<MapAsset>(MapPath);
+            if (map == null)
+            {
+                EditorUtility.DisplayDialog(title, $"맵이 없습니다.\n{MapPath}\n\n'마을 데모 맵 생성'을 먼저 실행하세요.", "확인");
+                return;
+            }
+
+            int group = VillageUndo.Begin(title);
+            string houses = VillageMapBuilder.ApplyHouseLayout(map);
+            var root = MapSceneView.FindRoot(scene, map.name);
+            if (root != null)
+            {
+                var catalog = EditorObjectCatalog.LoadAll();
+                var service = new PlacementService(map.Data, catalog, PlacementService.CreateDefaultRules());
+                using var view = new MapSceneView(service, catalog, root);
+                view.Sync();
+            }
+            Physics.SyncTransforms(); // 옮긴 집 콜라이더로 문 벽면을 찾는다
+            string interiors = VillageInteriors.Build(scene);
+            VillageUndo.End(group);
+            EditorSceneManager.MarkSceneDirty(scene);
+            Debug.Log($"[VillageDemo] 집 배치 완료(저장 안 함) — {houses} / {interiors}");
+        }
+
+        /// <summary>
         /// 데모 씬을 연다. 씬 파일이 없으면 안내하고 false.
         /// 다른 씬이 열려 있으면 저장 여부를 묻고, 사용자가 취소하면 false.
         /// </summary>
