@@ -11,10 +11,15 @@
         "AK.Wwise.Unity.MonoBehaviour",
         "AK.Wwise.Unity.Addressables",
         "Demo",
+        "Demo.Diagnostics",
+        "PerfHud",
         "AvatarDress",
         "AvatarDress.UI",
         "AvatarDress.Editor",
-        "Weather"
+        "Weather",
+        "UIStack",
+        "UIStack.Unity",
+        "UIStack.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

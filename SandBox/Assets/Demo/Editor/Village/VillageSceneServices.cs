@@ -60,9 +60,85 @@ namespace Demo.Editor
 
             bool weather = EnsureWeather(scene, camera);
             bool pauseMenu = EnsurePauseMenu(scene);
+            bool uiStack = EnsureUIStack(scene);
+            bool diagnostics = EnsureDiagnostics(scene);
 
             return $"뱅크 {registry.Banks.Count}개, 리스너 {(camera != null ? "카메라" : "없음")}, 플레이어 {(player != null ? "존·발소리" : "없음")}" +
-                   $", 날씨 {(weather ? "새로 둠" : "있음")}, Esc 메뉴 {(pauseMenu ? "새로 둠" : "있음")}";
+                   $", 날씨 {(weather ? "새로 둠" : "있음")}, Esc 메뉴 {(pauseMenu ? "새로 둠" : "있음")}, UI 스택 {(uiStack ? "새로 둠" : "있음")}, 성능 HUD(F9) {(diagnostics ? "새로 둠" : "있음")}";
+        }
+
+        // ───────────── UI 스택 ─────────────
+
+        private const string UIStackName = "UI";
+
+        /// <summary>
+        /// UI 스택 라우터(레이어: Game·GameMenu·Menu·Modal), 뒤로가기 입력(Esc·패드 B), 데모 연결(Esc → 일시정지 메뉴, 일시정지 → GamePause)을 둔다.
+        /// 일시정지 메뉴와 꾸미기 화면은 플레이할 때 열리면서 레이어 아래로 옮겨진다.
+        /// 라우터 오브젝트에는 UIDocument를 두지 않는다(옮겨진 화면이 그 문서의 자식 문서가 된다). 새로 두었으면 true.
+        /// </summary>
+        private static bool EnsureUIStack(Scene scene)
+        {
+            var go = scene.GetRootGameObjects().FirstOrDefault(r => r.TryGetComponent<UIStack.UIRouter>(out _));
+            bool created = go == null;
+            if (created)
+            {
+                go = new GameObject(UIStackName);
+                SceneManager.MoveGameObjectToScene(go, scene);
+                Undo.RegisterCreatedObjectUndo(go, VillageUndo.Name);
+            }
+
+            VillageUndo.Ensure<UIStack.UIRouter>(go);
+            VillageUndo.Ensure<UIStack.UIBackInput>(go);
+            VillageUndo.Ensure<DemoUIRouting>(go);
+            return created;
+        }
+
+        // ───────────── 성능 HUD와 게임 진단 탭 ─────────────
+
+        private const string DiagnosticsName = "Diagnostics";
+        private const string DiagnosticsPanelSettingsPath = "Assets/Demo/UI/DiagnosticsPanelSettings.asset";
+
+        /// <summary>
+        /// 성능 HUD(F9)와 그 "게임" 탭(에셋 로더·오디오·UI 스택 진단)을 둔다. UI 스택 바깥의 별도 문서로,
+        /// 모든 화면(Esc 메뉴 1000)보다 위에 그린다. 예전 F3 오버레이가 있던 오브젝트도 그대로 찾아 쓴다
+        /// (컴포넌트 스크립트의 GUID를 유지해서 F3 시절 컴포넌트가 GameDiagnosticsPanel로 이어진다).
+        /// 뱅크 관리자는 부트스트랩이 IAudioClient로 넘겨주므로 연결할 것은 없다. 새로 두었으면 true.
+        /// </summary>
+        private static bool EnsureDiagnostics(Scene scene)
+        {
+            var go = scene.GetRootGameObjects().FirstOrDefault(r =>
+                r.TryGetComponent<PerfHud.PerfHudController>(out _) || r.TryGetComponent<Diagnostics.GameDiagnosticsPanel>(out _));
+            bool created = go == null;
+            if (created)
+            {
+                go = new GameObject(DiagnosticsName);
+                SceneManager.MoveGameObjectToScene(go, scene);
+                Undo.RegisterCreatedObjectUndo(go, VillageUndo.Name);
+            }
+
+            var doc = VillageUndo.Ensure<UnityEngine.UIElements.UIDocument>(go);
+            VillageUndo.Ensure<PerfHud.PerfHudController>(go);
+            VillageUndo.Ensure<Diagnostics.GameDiagnosticsPanel>(go);
+            Undo.RecordObject(doc, VillageUndo.Name);
+            doc.panelSettings = EnsureDiagnosticsPanelSettings();
+            return created;
+        }
+
+        private static UnityEngine.UIElements.PanelSettings EnsureDiagnosticsPanelSettings()
+        {
+            var settings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(DiagnosticsPanelSettingsPath);
+            if (settings != null) return settings;
+
+            settings = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>();
+            settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.ThemeStyleSheet>(WeatherThemePath);
+            settings.scaleMode = UnityEngine.UIElements.PanelScaleMode.ScaleWithScreenSize;
+            settings.referenceResolution = new Vector2Int(1920, 1080);
+            settings.screenMatchMode = UnityEngine.UIElements.PanelScreenMatchMode.MatchWidthOrHeight;
+            settings.match = 0.5f;
+            settings.sortingOrder = 5000;
+            AssetDatabase.CreateAsset(settings, DiagnosticsPanelSettingsPath);
+            AssetDatabase.SaveAssets();
+            return settings;
         }
 
         // ───────────── Esc 메뉴 ─────────────

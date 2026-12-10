@@ -1,0 +1,21 @@
+{
+    "name": "Demo.Diagnostics",
+    "rootNamespace": "Demo.Diagnostics",
+    "references": [
+        "Demo",
+        "AssetLoader",
+        "Audio",
+        "UIStack",
+        "UIStack.Unity",
+        "PerfHud"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,4 +1,4 @@
-using AvatarDress.UI;
+using UIStack;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,14 +8,18 @@ namespace Demo
     /// 데모 캐릭터 이동. 카메라 기준 WASD·방향키·왼스틱, CharacterController 충돌, 중력.
     /// 걷기 클립이 없을 때는 <see cref="visual"/>을 위아래로 흔들고 진행 방향으로 기울여 걷는 느낌을 낸다.
     /// Animator 에 컨트롤러와 <see cref="animatorSpeedParameter"/> 파라미터가 있으면 속도(0~1)를 넘기고 절차적 연출은 끈다.
-    /// 꾸미기 화면이 열려 있는 동안은 멈춰 서서 대기 자세로 있는다(화면이 카메라와 아바타를 잠시 빌린다).
+    /// UI가 게임플레이 입력을 막는 동안(UI 스택의 입력 모드가 Menu: 일시정지 메뉴, 꾸미기 화면)은 멈춰 서서 대기 자세로 있는다.
+    /// 어떤 화면이 열렸는지는 모르고 <see cref="UIRouter.GameplayInputAllowed"/> 하나만 본다.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     [DisallowMultipleComponent]
     public sealed class PlayerMover : MonoBehaviour
     {
         [Header("입력")]
-        [SerializeField] private InputAction move = DefaultMove();
+        // 바인딩은 여기서 붙이지 않는다. 필드 초기화는 직렬화 중(도메인 리로드 등)에도 돌고,
+        // 그때는 Input System이 준비되지 않아 조합 바인딩(.With)이 NullReferenceException을 낸다.
+        // 기본 바인딩은 Reset(에디터에서 추가할 때)과 Awake(비어 있을 때만)에서 붙인다.
+        [SerializeField] private InputAction move = new("Move", InputActionType.Value, expectedControlType: "Vector2");
 
         [Header("이동")]
         [Tooltip("최고 속도 (m/s)")]
@@ -29,8 +33,8 @@ namespace Demo
         [Header("참조 (비우면 자동)")]
         [Tooltip("이동 방향 기준 카메라. 비우면 Main Camera")]
         [SerializeField] private Transform cameraTransform;
-        [Tooltip("열려 있는 동안 이동을 멈출 꾸미기 화면. 비우면 씬에서 찾는다")]
-        [SerializeField] private DressCustomizeScreen customizeScreen;
+        [Tooltip("게임플레이 입력을 막을지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
+        [SerializeField] private UIRouter uiRouter;
 
         [Header("걷기 연출 (클립이 없을 때)")]
         [Tooltip("흔들고 기울일 자식(아바타 모델). 비우면 연출 없음")]
@@ -58,13 +62,15 @@ namespace Demo
         /// <summary>0(정지) ~ 1(최고 속도).</summary>
         public float NormalizedSpeed => moveSpeed > 0f ? Mathf.Clamp01(velocity.magnitude / moveSpeed) : 0f;
 
-        private bool Blocked => customizeScreen != null && customizeScreen.IsOpen;
+        private bool Blocked => uiRouter != null && !uiRouter.GameplayInputAllowed;
+
+        private void Reset() => AddDefaultMoveBindings(move);
 
         private void Awake()
         {
+            if (move.bindings.Count == 0) AddDefaultMoveBindings(move);
             body = GetComponent<CharacterController>();
-            if (customizeScreen == null)
-                customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
             if (visual != null)
             {
                 visualRestPosition = visual.localPosition;
@@ -158,9 +164,9 @@ namespace Demo
             }
         }
 
-        private static InputAction DefaultMove()
+        /// <summary>WASD·방향키·왼스틱. 바인딩이 빈 액션에 부른다(Reset은 필드를 초기값으로 되돌린 뒤 불린다).</summary>
+        private static void AddDefaultMoveBindings(InputAction action)
         {
-            var action = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             action.AddCompositeBinding("2DVector")
                 .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
                 .With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
@@ -168,7 +174,6 @@ namespace Demo
                 .With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow")
                 .With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
             action.AddBinding("<Gamepad>/leftStick");
-            return action;
         }
     }
 }

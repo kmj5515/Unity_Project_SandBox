@@ -10,7 +10,9 @@
         "UniTask",
         "Unity.InputSystem",
         "UnityEngine.UI",
-        "Weather"
+        "Weather",
+        "UIStack",
+        "UIStack.Unity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

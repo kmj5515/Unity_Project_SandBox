@@ -61,6 +61,10 @@ namespace AvatarDress.UI
         public event Action<DressPreset> Finished;
         /// <summary>돌아가기로 닫혔을 때(모습은 열기 전으로 되돌아간 상태).</summary>
         public event Action Returned;
+        /// <summary>열렸을 때. 단축키·'옷 갈아입기' 버튼·코드 어느 경로로 열려도 온다.</summary>
+        public event Action Opened;
+        /// <summary>닫혔을 때. 완료·돌아가기·<see cref="Close"/> 어느 경로로 닫혀도 온다.</summary>
+        public event Action Closed;
 
         public bool IsOpen { get; private set; }
 
@@ -207,6 +211,7 @@ namespace AvatarDress.UI
             IsOpen = true;
             SetOpen(true);
             SelectGroup(groups.Count > 0 ? groups[0] : null);
+            Opened?.Invoke();
         }
 
         /// <summary>이벤트 없이 닫는다. 모습은 지금 그대로 둔다.</summary>
@@ -221,6 +226,7 @@ namespace AvatarDress.UI
             SetBusy(false);
             confirmOverlay.EnableInClassList("dc-visible", false);
             SetOpen(false);
+            Closed?.Invoke();
         }
 
         /// <summary>

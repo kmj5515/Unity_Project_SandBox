@@ -1,0 +1,5 @@
+<!-- IL2CPP 개발 빌드에서 SDK의 JSON 직렬화가 리플렉션으로 찾는 형식이 지워지지 않게 한다. -->
+<linker>
+    <assembly fullname="Anthropic" preserve="all"/>
+    <assembly fullname="System.Text.Json" preserve="all"/>
+</linker>

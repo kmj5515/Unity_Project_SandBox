@@ -74,7 +74,7 @@ namespace Demo
             sounds = UiSounds.Ensure(gameObject);
 
             // 게임에서 일시 정지한 채로 넘어왔어도 타이틀은 정상 시간으로.
-            GamePause.Resume();
+            GamePause.ResumeAll();
             Time.timeScale = 1f;
         }
 

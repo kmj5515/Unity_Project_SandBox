@@ -4,7 +4,7 @@
 > Wwise를 처음 만져도 읽을 수 있게 썼다. **게임 코드를 짤 때는 Wwise를 몰라도 된다**는 것이 이 설계의 핵심이다.
 
 - 패키지: `com.kmj5515.audio` (코어) + `com.kmj5515.audio.wwise` (Wwise 구현)
-- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.1.0
+- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.2.0
 - Wwise SDK 2026.1.5 Build 9357 / Unity Integration 2026.1.5.4494 / Wwise Addressables v26.1.5
 ---
 
@@ -79,6 +79,10 @@ void SetSwitch(string group, string value, GameObject emitter);  // emitter 단�
 void SetState(string group, string value);                       // 전역
 void SetRtpc(string name, float value, GameObject emitter = null); // null이면 전역
 void SetAuxSend(string auxBusName, float level, GameObject emitter);
+
+// 1.2.0 — 기본 구현이 있어 기존 구현체는 고치지 않아도 된다
+void SetPaused(bool paused);                                        // PostEvent로 낸 소리를 멈춤/이어서 재생
+AudioPlayback PostEventIgnoringPause(string eventName, GameObject emitter); // 일시정지를 따르지 않는 재생
 ```
 
 `PostEvent`가 돌려주는 `AudioPlayback`은 `uint Id`를 감싼 struct다.
@@ -144,6 +148,16 @@ using var handle = banks.Acquire("Amb_Village");  // 참조 획득
 
 로드가 **즉시** 실패하면 예외를 던지고 등록하지 않는다.
 **비동기** 실패는 백엔드의 `LoadFailed` 이벤트로 항목을 제거해, 다음 `Acquire`가 재시도하게 한다.
+
+진단용 읽기 API(1.2.0)는 AssetLoader의 `GetEntries`와 같은 모양이다. 호출자가 넘긴 리스트를 비우고 채우므로 매 갱신마다 할당하지 않는다.
+
+| API | 내용 |
+|---|---|
+| `GetEntries(List<BankEntryInfo>)` | 뱅크 이름, 참조 수, 준비 여부, 언로드까지 남은 초 |
+| `TotalLoadCount` · `TotalUnloadCount` | 실제 로드·언로드 횟수. 뱅크를 자꾸 올렸다 내리는지(churn) 게임 중에 확인한다 |
+| `UnloadDelaySeconds` | 지연 언로드 시간 |
+
+성능 HUD의 게임 탭([perf-hud.md](perf-hud.md))이 이 값을 보여 준다.
 
 ### `WwiseSoundBankBackend` — 까다로운 부분
 
@@ -283,9 +297,20 @@ Wwise 쪽: RTPC 범위 0~100, 각각 `Main Audio Bus` / `Ambience` / `SFX`의 Bu
 
 ### 일시정지
 
-`PauseMenu`가 `GamePause.Changed`를 받아 RTPC `Game_Paused`를 1(멈춤) / 0(재개)으로 보낸다.
-Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10 dB로 낮춘다. Slew Rate 4/초라 0.25초에 걸쳐 바뀐다.
-볼륨 RTPC와 같은 버스 볼륨에 걸려 있어 둘이 더해진다. 그래서 멈춘 상태에서 볼륨을 바꿔도 바로 들린다.
+두 겹으로 처리한다. `PauseMenu`가 `GamePause.Changed`를 받아 둘을 함께 보낸다.
+
+| 층 | 하는 일 |
+|---|---|
+| `IAudioService.SetPaused(true/false)` (패키지 1.2.0) | `PostEvent`로 낸 소리를 **멈춘 자리에서 세웠다가 이어서** 재생한다. 멈춘 동안 새로 낸 소리도 바로 멈춘 상태가 된다 |
+| RTPC `Game_Paused` 1 / 0 | Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10 dB로 낮춘다. Slew Rate 4/초라 0.25초에 걸쳐 바뀐다 |
+
+일시정지를 따르지 않아야 하는 소리는 `PostEventIgnoringPause`로 낸다. 오디오 존 앰비언스(메뉴에서 볼륨을 바꾸면 바로 들려야 한다)와 메뉴 소리가 그렇다.
+볼륨 RTPC와 `Game_Paused`는 같은 버스 볼륨에 걸려 있어 둘이 더해진다. 그래서 멈춘 상태에서 볼륨을 바꿔도 바로 들린다.
+
+Wwise 구현은 재생 ID마다 `ExecuteActionOnPlayingID`로 Pause/Resume하고, `AK_EndOfEvent` 콜백으로 끝난 재생을 장부(`PausablePlaybacks`, 엔진 무관)에서 뺀다.
+엔진 전체 `Suspend`는 쓰지 않는다. Wwise 통합이 창 포커스가 돌아올 때 `WakeupFromSuspend`로 풀어 버리기 때문이다.
+
+게임 쪽 `GamePause`는 **소유자**별로 멈춤을 건다. UI 스택 연결(`DemoUIRouting`)은 열린 화면 중 하나라도 일시정지를 원하면 자기 이름으로 멈춤을 걸고, 다른 시스템의 멈춤은 건드리지 않는다. 모든 소유자가 풀어야 재개된다. 타이틀로 나갈 때는 `GamePause.ResumeAll()`로 한 번에 푼다.
 
 ## 6-1. 날씨 소리
 
@@ -311,6 +336,8 @@ Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10
 `UiSounds`(IAudioClient)가 뱅크 `UI`를 잡고 `Play_UI_Move`(이동·마우스 올림) / `Play_UI_Confirm`(클릭·결정) / `Play_UI_Back`(돌아가기)을 보낸다.
 버튼마다 달지 않고 화면 루트에서 이벤트를 받는다(`UiSoundHooks`). 클래스 `ui-back`이 붙은 버튼과 Esc·B는 돌아가기 소리.
 `PauseMenu`·`TitleMenu`가 Awake에서 없으면 붙인다. 음원은 ffmpeg로 합성한 짧은 사인 톤(`Originals/SFX/UI/`)이다.
+
+일시정지 메뉴 안에서도 소리가 나야 하므로 `PostEventIgnoringPause`로 보낸다.
 
 Wwise 쪽: `UI` 버스(`Main Audio Bus` 바로 아래)라 일시정지 덕킹(SFX·Ambience)을 받지 않고 전체 볼륨만 따른다. `UI_Move`는 연타에 대비해 인스턴스 2개 제한.
 
@@ -431,13 +458,14 @@ public interface IAudioClient
 
 ## 9. 테스트
 
-### 코어 — EditMode 69개, Wwise 없이 돈다
+### 코어 — EditMode 79개, Wwise 없이 돈다
 
 | 파일 | 개수 | 검증 |
 |---|---|---|
-| `ZoneTrackerTests` | 19 | 존 전환 규칙 전부 |
+| `ZoneTrackerTests` | 20 | 존 전환 규칙 전부 |
 | `AudioNameValidatorTests` | 14 | 이름 대조, 대소문자 무시, 오타 제안, 심각도, Switch 그룹별 검사 |
-| `SoundBankManagerTests` | 11 | 참조 카운트, 지연 언로드, 실패 처리 |
+| `SoundBankManagerTests` | 13 | 참조 카운트, 지연 언로드, 실패 처리, 진단 읽기 API |
+| `PausablePlaybacksTests` | 7 | 일시정지 장부: 멈춘 동안 낸 소리, 끝난 재생 빼기, 같은 값 반복 |
 | `FootstepAudioTests` | 11 | 레이캐스트 판정, 스위치 생략, 뱅크 대기 |
 | `VolumeSettingsTests` | 8 | clamp, 저장, Bind 타이밍 |
 | `BankChurnTests` | 4 | 존 왕복 시 뱅크 로드 횟수 계측 (아래 표) |
@@ -459,7 +487,7 @@ public interface IAudioClient
 
 `SoundbanksInfoReaderTests`: `SoundbanksInfo.json`에서 종류별 이름 읽기, 미디어 파일명을 이벤트로 오인하지 않기, 여러 플랫폼 파일 합치기, 비었거나 일부만 있는 JSON.
 
-### Wwise — PlayMode 통합 테스트 4개
+### Wwise — PlayMode 통합 테스트 5개
 
 실제 엔진과 실제 뱅크로 돈다. 귀로 확인할 수는 없으니 **엔진이 요청을 받아들였는지**를 본다.
 이벤트·뱅크 이름은 `HelloWorld_WwiseProject`와 일치해야 한다.
@@ -469,6 +497,7 @@ public interface IAudioClient
 | `Registry_HasProjectBanks` | `Amb_Village`·`Amb_Forest`·`Player`가 있고 Init은 없다 |
 | `ZoneEnter_WaitsForBank_PlaysAmbience_AndUnloadsAfterExit` | 보류 → 로드 → 재생 → 퇴장 후 언로드 전 과정 |
 | `Footstep_SwitchAndAuxSend_PostsEvent` | 스위치 + Aux Send + 이벤트 |
+| `Pause_HoldsFootstep_UntilResume_ThenEndCallbackForgetsIt` | 일시정지 중 발소리가 멈췄다가 재개 후 끝나면 장부에서 빠진다 |
 | `UnknownBank_ThrowsWithoutTouchingEngine` | 모르는 뱅크는 엔진을 건드리지 않고 예외 |
 
 ---

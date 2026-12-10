@@ -1,4 +1,4 @@
-using AvatarDress.UI;
+using UIStack;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +6,8 @@ namespace Demo
 {
     /// <summary>
     /// 쿼터뷰 추적 카메라. 고정 각도로 대상을 부드럽게 따라가고, 휠로 줌, Q/E 로 45°씩 돈다.
-    /// 꾸미기 화면이 열려 있는 동안은 카메라를 건드리지 않는다. 화면이 닫히며 원래 자세를 되돌려 주므로 이어서 따라간다.
+    /// UI가 게임플레이 입력을 막는 동안(<see cref="UIRouter.GameplayInputAllowed"/>가 false)은 카메라를 건드리지 않는다.
+    /// 꾸미기 화면은 카메라를 잠시 빌렸다가 닫히며 원래 자세를 되돌려 주므로 이어서 따라간다.
     /// 에디터에서 값을 바꾸면 바로 그 구도로 옮겨 보여 준다.
     /// </summary>
     [DisallowMultipleComponent]
@@ -47,8 +48,8 @@ namespace Demo
         [SerializeField] private InputAction rotateRight = DefaultButton("RotateRight", "<Keyboard>/e", "<Gamepad>/rightShoulder");
 
         [Header("참조 (비우면 자동)")]
-        [Tooltip("열려 있는 동안 카메라를 놓아 줄 꾸미기 화면. 비우면 씬에서 찾는다")]
-        [SerializeField] private DressCustomizeScreen customizeScreen;
+        [Tooltip("게임플레이 입력을 막을지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
+        [SerializeField] private UIRouter uiRouter;
 
         private Vector3 focus;
         private Vector3 focusVelocity;
@@ -64,7 +65,8 @@ namespace Demo
         }
 
         // 일시 정지 중에는 timeScale 0이라 움직이지 않지만 휠·Q/E 목표값이 쌓이지 않게 입력도 막는다.
-        private bool Blocked => GamePause.IsPaused || (customizeScreen != null && customizeScreen.IsOpen);
+        // GamePause는 UI 밖(코드)에서 걸 수도 있어서 따로 본다.
+        private bool Blocked => GamePause.IsPaused || (uiRouter != null && !uiRouter.GameplayInputAllowed);
 
         private void Awake()
         {
@@ -73,8 +75,7 @@ namespace Demo
                 var mover = FindAnyObjectByType<PlayerMover>();
                 if (mover != null) target = mover.transform;
             }
-            if (customizeScreen == null)
-                customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
             Snap();
         }
 

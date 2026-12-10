@@ -4,6 +4,7 @@ using AvatarDress;
 using AvatarDress.Demo;
 using AvatarDress.UI;
 using Cysharp.Threading.Tasks;
+using UIStack;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,7 +14,8 @@ namespace Demo
     /// 마을 데모 캐릭터에 시작 옷을 입히고 꾸미기 화면을 연결한다.
     /// 꾸미기 데모에서 저장한 프리셋이 있으면 그 모습으로, 없으면 설정의 기본 구성으로 입는다.
     /// 다 입은 뒤 화면 구석 '옷 갈아입기' 버튼이나 단축키(기본 C, 패드 Y)로 꾸미기 화면을 연다.
-    /// 열린 동안 Esc(패드 B)는 '돌아가기'(바뀐 게 있으면 확인창), 완료를 누르면 꾸미기 데모와 같은 파일에 저장한다.
+    /// 열린 동안 Esc(패드 B)는 '돌아가기'(바뀐 게 있으면 확인창). Esc·B는 UI 스택이 받아 꾸미기 화면(DressScreenView)에 넘긴다.
+    /// 완료를 누르면 꾸미기 데모와 같은 파일에 저장한다.
     /// 옷은 Addressables 로 불러오므로 플레이할 때만 보인다(편집 중 씬에서는 맨몸).
     /// </summary>
     [DisallowMultipleComponent]
@@ -31,11 +33,10 @@ namespace Demo
         [SerializeField] private DressCustomizeScreen customizeScreen;
         [Tooltip("꾸미기 화면을 여는 키")]
         [SerializeField] private InputAction openScreen = KeyAndPad("OpenDress", "<Keyboard>/c", GamepadOpen);
-        [Tooltip("꾸미기 화면에서 돌아가는 키")]
-        [SerializeField] private InputAction backScreen = KeyAndPad("BackDress", "<Keyboard>/escape", GamepadBack);
+        [Tooltip("단축키를 받아도 되는지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
+        [SerializeField] private UIRouter uiRouter;
 
         private const string GamepadOpen = "<Gamepad>/buttonNorth";
-        private const string GamepadBack = "<Gamepad>/buttonEast";
 
         private AddressablesAssetProvider provider;
         private bool screenReady;
@@ -72,7 +73,7 @@ namespace Demo
             if (customizeScreen == null)
                 customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
             InputDefaults.EnsureGamepadBinding(openScreen, GamepadOpen);
-            InputDefaults.EnsureGamepadBinding(backScreen, GamepadBack);
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
         }
 
         private static InputAction KeyAndPad(string name, string key, string pad)
@@ -85,17 +86,13 @@ namespace Demo
         private void OnEnable()
         {
             openScreen.performed += OnOpenPressed;
-            backScreen.performed += OnBackPressed;
             openScreen.Enable();
-            backScreen.Enable();
         }
 
         private void OnDisable()
         {
             openScreen.performed -= OnOpenPressed;
-            backScreen.performed -= OnBackPressed;
             openScreen.Disable();
-            backScreen.Disable();
         }
 
         private void Start()
@@ -156,14 +153,11 @@ namespace Demo
             return useSavedPreset && DressPresetFile.TryLoad(DressDemo.PresetPath, out preset);
         }
 
+        // C·패드 Y는 게임플레이 단축키다. 메뉴가 입력을 막고 있으면(일시정지 메뉴 등) 무시한다.
         private void OnOpenPressed(InputAction.CallbackContext _)
         {
-            if (screenReady && !customizeScreen.IsOpen && !GamePause.IsPaused) customizeScreen.Open();
-        }
-
-        private void OnBackPressed(InputAction.CallbackContext _)
-        {
-            if (screenReady && customizeScreen.IsOpen) customizeScreen.RequestReturn();
+            bool gameplayAllowed = uiRouter == null || uiRouter.GameplayInputAllowed;
+            if (screenReady && gameplayAllowed) customizeScreen.Open(); // 이미 열려 있으면 입력 모드가 Menu라 여기 오지 않는다
         }
 
         private static void OnFinished(DressPreset preset)

@@ -1,6 +1,6 @@
 using System.Linq;
 using Audio;
-using AvatarDress.UI;
+using UIStack;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
@@ -9,72 +9,71 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 저장 / 설정(소리·화면) / 타이틀로 / 게임 종료.
-    /// 열린 동안 게임을 멈추고(GamePause) 볼륨은 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
-    /// 멈춘 동안에는 일시정지 RTPC(기본 Game_Paused = 1)를 보내 Wwise가 효과음을 끄고 환경음을 낮춘다(메뉴 효과음은 UI 버스라 들린다).
+    /// 일시 정지 메뉴. 계속하기 / 저장 / 설정(소리·화면) / 타이틀로 / 게임 종료.
+    /// UI 스택의 Menu 레이어 화면이다. 입력 모드 Menu(이동·카메라 막음), 열려 있는 동안 게임 일시정지.
+    ///
+    /// 열고 닫기:
+    ///  - 여는 것은 <see cref="DemoUIRouting"/>이 처리 안 된 뒤로가기(Esc·패드 B, 열린 화면이 없을 때)를 받아서 한다.
+    ///    패드 Start는 이 메뉴가 직접 받는다(게임 입력이 허용될 때 열고, 열려 있으면 뒤로가기와 같다).
+    ///  - Esc·패드 B(스택의 뒤로가기)는 하위 화면(저장·설정)이면 돌아가기, 아니면 메뉴 닫기.
+    ///  - 게임을 멈추는 것도 이 메뉴가 아니라 스택의 일시정지 결과로 한다(DemoUIRouting → GamePause).
+    ///
+    /// 소리: GamePause가 바뀌면 게임 소리를 멈추고(IAudioService.SetPaused) 일시정지 RTPC(기본 Game_Paused = 1)를 보내
+    /// Wwise가 환경음을 낮춘다. 메뉴 효과음은 일시정지를 무시하고(UiSounds → PostEventIgnoringPause) UI 버스로 들린다.
+    /// 볼륨은 설정 화면에서 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
+    ///
     /// '저장'은 수동 슬롯 3칸 중 하나에 저장한다(차 있는 칸은 한 번 더 눌러야 덮어쓴다). '타이틀로'는 자동 저장 후 페이드하며 타이틀 씬을 연다.
-    /// Esc·패드 B는 하위 화면(저장·설정)이면 돌아가기, 아니면 메뉴 닫기. 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다.
-    /// 옷 갈아입기 화면이 열려 있으면 Esc는 그 화면의 '돌아가기'가 쓰므로 이 메뉴는 열리지 않는다.
+    /// 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다. 그래서 스택이 숨기는 요소는 루트가 아니라 "overlay"다.
     /// 화면은 UI Toolkit(PauseMenu.uxml/uss + Settings.uxml)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
     /// 오디오 서비스는 WwiseAudioBootstrap이 IAudioClient로 넘겨준다. 없으면 값 저장·화면만 동작한다.
     /// </summary>
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(UIDocument))]
-    public sealed class PauseMenu : MonoBehaviour, IAudioClient
+    public sealed class PauseMenu : ToolkitActivatableView, IAudioClient
     {
-        [Tooltip("메뉴를 열고 닫는 키")]
-        [SerializeField] private InputAction toggle = DefaultToggle();
-        [Tooltip("Esc를 양보할 꾸미기 화면. 비우면 씬에서 찾는다")]
-        [SerializeField] private DressCustomizeScreen customizeScreen;
         [Tooltip("멈춘 동안 1, 아니면 0을 보내는 Wwise RTPC. 비우면 보내지 않는다")]
         [SerializeField] private string pausedRtpc = DefaultPausedRtpc;
         [Tooltip("'타이틀로'가 여는 씬. 빌드 설정에 없으면 버튼을 숨긴다")]
         [SerializeField] private string titleScene = TitleMenu.DefaultSceneName;
+        [Tooltip("단축키를 받아도 되는지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
+        [SerializeField] private UIRouter uiRouter;
 
         public const string DefaultPausedRtpc = "Game_Paused";
-        private const string GamepadToggle = "<Gamepad>/start";
 
-        // 메뉴가 열려 있을 때만 쓰는 닫기 버튼(패드 B). 키보드는 Esc 토글이 닫기를 겸한다.
-        private readonly InputAction back = new("PauseBack", InputActionType.Button, "<Gamepad>/buttonEast");
-        private IAudioService audioService;
+        // 패드 Start. Esc·패드 B는 UI 스택의 뒤로가기(UIBackInput)가 받는다.
+        private readonly InputAction start = new("PauseStart", InputActionType.Button, "<Gamepad>/start");
 
         [Header("글꼴")]
         [Tooltip("비우면 아래 OS 글꼴 중 처음 찾은 것을 쓴다.")]
         [SerializeField] private FontAsset font;
         [SerializeField] private string[] osFontFamilies = UiFonts.DefaultFamilies;
 
-        private UIDocument document;
         private PauseMenuView view;
         private SettingsPanel settings;
         private VolumeSettings volume;
         private DisplaySettings display;
         private UiSounds sounds;
         private GameSaveController saves;
-        private bool open;
+        private IAudioService audioService;
         private bool leaving;
-        private bool dressOpenLastFrame;
         private bool warned;
-
-        public bool IsOpen => open;
 
         public VolumeSettings Volume => volume ??= new VolumeSettings(new PlayerPrefsVolumeStore());
 
         /// <summary>일시정지 덕킹 RTPC 이름(이름 검사용).</summary>
         public string PausedRtpc => pausedRtpc;
 
-        // 같은 Esc 입력으로 꾸미기 화면이 먼저 닫혔을 수도 있어서 지난 프레임에 열려 있었는지도 본다.
-        private bool DressHasEscape =>
-            customizeScreen != null && (customizeScreen.IsOpen || dressOpenLastFrame);
+        protected override string DefaultLayerName => "Menu";
+        protected override string RootElementName => "overlay";
+        protected override string FirstFocusedName => "resume-button";
 
         private bool CanGoToTitle => !string.IsNullOrEmpty(titleScene) && Application.CanStreamedLevelBeLoaded(titleScene);
 
         private void Awake()
         {
-            document = GetComponent<UIDocument>();
-            if (customizeScreen == null)
-                customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
-            InputDefaults.EnsureGamepadBinding(toggle, GamepadToggle);
-            GamePause.Changed += OnPauseChanged;
+            SetInputConfig(UIInputConfig.Menu);
+            SetPausesGame(true);
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
+            GamePause.Changed += OnGamePauseChanged;
             UiEventSystem.Ensure();
             sounds = UiSounds.Ensure(gameObject);
         }
@@ -91,85 +90,74 @@ namespace Demo
         {
             this.audioService = audioService;
             Volume.Bind(audioService);
-            OnPauseChanged(GamePause.IsPaused);
+            OnGamePauseChanged(GamePause.IsPaused); // 연결되기 전에 이미 멈춰 있었을 수 있다.
         }
 
         // UIDocument는 켜질 때마다 트리를 새로 만들므로 연결도 여기서 한다.
-        private void OnEnable()
+        protected override void OnEnable()
         {
-            toggle.performed += OnTogglePressed;
-            back.performed += OnBackPressed;
-            toggle.Enable();
-            back.Enable();
+            base.OnEnable();
+            start.performed += OnStartPressed;
+            start.Enable();
             BuildView();
         }
 
         private void OnDisable()
         {
-            toggle.performed -= OnTogglePressed;
-            back.performed -= OnBackPressed;
-            toggle.Disable();
-            back.Disable();
+            start.performed -= OnStartPressed;
+            start.Disable();
             Close();
             settings?.Dispose();
             settings = null;
             view = null;
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
+            base.OnDestroy();
             if (saves != null) saves.Saved -= OnSaved;
-            GamePause.Changed -= OnPauseChanged;
-            back.Dispose();
+            GamePause.Changed -= OnGamePauseChanged;
+            start.Dispose();
         }
 
-        private void OnPauseChanged(bool paused)
+        private void OnGamePauseChanged(bool paused)
         {
-            if (audioService != null && !string.IsNullOrEmpty(pausedRtpc)) audioService.SetRtpc(pausedRtpc, paused ? 1f : 0f);
+            if (audioService == null) return;
+            audioService.SetPaused(paused);
+            if (!string.IsNullOrEmpty(pausedRtpc)) audioService.SetRtpc(pausedRtpc, paused ? 1f : 0f);
         }
 
-        private static InputAction DefaultToggle()
+        // ───── 스택 훅 ─────
+
+        protected override void OnOpened()
         {
-            var action = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
-            action.AddBinding(GamepadToggle);
-            return action;
+            view?.ShowMain();
+            sounds?.Play(UiSound.Confirm);
         }
 
-        private void LateUpdate() => dressOpenLastFrame = customizeScreen != null && customizeScreen.IsOpen;
+        protected override void OnVisibilityChanged(bool visible) => view?.SetOpen(visible);
 
-        public void Open()
-        {
-            if (open || leaving || view == null) return;
-            open = true;
-            GamePause.Pause();
-            view.SetOpen(true);
-            sounds.Play(UiSound.Confirm);
-        }
+        protected override void OnClosed() => Volume.Flush();
 
-        public void Close()
+        /// <summary>Esc·패드 B: 하위 화면이면 돌아가고, 아니면 닫는다. 떠나는 중이면 삼킨다.</summary>
+        protected override bool HandleBack()
         {
-            if (!open) return;
-            open = false;
-            view?.SetOpen(false);
-            GamePause.Resume();
-            Volume.Flush();
-        }
-
-        // Esc(키보드)와 패드 B: 하위 화면이면 돌아가고, 아니면 닫는다.
-        private void GoBack()
-        {
-            if (!open || leaving) return;
-            sounds.Play(UiSound.Back);
+            if (leaving) return true;
+            sounds?.Play(UiSound.Back);
             if (view != null && view.Current != PauseMenuView.Panel.Main) view.ShowMain();
             else Close();
+            return true;
         }
 
-        private void OnBackPressed(InputAction.CallbackContext _) => GoBack();
-
-        private void OnTogglePressed(InputAction.CallbackContext _)
+        private void OnStartPressed(InputAction.CallbackContext _)
         {
-            if (open) GoBack();
-            else if (!DressHasEscape) Open();
+            if (leaving) return;
+            if (IsOpen)
+            {
+                if (HasInputFocus) HandleBack(); // 위에 다른 화면(확인창 등)이 떠 있으면 그 화면이 먼저다
+                return;
+            }
+            if (uiRouter == null || uiRouter.GameplayInputAllowed) Open();
         }
 
         // ───── 저장 ─────
@@ -209,8 +197,8 @@ namespace Demo
         {
             if (leaving || !CanGoToTitle) return;
             saves?.Autosave();
-            // 화면이 다 덮인 뒤 시간과 일시정지 RTPC를 되돌리고 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
-            leaving = SceneTransition.Load(titleScene, beforeLoad: Close);
+            // 화면이 다 덮인 뒤 메뉴를 닫아(→ 스택 일시정지 해제 → 시간·RTPC 복구) 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
+            leaving = SceneTransition.Load(titleScene, beforeLoad: () => Close());
         }
 
         private static void Quit()
@@ -226,7 +214,7 @@ namespace Demo
         private void BuildView()
         {
             view = null;
-            var root = document != null ? document.rootVisualElement : null;
+            var root = Document != null ? Document.rootVisualElement : null;
             if (root == null || root.Q("panel") == null)
             {
                 if (!warned)
@@ -239,17 +227,17 @@ namespace Demo
             }
 
             view = new PauseMenuView(root);
-            view.ResumeClicked += Close;
+            view.ResumeClicked += () => Close();
             view.QuitClicked += Quit;
             view.SaveClicked += ShowSaveSlots;
             view.SettingsClicked += ShowSettings;
             view.TitleClicked += GoToTitle;
             if (view.Slots != null) view.Slots.Chosen += OnSlotChosen;
             if (view.SettingsRoot != null) settings = new SettingsPanel(view.SettingsRoot, Volume, display ??= new DisplaySettings());
-            sounds?.Attach(root, () => open && !leaving);
+            sounds?.Attach(root, () => IsOpen && !leaving);
             UiFonts.Apply(root, font, osFontFamilies);
             view.SetAvailable(saves != null, CanGoToTitle);
-            view.SetOpen(open);
+            view.SetOpen(IsVisible);
         }
     }
 }

@@ -57,7 +57,8 @@ namespace Demo
                 UiSound.Confirm => confirmEvent,
                 _ => backEvent,
             };
-            if (!string.IsNullOrEmpty(name)) audioService.PostEvent(name, gameObject);
+            // 메뉴 소리는 게임 일시정지(SetPaused)와 무관하게 나야 한다. 일시정지 메뉴에서 쓰는 소리다.
+            if (!string.IsNullOrEmpty(name)) audioService.PostEventIgnoringPause(name, gameObject);
         }
 
         /// <summary>화면 트리의 버튼 클릭·결정, 방향 이동, 마우스 올림에 소리를 단다. isActive가 false면(메뉴 닫힘) 울리지 않는다.</summary>

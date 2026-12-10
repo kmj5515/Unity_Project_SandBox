@@ -109,6 +109,9 @@ namespace Demo.Editor
                     screen.objectReferenceValue = VillageUndo.TrackCreated(scene,
                         () => global::AvatarDress.Editor.Chibi.ChibiContentGenerator.AddCustomizeScreen(scene));
                 outfitSo.ApplyModifiedProperties();
+                // 꾸미기 화면을 UI 스택의 GameMenu 레이어 화면으로 잇는다(Esc는 스택이 이 화면에만 준다).
+                if (screen.objectReferenceValue is Component screenComponent)
+                    VillageUndo.Ensure<DressScreenView>(screenComponent.gameObject);
                 if (settings.objectReferenceValue == null)
                     Debug.LogWarning($"[VillageDemo] 옷 설정이 없어 맨몸으로 시작합니다: {DressSettingsPath}\n메뉴 Tools/AvatarDress/Chibi 콘텐츠 생성 을 먼저 실행하세요.");
             }

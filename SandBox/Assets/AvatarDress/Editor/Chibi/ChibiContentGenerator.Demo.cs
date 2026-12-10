@@ -159,6 +159,9 @@ namespace AvatarDress.Editor.Chibi
             settings.referenceResolution = new Vector2Int(1920, 1080);
             settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             settings.match = 0.5f;
+            // 패널끼리의 순서는 UI 스택이 아니라 이 값이 정한다. 마을 데모의 레이어 순서(GameMenu 꾸미기 < Menu 일시정지 1000)와
+            // 맞추고, 스택 밖 날씨 관리자(100)보다는 위에 둔다.
+            settings.sortingOrder = 500;
             AssetDatabase.CreateAsset(settings, PanelSettingsPath);
             AssetDatabase.SaveAssets();
             return settings;
