@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2555c19e5a2a6cc48bc670198e3b5dee, type: 3}
+  m_Name: WwiseBankRegistry
+  m_EditorClassIdentifier: Audio.Wwise::Audio.Wwise.WwiseBankRegistry
+  banks:
+  - {fileID: 11400000, guid: 290bac15bc9a4424d8c1bb157cd5896f, type: 2}
+  - {fileID: 11400000, guid: 6884a4d5ecf60f849a0acddb4b344e0b, type: 2}
+  - {fileID: 11400000, guid: 64cd29aac0ccc9d4da1112cf07685234, type: 2}
+  - {fileID: 11400000, guid: ac72c7676f5a6264fbb5a98b232430ff, type: 2}
+  - {fileID: 11400000, guid: c348369bc8b3b86418b88c5cc5e396f3, type: 2}

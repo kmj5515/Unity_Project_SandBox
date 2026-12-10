@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="Settings" src="Settings.uxml" />
     <Style src="PauseMenu.uss" />
     <Style src="SaveSlots.uss" />
     <Style src="Title.uss" />
@@ -21,40 +22,15 @@
             <ui:VisualElement name="load-panel" class="pm-panel title-panel pm-panel--hidden">
                 <ui:Label text="불러오기" class="pm-title" />
                 <ui:VisualElement name="load-slots" class="slot-list" />
-                <ui:Button name="load-back-button" text="돌아가기" class="pm-button" />
+                <ui:Button name="load-back-button" text="돌아가기" class="pm-button ui-back" />
                 <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
             </ui:VisualElement>
 
             <ui:VisualElement name="settings-panel" class="pm-panel title-panel pm-panel--hidden">
                 <ui:Label text="설정" class="pm-title" />
-                <ui:VisualElement class="pm-section-row">
-                    <ui:Label text="소리" class="pm-section" />
-                    <ui:Button name="reset-button" text="기본값으로" class="pm-link" />
-                </ui:VisualElement>
-                <ui:VisualElement class="pm-row">
-                    <ui:Label text="전체" class="pm-row__name" />
-                    <ui:SliderInt name="volume-master" low-value="0" high-value="100" value="100" class="pm-slider" />
-                    <ui:Label name="volume-master-value" text="100%" class="pm-row__value" />
-                </ui:VisualElement>
-                <ui:VisualElement class="pm-row">
-                    <ui:Label text="환경음" class="pm-row__name" />
-                    <ui:SliderInt name="volume-ambience" low-value="0" high-value="100" value="100" class="pm-slider" />
-                    <ui:Label name="volume-ambience-value" text="100%" class="pm-row__value" />
-                </ui:VisualElement>
-                <ui:VisualElement class="pm-row">
-                    <ui:Label text="효과음" class="pm-row__name" />
-                    <ui:SliderInt name="volume-sfx" low-value="0" high-value="100" value="100" class="pm-slider" />
-                    <ui:Label name="volume-sfx-value" text="100%" class="pm-row__value" />
-                </ui:VisualElement>
-                <ui:Button name="settings-back-button" text="돌아가기" class="pm-button pm-button--gap-large" />
+                <ui:Instance template="Settings" name="settings" />
+                <ui:Button name="settings-back-button" text="돌아가기" class="pm-button pm-button--gap-large ui-back" />
                 <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
-            </ui:VisualElement>
-
-            <ui:VisualElement name="loading-panel" class="title-loading pm-panel--hidden">
-                <ui:Label name="loading-text" text="불러오는 중" class="title-loading__text" />
-                <ui:VisualElement class="title-loading__bar">
-                    <ui:VisualElement name="loading-fill" class="title-loading__fill" />
-                </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:Label name="message" text="" class="title-message" />

@@ -171,7 +171,7 @@
     "Type": "User",
     "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
     "Language": "SFX",
-    "Hash": "{ABD12A0B-7F34-707D-D93A-518DF3B1273F}",
+    "Hash": "{B513A436-2ADB-A0C3-AB57-9ADA1ABF40CD}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
     "ShortName": "Amb_Forest",
     "Path": "Amb_Forest.bnk",
@@ -199,6 +199,26 @@
        }
       ]
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     },
+     {
+      "Id": "2507455184",
+      "Name": "Ground_Wetness",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Ground_Wetness",
+      "GUID": "{741E613E-F3A0-467F-B1D1-8D17CA86C9B1}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     }
     ]
    },
    {
@@ -206,7 +226,7 @@
     "Type": "User",
     "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
     "Language": "SFX",
-    "Hash": "{8CFE8122-0DA2-6E82-C853-90C094841075}",
+    "Hash": "{A5535DCB-3C87-5259-0F9A-518E737666C4}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -313,6 +333,17 @@
       ]
      }
     ],
+    "GameParameters": [
+     {
+      "Id": "384739132",
+      "Name": "Snow_Cover",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Snow_Cover",
+      "GUID": "{E62151F1-0088-4E41-BEFA-821BBCCF8B76}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     }
+    ],
     "SwitchGroups": [
      {
       "Id": "1833605183",
@@ -341,7 +372,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{D4C6ED95-75D3-1699-E2CE-CEAFD7DEFA0D}",
+    "Hash": "{49CA1340-5C78-6BF4-A735-67AC964492F2}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -403,6 +434,13 @@
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
       "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "1551306167",
+      "Name": "UI",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\UI",
+      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}",
       "MaxAttenuationType": "Infinite"
      },
      {
@@ -637,11 +675,94 @@
     ]
    },
    {
+    "Id": "1551306167",
+    "Type": "User",
+    "GUID": "{FBDA7BA6-2559-4E98-ACEC-E635B6F4E38F}",
+    "Language": "SFX",
+    "Hash": "{555AFB6D-1A0F-DC43-CA47-513B852FE244}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\UI",
+    "ShortName": "UI",
+    "Path": "UI.bnk",
+    "Media": [
+     {
+      "Id": "161074416",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Back.wav",
+      "CachePath": "A2/{A2DE5711-3120-07B8-AA33-679477BFBB67}.wem"
+     },
+     {
+      "Id": "266081331",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Move.wav",
+      "CachePath": "EF/{EF8BFAD7-50E4-ACB5-4394-FE09155DC91F}.wem"
+     },
+     {
+      "Id": "390427282",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Confirm.wav",
+      "CachePath": "D0/{D0C6B23A-7537-2535-15B9-5E5C15B7C899}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1386224142",
+      "Name": "Play_UI_Back",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Back",
+      "GUID": "{3A38AA02-FC51-43DB-A318-F31EBFC720C8}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "MediaRefs": [
+       {
+        "Id": "161074416"
+       }
+      ]
+     },
+     {
+      "Id": "3022734157",
+      "Name": "Play_UI_Confirm",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Confirm",
+      "GUID": "{ED56F385-14AB-4776-ACA9-986E9D00ADEF}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "MediaRefs": [
+       {
+        "Id": "390427282"
+       }
+      ]
+     },
+     {
+      "Id": "249738436",
+      "Name": "Play_UI_Move",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Move",
+      "GUID": "{72286359-1647-4A4F-B029-B5098748853D}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.07",
+      "DurationMax": "0.07",
+      "MediaRefs": [
+       {
+        "Id": "266081331"
+       }
+      ]
+     }
+    ]
+   },
+   {
     "Id": "2699383670",
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{8283DD1F-0320-CA78-73AF-E5B52F1073ED}",
+    "Hash": "{EED789FD-B904-17B1-92F3-3FFF1865B1ED}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -669,9 +790,20 @@
        }
       ]
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     }
     ]
    }
   ],
-  "FileHash": "{91DEF304-52EA-3F83-32C0-6F758DA36F20}"
+  "FileHash": "{B0CC10CE-D2B0-0F7A-11AE-0E6868923D2D}"
  }
 }

@@ -1,0 +1,10 @@
+Event	ID	Name			Wwise Object Path	Notes
+	249738436	Play_UI_Move			\Default Work Unit\Play_UI_Move	
+	1386224142	Play_UI_Back			\Default Work Unit\Play_UI_Back	
+	3022734157	Play_UI_Confirm			\Default Work Unit\Play_UI_Confirm	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	161074416	UI_Back	.cache\A2\{A2DE5711-3120-07B8-AA33-679477BFBB67}.wem		\Containers\Default Work Unit\UI\UI_Back		21216
+	266081331	UI_Move	.cache\EF\{EF8BFAD7-50E4-ACB5-4394-FE09155DC91F}.wem		\Containers\Default Work Unit\UI\UI_Move		6816
+	390427282	UI_Confirm	.cache\D0\{D0C6B23A-7537-2535-15B9-5E5C15B7C899}.wem		\Containers\Default Work Unit\UI\UI_Confirm		21216
+

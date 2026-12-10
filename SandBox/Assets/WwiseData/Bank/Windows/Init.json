@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{D4C6ED95-75D3-1699-E2CE-CEAFD7DEFA0D}",
+    "Hash": "{49CA1340-5C78-6BF4-A735-67AC964492F2}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -72,6 +72,13 @@
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
       "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "1551306167",
+      "Name": "UI",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\UI",
+      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}",
       "MaxAttenuationType": "Infinite"
      },
      {
@@ -306,6 +313,6 @@
     ]
    }
   ],
-  "FileHash": "{800BBEE7-4840-0CF6-56B2-7ECC07CE3372}"
+  "FileHash": "{4E6811AC-4E09-1183-134D-D6BCDB3FD79B}"
  }
 }

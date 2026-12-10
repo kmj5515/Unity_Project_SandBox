@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 설정 내용(소리 + 화면). Title.uxml·PauseMenu.uxml이 Template으로 넣는다. 스타일은 넣는 쪽의 PauseMenu.uss를 쓴다. -->
+    <ui:VisualElement class="pm-section-row pm-section-row--first">
+        <ui:Label text="소리" class="pm-section" />
+        <ui:Button name="reset-button" text="기본값으로" class="pm-link" />
+    </ui:VisualElement>
+    <ui:VisualElement class="pm-row">
+        <ui:Label text="전체" class="pm-row__name" />
+        <ui:SliderInt name="volume-master" low-value="0" high-value="100" value="100" class="pm-slider" />
+        <ui:Label name="volume-master-value" text="100%" class="pm-row__value" />
+    </ui:VisualElement>
+    <ui:VisualElement class="pm-row">
+        <ui:Label text="환경음" class="pm-row__name" />
+        <ui:SliderInt name="volume-ambience" low-value="0" high-value="100" value="100" class="pm-slider" />
+        <ui:Label name="volume-ambience-value" text="100%" class="pm-row__value" />
+    </ui:VisualElement>
+    <ui:VisualElement class="pm-row">
+        <ui:Label text="효과음" class="pm-row__name" />
+        <ui:SliderInt name="volume-sfx" low-value="0" high-value="100" value="100" class="pm-slider" />
+        <ui:Label name="volume-sfx-value" text="100%" class="pm-row__value" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="display-section">
+        <ui:VisualElement class="pm-section-row">
+            <ui:Label text="화면" class="pm-section" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pm-row">
+            <ui:Label text="해상도" class="pm-row__name" />
+            <ui:Button name="display-resolution-prev" text="◀" class="pm-step" />
+            <ui:Label name="display-resolution-value" text="—" class="pm-step__value" />
+            <ui:Button name="display-resolution-next" text="▶" class="pm-step" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pm-row">
+            <ui:Label text="창 모드" class="pm-row__name" />
+            <ui:Button name="display-mode-prev" text="◀" class="pm-step" />
+            <ui:Label name="display-mode-value" text="—" class="pm-step__value" />
+            <ui:Button name="display-mode-next" text="▶" class="pm-step" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pm-row">
+            <ui:Label text="수직 동기화" class="pm-row__name" />
+            <ui:Button name="display-vsync-prev" text="◀" class="pm-step" />
+            <ui:Label name="display-vsync-value" text="—" class="pm-step__value" />
+            <ui:Button name="display-vsync-next" text="▶" class="pm-step" />
+        </ui:VisualElement>
+        <ui:VisualElement class="pm-row">
+            <ui:Label text="그래픽 품질" class="pm-row__name" />
+            <ui:Button name="display-quality-prev" text="◀" class="pm-step" />
+            <ui:Label name="display-quality-value" text="—" class="pm-step__value" />
+            <ui:Button name="display-quality-next" text="▶" class="pm-step" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -57,3 +57,8 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
 변환: 고정 이득으로 목표 음량(피크 -1 dBFS 이하) — 비 -22, 바람 -26, 돌풍 -28, 천둥 -17~-20 LUFS.
       돌풍·천둥은 앞 페이드 인 수십 ms, 끝 페이드 아웃 0.2~4초. 16비트 48 kHz WAV(돌풍은 모노).
       Wwise에서는 Vorbis Quality Medium으로 변환한다.
+
+[UI] 메뉴 효과음 - 외부 음원 없음, ffmpeg aevalsrc로 합성한 사인 톤 (16비트 48 kHz 모노)
+  UI_Move.wav       1500 Hz + 3000 Hz 짧은 틱 (70 ms, 빠른 감쇠)
+  UI_Confirm.wav    880 Hz -> 1320 Hz 두 음 (220 ms)
+  UI_Back.wav       988 Hz -> 659 Hz 두 음 (220 ms)

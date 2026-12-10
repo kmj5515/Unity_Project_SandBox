@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Audio.Wwise.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace Demo.Editor
     {
         public const string ScenePath = "Assets/Scenes/Title.unity";
         private const string UxmlPath = "Assets/Demo/UI/Title.uxml";
+        private const string AudioFolder = "Assets/Demo/Audio";
+        private const string RegistryPath = AudioFolder + "/WwiseBankRegistry.asset";
 
         [MenuItem("Tools/Demo/타이틀 씬 만들기")]
         private static void BuildFromMenu()
@@ -48,6 +51,14 @@ namespace Demo.Editor
             doc.panelSettings = VillageSceneServices.EnsurePauseMenuPanelSettings();
             doc.visualTreeAsset = uxml;
             menuGo.AddComponent<TitleMenu>();
+            menuGo.AddComponent<UiSounds>();
+
+            // Wwise: 배경 환경음·메뉴 효과음·볼륨 미리 듣기용. 레지스트리는 커밋되는 위치에 둔다(마을 데모 것은 gitignore 폴더).
+            if (!AssetDatabase.IsValidFolder(AudioFolder)) AssetDatabase.CreateFolder("Assets/Demo", "Audio");
+            var registry = WwiseSceneSetup.EnsureRegistry(RegistryPath);
+            WwiseSceneSetup.EnsureWwiseGlobal(scene);
+            WwiseSceneSetup.EnsureBootstrap(scene, registry);
+            WwiseSceneSetup.EnsureListener(cameraGo);
 
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = Color.black;

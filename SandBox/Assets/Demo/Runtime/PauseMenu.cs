@@ -3,20 +3,19 @@ using Audio;
 using AvatarDress.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
 namespace Demo
 {
     /// <summary>
-    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 저장 / 볼륨(전체·환경음·효과음) / 타이틀로 / 게임 종료.
+    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 저장 / 설정(소리·화면) / 타이틀로 / 게임 종료.
     /// 열린 동안 게임을 멈추고(GamePause) 볼륨은 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
-    /// 멈춘 동안에는 일시정지 RTPC(기본 Game_Paused = 1)를 보내 Wwise가 효과음을 끄고 환경음을 낮춘다.
-    /// '저장'은 수동 슬롯 3칸 중 하나에 저장한다(차 있는 칸은 한 번 더 눌러야 덮어쓴다). '타이틀로'는 자동 저장 후 타이틀 씬을 연다.
-    /// Esc·패드 B는 저장 화면이면 돌아가기, 아니면 메뉴 닫기. 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다.
+    /// 멈춘 동안에는 일시정지 RTPC(기본 Game_Paused = 1)를 보내 Wwise가 효과음을 끄고 환경음을 낮춘다(메뉴 효과음은 UI 버스라 들린다).
+    /// '저장'은 수동 슬롯 3칸 중 하나에 저장한다(차 있는 칸은 한 번 더 눌러야 덮어쓴다). '타이틀로'는 자동 저장 후 페이드하며 타이틀 씬을 연다.
+    /// Esc·패드 B는 하위 화면(저장·설정)이면 돌아가기, 아니면 메뉴 닫기. 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다.
     /// 옷 갈아입기 화면이 열려 있으면 Esc는 그 화면의 '돌아가기'가 쓰므로 이 메뉴는 열리지 않는다.
-    /// 화면은 UI Toolkit(PauseMenu.uxml/uss)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
+    /// 화면은 UI Toolkit(PauseMenu.uxml/uss + Settings.uxml)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
     /// 오디오 서비스는 WwiseAudioBootstrap이 IAudioClient로 넘겨준다. 없으면 값 저장·화면만 동작한다.
     /// </summary>
     [DisallowMultipleComponent]
@@ -46,7 +45,10 @@ namespace Demo
 
         private UIDocument document;
         private PauseMenuView view;
+        private SettingsPanel settings;
         private VolumeSettings volume;
+        private DisplaySettings display;
+        private UiSounds sounds;
         private GameSaveController saves;
         private bool open;
         private bool leaving;
@@ -71,9 +73,10 @@ namespace Demo
             document = GetComponent<UIDocument>();
             if (customizeScreen == null)
                 customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
-            Volume.Changed += OnVolumeChanged;
             InputDefaults.EnsureGamepadBinding(toggle, GamepadToggle);
             GamePause.Changed += OnPauseChanged;
+            UiEventSystem.Ensure();
+            sounds = UiSounds.Ensure(gameObject);
         }
 
         // 저장 담당은 씬이 열린 직후(sceneLoaded) 만들어질 수 있어서 Start에서 잡는다.
@@ -108,12 +111,13 @@ namespace Demo
             toggle.Disable();
             back.Disable();
             Close();
+            settings?.Dispose();
+            settings = null;
             view = null;
         }
 
         private void OnDestroy()
         {
-            if (volume != null) volume.Changed -= OnVolumeChanged;
             if (saves != null) saves.Saved -= OnSaved;
             GamePause.Changed -= OnPauseChanged;
             back.Dispose();
@@ -122,13 +126,6 @@ namespace Demo
         private void OnPauseChanged(bool paused)
         {
             if (audioService != null && !string.IsNullOrEmpty(pausedRtpc)) audioService.SetRtpc(pausedRtpc, paused ? 1f : 0f);
-        }
-
-        private void OnBackPressed(InputAction.CallbackContext _)
-        {
-            if (!open) return;
-            if (view != null && view.IsSaveOpen) view.ShowMain();
-            else Close();
         }
 
         private static InputAction DefaultToggle()
@@ -145,8 +142,8 @@ namespace Demo
             if (open || leaving || view == null) return;
             open = true;
             GamePause.Pause();
-            foreach (var channel in VolumeSettings.Channels) view.ShowVolume(channel, Volume.Get(channel));
             view.SetOpen(true);
+            sounds.Play(UiSound.Confirm);
         }
 
         public void Close()
@@ -158,20 +155,22 @@ namespace Demo
             Volume.Flush();
         }
 
-        private void OnTogglePressed(InputAction.CallbackContext _)
+        // Esc(키보드)와 패드 B: 하위 화면이면 돌아가고, 아니면 닫는다.
+        private void GoBack()
         {
-            if (open)
-            {
-                if (view != null && view.IsSaveOpen) view.ShowMain();
-                else Close();
-            }
-            else if (!DressHasEscape)
-            {
-                Open();
-            }
+            if (!open || leaving) return;
+            sounds.Play(UiSound.Back);
+            if (view != null && view.Current != PauseMenuView.Panel.Main) view.ShowMain();
+            else Close();
         }
 
-        private void OnVolumeChanged(VolumeChannel channel, int value) => view?.ShowVolume(channel, value);
+        private void OnBackPressed(InputAction.CallbackContext _) => GoBack();
+
+        private void OnTogglePressed(InputAction.CallbackContext _)
+        {
+            if (open) GoBack();
+            else if (!DressHasEscape) Open();
+        }
 
         // ───── 저장 ─────
 
@@ -196,15 +195,22 @@ namespace Demo
             else view.ShowToast(auto ? "자동 저장했습니다" : $"{SaveFormat.SlotName(slot)}에 저장했습니다");
         }
 
+        private void ShowSettings()
+        {
+            if (settings == null || view == null) return;
+            settings.Refresh();
+            view.ShowSettings();
+            settings.FocusFirst();
+        }
+
         // ───── 나가기 ─────
 
         private void GoToTitle()
         {
             if (leaving || !CanGoToTitle) return;
-            leaving = true;
             saves?.Autosave();
-            Close(); // 시간과 일시정지 RTPC를 되돌린 뒤 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
-            SceneManager.LoadSceneAsync(titleScene);
+            // 화면이 다 덮인 뒤 시간과 일시정지 RTPC를 되돌리고 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
+            leaving = SceneTransition.Load(titleScene, beforeLoad: Close);
         }
 
         private static void Quit()
@@ -234,12 +240,13 @@ namespace Demo
 
             view = new PauseMenuView(root);
             view.ResumeClicked += Close;
-            view.ResetClicked += Volume.ResetToDefaults;
             view.QuitClicked += Quit;
             view.SaveClicked += ShowSaveSlots;
+            view.SettingsClicked += ShowSettings;
             view.TitleClicked += GoToTitle;
-            view.VolumeEdited += Volume.Set;
             if (view.Slots != null) view.Slots.Chosen += OnSlotChosen;
+            if (view.SettingsRoot != null) settings = new SettingsPanel(view.SettingsRoot, Volume, display ??= new DisplaySettings());
+            sounds?.Attach(root, () => open && !leaving);
             UiFonts.Apply(root, font, osFontFamilies);
             view.SetAvailable(saves != null, CanGoToTitle);
             view.SetOpen(open);

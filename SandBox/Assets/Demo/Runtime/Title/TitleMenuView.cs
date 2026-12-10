@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Audio;
 using UnityEngine.UIElements;
 
 namespace Demo
 {
     /// <summary>
-    /// Title.uxml 트리를 감싼다. 패널은 넷: 기본(이어하기·새 게임·불러오기·설정·종료), 불러오기, 설정, 불러오는 중.
-    /// 값은 들고 있지 않고 버튼·슬라이더 입력을 이벤트로 내보낸다.
+    /// Title.uxml 트리를 감싼다. 패널은 셋: 기본(이어하기·새 게임·불러오기·설정·종료), 불러오기, 설정(Settings.uxml, SettingsPanel이 연결).
+    /// 값은 들고 있지 않고 버튼 입력을 이벤트로 내보낸다.
     /// </summary>
     public sealed class TitleMenuView
     {
@@ -16,20 +15,17 @@ namespace Demo
             Main,
             Load,
             Settings,
-            Loading,
         }
 
         private const string HiddenClass = "pm-panel--hidden";
+        private const string MessageInfoClass = "title-message--info";
 
         private readonly VisualElement root;
         private readonly Dictionary<Panel, VisualElement> panels = new();
-        private readonly Dictionary<VolumeChannel, (SliderInt slider, Label value)> volumeRows = new();
         private readonly Button continueButton;
         private readonly Button newButton;
         private readonly Label continueDetail;
         private readonly Label message;
-        private readonly Label loadingText;
-        private readonly VisualElement loadingFill;
 
         public event Action ContinueClicked;
         public event Action NewGameClicked;
@@ -37,8 +33,6 @@ namespace Demo
         public event Action SettingsClicked;
         public event Action QuitClicked;
         public event Action BackClicked;
-        public event Action ResetVolumeClicked;
-        public event Action<VolumeChannel, int> VolumeEdited;
 
         public TitleMenuView(VisualElement root)
         {
@@ -46,14 +40,11 @@ namespace Demo
             panels[Panel.Main] = root.Q("main-panel");
             panels[Panel.Load] = root.Q("load-panel");
             panels[Panel.Settings] = root.Q("settings-panel");
-            panels[Panel.Loading] = root.Q("loading-panel");
 
             continueButton = root.Q<Button>("continue-button");
             newButton = root.Q<Button>("new-button");
             continueDetail = root.Q<Label>("continue-detail");
             message = root.Q<Label>("message");
-            loadingText = root.Q<Label>("loading-text");
-            loadingFill = root.Q("loading-fill");
 
             Bind("continue-button", () => ContinueClicked?.Invoke());
             Bind("new-button", () => NewGameClicked?.Invoke());
@@ -62,28 +53,18 @@ namespace Demo
             Bind("quit-button", () => QuitClicked?.Invoke());
             Bind("load-back-button", () => BackClicked?.Invoke());
             Bind("settings-back-button", () => BackClicked?.Invoke());
-            Bind("reset-button", () => ResetVolumeClicked?.Invoke());
 
             var slots = root.Q("load-slots");
             if (slots != null) Slots = new SaveSlotListView(slots, SaveSlotListView.Mode.Load);
-
-            foreach (var channel in VolumeSettings.Channels)
-            {
-                var name = PauseMenuView.ElementName(channel);
-                var slider = root.Q<SliderInt>(name);
-                if (slider == null) continue;
-                slider.lowValue = VolumeSettings.Min;
-                slider.highValue = VolumeSettings.Max;
-                var ch = channel;
-                slider.RegisterValueChangedCallback(e => VolumeEdited?.Invoke(ch, e.newValue));
-                volumeRows[channel] = (slider, root.Q<Label>(name + "-value"));
-            }
 
             Show(Panel.Main);
         }
 
         /// <summary>불러오기 슬롯 목록. UXML에 load-slots가 없으면 null.</summary>
         public SaveSlotListView Slots { get; }
+
+        /// <summary>설정 패널(SettingsPanel에 넘긴다). 없으면 null.</summary>
+        public VisualElement SettingsRoot => panels[Panel.Settings];
 
         public Panel Current { get; private set; }
 
@@ -106,12 +87,6 @@ namespace Demo
             Slots.FocusFirst();
         }
 
-        public void ShowSettings()
-        {
-            Show(Panel.Settings);
-            if (volumeRows.TryGetValue(VolumeChannel.Master, out var row)) row.slider.Focus();
-        }
-
         /// <summary>이어하기 버튼. summary가 null이면 숨긴다.</summary>
         public void SetContinue(string summary)
         {
@@ -128,25 +103,13 @@ namespace Demo
             if (label != null) label.text = text;
         }
 
-        /// <summary>메뉴 아래 안내·오류 문구. null이면 숨긴다.</summary>
-        public void SetMessage(string text)
+        /// <summary>메뉴 아래 문구. null이면 숨긴다. info면 안내(파란색), 아니면 오류(경고색).</summary>
+        public void SetMessage(string text, bool info = false)
         {
             if (message == null) return;
             message.text = text ?? "";
+            message.EnableInClassList(MessageInfoClass, info);
             message.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
-        }
-
-        public void SetLoading(float progress01, string text = null)
-        {
-            if (loadingFill != null) loadingFill.style.width = Length.Percent(Math.Clamp(progress01, 0f, 1f) * 100f);
-            if (loadingText != null && text != null) loadingText.text = text;
-        }
-
-        public void ShowVolume(VolumeChannel channel, int value)
-        {
-            if (!volumeRows.TryGetValue(channel, out var row)) return;
-            row.slider.SetValueWithoutNotify(value);
-            if (row.value != null) row.value.text = $"{value}%";
         }
 
         private void FocusMain()

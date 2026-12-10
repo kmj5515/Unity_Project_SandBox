@@ -17,6 +17,7 @@ namespace Demo.Editor
     /// 오디오 패키지의 이름 검사(Tools/Audio/Wwise 이름 검사)가 모르는, 이 프로젝트만 쓰는 Wwise 이름을 검사한다.
     ///   날씨: WeatherDirector의 뱅크·이벤트·RTPC, 그리고 State 그룹과 값(계절·날씨 enum 이름)
     ///   일시정지: PauseMenu의 덕킹 RTPC
+    ///   메뉴: UiSounds의 UI 뱅크·이벤트, TitleMenu의 배경 환경음 뱅크·이벤트
     /// 패키지 검증기는 State를 모르므로 State는 SoundbanksInfo.json을 직접 읽어 본다.
     /// 심각도는 패키지 규칙을 따른다: 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
     /// </summary>
@@ -115,6 +116,10 @@ namespace Demo.Editor
                     if (!string.IsNullOrEmpty(pause.PausedRtpc))
                         refs.Add(new AudioNameReference(AudioNameKind.Rtpc, pause.PausedRtpc,
                             $"{scene.path} › {pause.name} ({nameof(PauseMenu)})"));
+                foreach (var sounds in root.GetComponentsInChildren<UiSounds>(true))
+                    refs.AddRange(sounds.AudioNames($"{scene.path} › {sounds.name} ({nameof(UiSounds)})"));
+                foreach (var title in root.GetComponentsInChildren<TitleMenu>(true))
+                    refs.AddRange(title.AudioNames($"{scene.path} › {title.name} ({nameof(TitleMenu)})"));
             }
         }
 
@@ -126,6 +131,19 @@ namespace Demo.Editor
             refs.AddRange(FromWeather(names, $"{source} ({nameof(WeatherAudioNames)})"));
             states.AddRange(WeatherStates(names, $"{source} ({nameof(WeatherAudioNames)})"));
             refs.Add(new AudioNameReference(AudioNameKind.Rtpc, PauseMenu.DefaultPausedRtpc, $"{source} ({nameof(PauseMenu)})"));
+
+            // 컴포넌트 기본값은 임시 오브젝트에 붙여 읽는다.
+            var temp = new GameObject("ProjectAudioNameCheck") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                refs.AddRange(temp.AddComponent<UiSounds>().AudioNames($"{source} ({nameof(UiSounds)})"));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(temp);
+            }
+            refs.Add(new AudioNameReference(AudioNameKind.Bank, TitleMenu.DefaultAmbienceBank, $"{source} ({nameof(TitleMenu)})"));
+            refs.Add(new AudioNameReference(AudioNameKind.Event, TitleMenu.DefaultAmbienceEvent, $"{source} ({nameof(TitleMenu)})"));
         }
 
         /// <summary>열린 씬(없으면 코드 기본값)을 검사한다. 뱅크 정보가 없으면 null.</summary>

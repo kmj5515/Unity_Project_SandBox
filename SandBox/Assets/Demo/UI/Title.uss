@@ -6,7 +6,7 @@
 }
 
 .title-column {
-    width: 520px;
+    width: 560px;
     align-items: stretch;
 }
 
@@ -48,6 +48,7 @@
     white-space: normal;
 }
 
+/* 메뉴 아래 문구: 기본은 오류(경고색), --info는 확인 안내 */
 .title-message {
     margin: 14px 0 0 0;
     padding: 0;
@@ -57,27 +58,8 @@
     white-space: normal;
     display: none;
 }
-
-.title-loading {
-    padding: 24px 6px;
-}
-.title-loading__text {
-    margin: 0 0 12px 0;
-    padding: 0;
-    -unity-text-align: middle-center;
-    color: var(--pm-text-dim);
-}
-.title-loading__bar {
-    height: 6px;
-    border-radius: 3px;
-    background-color: rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-}
-.title-loading__fill {
-    width: 0;
-    height: 100%;
-    border-radius: 3px;
-    background-color: var(--pm-accent);
+.title-message--info {
+    color: var(--pm-accent);
 }
 
 .title-version {

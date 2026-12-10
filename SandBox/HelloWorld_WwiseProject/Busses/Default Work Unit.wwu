@@ -225,6 +225,7 @@
 								</ObjectList>
 							</ObjectLists>
 						</Bus>
+						<Bus Name="UI" ID="{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}"/>
 					</ChildrenList>
 					<ObjectLists>
 						<ObjectList Name="RTPC">

@@ -8,6 +8,9 @@ Switch	ID	Name	Switch Group			Notes
 	2195636714	Dirt	Footstep_Surface			
 	4248645337	Grass	Footstep_Surface			
 
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	384739132	Snow_Cover			\Default Work Unit\Snow_Cover	
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	443812392	Footstep_Dirt_03	.cache\EF\{EF7D2DED-6182-DC60-4F98-BAE0C4B63275}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_03		9842
 	456364603	Footstep_Grass_03	.cache\95\{951EC67E-5EB5-4D65-66A3-00A79A617B0E}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_03		61170

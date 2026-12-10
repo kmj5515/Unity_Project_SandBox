@@ -1,6 +1,9 @@
 Event	ID	Name			Wwise Object Path	Notes
 	3131519631	Play_Amb_Village			\Default Work Unit\Play_Amb_Village	
 
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	207908541	Time_Of_Day			\Default Work Unit\Time_Of_Day	
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	192273270	Amb_Village	.cache\62\{62459743-3938-DF5E-9F21-649FCCF92C65}.wem		\Containers\Default Work Unit\Amb_Village		800945
 

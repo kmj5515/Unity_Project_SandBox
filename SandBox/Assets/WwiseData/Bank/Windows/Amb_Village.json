@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{8283DD1F-0320-CA78-73AF-E5B52F1073ED}",
+    "Hash": "{EED789FD-B904-17B1-92F3-3FFF1865B1ED}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -38,9 +38,20 @@
        }
       ]
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     }
     ]
    }
   ],
-  "FileHash": "{A3D02FA7-AD47-7589-55CE-98301D3F1E84}"
+  "FileHash": "{9E08AA71-A5B1-D563-328C-3F5455384301}"
  }
 }

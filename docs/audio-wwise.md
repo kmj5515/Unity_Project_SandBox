@@ -298,17 +298,31 @@ Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10
 | `Rain_Intensity` 0~100 | 비 루프 볼륨 (0 → 무음, 25 → -14, 100 → 0 dB) |
 | `Wind_Intensity` 0~100 | 바람 루프 볼륨, 돌풍은 40 이상에서만 들림 |
 | `Play_Thunder` + `Thunder_Distance` km | 천둥 3종 Random. 거리에 따라 볼륨(10 km → -24 dB)과 Low-pass |
-| State `Season`, `Weather` / RTPC `Ground_Wetness`, `Snow_Cover`, `Time_Of_Day` | Init에 정의만 있다. 아직 어떤 소리에도 연결하지 않았다 |
+| `Snow_Cover` 0~100 | 발소리(`Footstep`) Low-pass 0 → 35, 볼륨 0 → -4 dB. 눈 위에서 먹먹해진다 |
+| `Ground_Wetness` 0~100 | 숲 앰비언스(새소리) 0 → -8 dB. 비가 오면 새가 줄어든다 |
+| `Time_Of_Day` 0~24 | 숲은 밤(20:30~04:30) -12 dB, 마을은 밤(22~05시) -10 dB. 해 뜰 녘·질 녘에 서서히 바뀐다 |
+| State `Season`, `Weather` | Init에 정의만 있다. 계절별 음원이 생기면 연결한다 |
 
 날씨 오브젝트는 `Weather` 버스(`Ambience` 아래)로 나가므로 환경음 볼륨을 따른다. 천둥은 번개 거리 ÷ 소리 속도만큼 늦게 재생된다(Unity 쪽 계산).
 뱅크가 레지스트리에 없으면 `WeatherAudio`는 경고 한 번 뒤 아무것도 보내지 않는다(`Silenced`).
 
-## 6-2. Wwise 프로젝트 작업
+## 6-2. 메뉴 소리
+
+`UiSounds`(IAudioClient)가 뱅크 `UI`를 잡고 `Play_UI_Move`(이동·마우스 올림) / `Play_UI_Confirm`(클릭·결정) / `Play_UI_Back`(돌아가기)을 보낸다.
+버튼마다 달지 않고 화면 루트에서 이벤트를 받는다(`UiSoundHooks`). 클래스 `ui-back`이 붙은 버튼과 Esc·B는 돌아가기 소리.
+`PauseMenu`·`TitleMenu`가 Awake에서 없으면 붙인다. 음원은 ffmpeg로 합성한 짧은 사인 톤(`Originals/SFX/UI/`)이다.
+
+Wwise 쪽: `UI` 버스(`Main Audio Bus` 바로 아래)라 일시정지 덕킹(SFX·Ambience)을 받지 않고 전체 볼륨만 따른다. `UI_Move`는 연타에 대비해 인스턴스 2개 제한.
+
+타이틀 씬에도 Wwise(WwiseGlobal·부트스트랩·리스너)가 있다. 레지스트리는 커밋되는 `Assets/Demo/Audio/WwiseBankRegistry.asset`.
+`TitleMenu`가 숲 앰비언스(`Amb_Forest`)를 배경으로 틀고, 게임을 시작하면 페이드 아웃(0.3초)한 뒤 씬을 바꾼다.
+
+## 6-3. Wwise 프로젝트 작업
 
 - 위치: `SandBox/HelloWorld_WwiseProject`. Wwise 2026.1.5 Build 9357, Unity 통합 2026.1.5.4494.
 - 통합을 업그레이드할 때는 Unity 에디터를 닫고, **git이 PATH에 있어야 한다**(UniTask·MapTool·Audio·Wwise Addressables가 git URL 패키지).
 - 뱅크 생성: Wwise에서 Generate SoundBanks(Windows) 또는 `WwiseConsole generate-soundbank <wproj> --platform Windows`. 결과는 `Assets/WwiseData/Bank/Windows/`에 바로 써지고, 이 폴더는 커밋한다(Wwise 없이 클론해도 소리가 나게).
-- 음원은 `Originals/SFX/`(날씨는 `Weather/`). 같은 이름으로 덮어쓰면 이벤트·코드 변경 없이 교체된다. 출처와 변환 내역은 `Originals/SFX/CREDITS.txt`에 적는다. 앰비언스·날씨는 Vorbis Quality Medium으로 변환한다.
+- 음원은 `Originals/SFX/`(날씨는 `Weather/`, 메뉴는 `UI/`). 같은 이름으로 덮어쓰면 이벤트·코드 변경 없이 교체된다. 출처와 변환 내역은 `Originals/SFX/CREDITS.txt`에 적는다. 앰비언스·날씨는 Vorbis Quality Medium으로 변환한다.
 - 이름을 바꾸거나 추가했으면 뱅크를 다시 생성한 뒤 두 이름 검사 메뉴를 돌린다(8장).
 
 ---

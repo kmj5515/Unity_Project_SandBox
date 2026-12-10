@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
     "Language": "SFX",
-    "Hash": "{ABD12A0B-7F34-707D-D93A-518DF3B1273F}",
+    "Hash": "{B513A436-2ADB-A0C3-AB57-9ADA1ABF40CD}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
     "ShortName": "Amb_Forest",
     "Path": "Amb_Forest.bnk",
@@ -38,9 +38,29 @@
        }
       ]
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     },
+     {
+      "Id": "2507455184",
+      "Name": "Ground_Wetness",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Ground_Wetness",
+      "GUID": "{741E613E-F3A0-467F-B1D1-8D17CA86C9B1}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     }
     ]
    }
   ],
-  "FileHash": "{F4EB8C70-0C52-22CC-9702-4A095905E611}"
+  "FileHash": "{87308E8E-D4C7-17D8-67FF-17E138E0ACFF}"
  }
 }

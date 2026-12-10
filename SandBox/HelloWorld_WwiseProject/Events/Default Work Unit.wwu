@@ -64,6 +64,39 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_UI_Move" ID="{72286359-1647-4A4F-B029-B5098748853D}">
+					<ChildrenList>
+						<Action Name="" ID="{20087462-369F-47FA-936E-F35AE1FF6161}" ShortID="63016481">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="UI_Move" ID="{F83A7F6F-0201-416E-978B-76B59A0037F3}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_UI_Confirm" ID="{ED56F385-14AB-4776-ACA9-986E9D00ADEF}">
+					<ChildrenList>
+						<Action Name="" ID="{847E098F-3459-4226-896E-FD301E6ED956}" ShortID="523682861">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="UI_Confirm" ID="{81A27B79-874D-460D-849D-A75EE5716156}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_UI_Back" ID="{3A38AA02-FC51-43DB-A318-F31EBFC720C8}">
+					<ChildrenList>
+						<Action Name="" ID="{5C21BED7-7239-4809-9AAB-39B929EE0354}" ShortID="858238662">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="UI_Back" ID="{7BE5DE13-3D60-460A-8B61-88349EA340F2}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

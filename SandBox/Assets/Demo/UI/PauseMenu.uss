@@ -149,8 +149,12 @@
     align-items: center;
     height: 44px;
 }
+.pm-section-row--first {
+    margin-top: 0;
+}
+
 .pm-row__name {
-    width: 80px;
+    width: 120px;
     margin: 0;
     padding: 0;
 }
@@ -179,6 +183,30 @@
     border-width: 0;
     border-radius: 9px;
     background-color: var(--pm-accent);
+}
+
+/* ── 화면 설정 단계 버튼(◀ 값 ▶) ── */
+.pm-step {
+    width: 40px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: var(--pm-surface);
+    color: var(--pm-text-dim);
+    font-size: 14px;
+}
+.pm-step:hover,
+.pm-step:focus {
+    background-color: var(--pm-surface-hover);
+    color: var(--pm-accent);
+}
+.pm-step__value {
+    flex-grow: 1;
+    margin: 0 8px;
+    padding: 0;
+    -unity-text-align: middle-center;
 }
 
 .pm-hint {

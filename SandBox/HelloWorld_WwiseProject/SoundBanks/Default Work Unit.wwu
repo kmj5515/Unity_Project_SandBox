@@ -32,6 +32,15 @@
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>
+				<SoundBank Name="UI" ID="{FBDA7BA6-2559-4E98-ACEC-E635B6F4E38F}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_UI_Back" ID="{3A38AA02-FC51-43DB-A318-F31EBFC720C8}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_UI_Confirm" ID="{ED56F385-14AB-4776-ACA9-986E9D00ADEF}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_UI_Move" ID="{72286359-1647-4A4F-B029-B5098748853D}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
 			</ChildrenList>
 		</WorkUnit>
 	</SoundBanks>

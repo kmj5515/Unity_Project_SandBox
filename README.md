@@ -27,7 +27,7 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 3. `Tools/Demo/마을 데모 맵 생성` → `Assets/LocalContent/Village/Demo/VillageDemo.unity`가 열린다
 4. `Assets/Scenes/Title.unity`(타이틀)에서 플레이. 마을 씬을 바로 플레이해도 된다(새 게임과 같다)
 
-타이틀: 이어하기(가장 최근 저장) / 새 게임 / 불러오기 / 설정(볼륨) / 종료.
+타이틀: 이어하기(가장 최근 저장) / 새 게임 / 불러오기 / 설정 / 종료. 설정(타이틀·일시정지 공통)은 볼륨 3종과 해상도·창 모드·수직 동기화·그래픽 품질.
 저장은 자동 저장 1칸 + 수동 3칸(`persistentDataPath/saves/*.json`)이고 플레이 시간, 옷차림, 날씨·계절·시각, 플레이어 위치·방향을 담는다.
 일시정지 메뉴 '저장'으로 수동 저장하고, 5분마다·게임 종료 때·'타이틀로' 갈 때 자동 저장한다.
 타이틀 씬은 `Tools/Demo/타이틀 씬 만들기`로 다시 만들 수 있다(빌드 설정 맨 앞에 둔다).
@@ -38,16 +38,18 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 | 카메라 회전 | Q / E | LB / RB |
 | 줌 | 휠 | 오른쪽 스틱 위아래 |
 | 옷 갈아입기 | C | Y |
-| 일시정지 메뉴 (저장, 볼륨, 타이틀로, 종료) | Esc | Start (닫기·돌아가기 B) |
+| 일시정지 메뉴 (저장, 설정, 타이틀로, 종료) | Esc | Start (닫기·돌아가기 B) |
+| 메뉴 이동 / 결정 | 방향키·마우스 / Enter·클릭 | 왼쪽 스틱·십자키 / A |
 | 디버그: 로더 통계 / 날씨 관리자 | F1 / F2 (개발 빌드만) | — |
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 429개(엔진 없이 몇 초), PlayMode 4개(실제 Wwise 엔진).
+`Window > General > Test Runner` → EditMode 445개(엔진 없이 몇 초), PlayMode 4개(실제 Wwise 엔진).
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
+PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 4개 모두 시간 초과).
 
-빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 날씨·일시정지 이름, 맵. 오류가 있으면 빌드가 멈춘다.
+빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 프로젝트 이름(날씨·일시정지·메뉴 소리), 맵. 오류가 있으면 빌드가 멈춘다.
 
 ## 음원
 
-모두 CC0. 출처와 변환 내역은 `SandBox/HelloWorld_WwiseProject/Originals/SFX/CREDITS.txt`.
+모두 CC0, 메뉴 효과음은 합성 톤. 출처와 변환 내역은 `SandBox/HelloWorld_WwiseProject/Originals/SFX/CREDITS.txt`.

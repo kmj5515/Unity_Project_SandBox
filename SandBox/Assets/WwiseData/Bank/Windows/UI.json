@@ -1,0 +1,94 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "1551306167",
+    "Type": "User",
+    "GUID": "{FBDA7BA6-2559-4E98-ACEC-E635B6F4E38F}",
+    "Language": "SFX",
+    "Hash": "{555AFB6D-1A0F-DC43-CA47-513B852FE244}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\UI",
+    "ShortName": "UI",
+    "Path": "UI.bnk",
+    "Media": [
+     {
+      "Id": "161074416",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Back.wav",
+      "CachePath": "A2/{A2DE5711-3120-07B8-AA33-679477BFBB67}.wem"
+     },
+     {
+      "Id": "266081331",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Move.wav",
+      "CachePath": "EF/{EF8BFAD7-50E4-ACB5-4394-FE09155DC91F}.wem"
+     },
+     {
+      "Id": "390427282",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "UI\\UI_Confirm.wav",
+      "CachePath": "D0/{D0C6B23A-7537-2535-15B9-5E5C15B7C899}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1386224142",
+      "Name": "Play_UI_Back",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Back",
+      "GUID": "{3A38AA02-FC51-43DB-A318-F31EBFC720C8}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "MediaRefs": [
+       {
+        "Id": "161074416"
+       }
+      ]
+     },
+     {
+      "Id": "3022734157",
+      "Name": "Play_UI_Confirm",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Confirm",
+      "GUID": "{ED56F385-14AB-4776-ACA9-986E9D00ADEF}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.22",
+      "DurationMax": "0.22",
+      "MediaRefs": [
+       {
+        "Id": "390427282"
+       }
+      ]
+     },
+     {
+      "Id": "249738436",
+      "Name": "Play_UI_Move",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Move",
+      "GUID": "{72286359-1647-4A4F-B029-B5098748853D}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.07",
+      "DurationMax": "0.07",
+      "MediaRefs": [
+       {
+        "Id": "266081331"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{A4115E9A-6FF2-5530-1AC7-AF4956C680DB}"
+ }
+}

@@ -88,6 +88,7 @@ namespace Demo.Editor
 
             var doc = VillageUndo.Ensure<UnityEngine.UIElements.UIDocument>(go);
             VillageUndo.Ensure<PauseMenu>(go);
+            VillageUndo.Ensure<UiSounds>(go);
             var panelSettings = EnsurePauseMenuPanelSettings();
             Undo.RecordObject(doc, VillageUndo.Name);
             doc.panelSettings = panelSettings;

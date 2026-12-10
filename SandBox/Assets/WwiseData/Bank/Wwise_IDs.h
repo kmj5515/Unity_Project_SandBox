@@ -17,6 +17,9 @@ namespace AK
         static const AkUniqueID PLAY_AMB_VILLAGE = 3131519631U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
         static const AkUniqueID PLAY_THUNDER = 3870462868U;
+        static const AkUniqueID PLAY_UI_BACK = 1386224142U;
+        static const AkUniqueID PLAY_UI_CONFIRM = 3022734157U;
+        static const AkUniqueID PLAY_UI_MOVE = 249738436U;
         static const AkUniqueID PLAY_WEATHER = 3308884970U;
     } // namespace EVENTS
 
@@ -87,6 +90,7 @@ namespace AK
         static const AkUniqueID AMB_FOREST = 1006024461U;
         static const AkUniqueID AMB_VILLAGE = 2699383670U;
         static const AkUniqueID PLAYER = 1069431850U;
+        static const AkUniqueID UI = 1551306167U;
         static const AkUniqueID WEATHER = 317282339U;
     } // namespace BANKS
 
@@ -95,6 +99,7 @@ namespace AK
         static const AkUniqueID AMBIENCE = 85412153U;
         static const AkUniqueID MAIN_AUDIO_BUS = 2246998526U;
         static const AkUniqueID SFX = 393239870U;
+        static const AkUniqueID UI = 1551306167U;
         static const AkUniqueID WEATHER = 317282339U;
     } // namespace BUSSES
 
