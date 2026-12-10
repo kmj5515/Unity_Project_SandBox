@@ -3,6 +3,7 @@
     "rootNamespace": "AvatarDress.Tests",
     "references": [
         "AvatarDress",
+        "AvatarDress.Demo",
         "AssetLoader",
         "UniTask",
         "UnityEngine.TestRunner",

@@ -24,7 +24,7 @@ namespace AvatarDress.Demo
         private AddressablesAssetProvider provider;
 
         /// <summary>데모 프리셋 파일. 실제 게임은 저장 위치를 직접 정한다(런타임은 JSON 문자열만 다룬다).</summary>
-        public static string PresetPath => System.IO.Path.Combine(Application.persistentDataPath, "avatar_preset.json");
+        public static string PresetPath => DressPresetFile.DefaultPath;
 
         public DressController Avatar => avatar;
         public AvatarAppearance Appearance => avatar != null ? avatar.GetComponent<AvatarAppearance>() : null;
@@ -61,7 +61,7 @@ namespace AvatarDress.Demo
         private async UniTaskVoid StartAsync()
         {
             var ct = this.GetCancellationTokenOnDestroy();
-            if (TryLoadSaved(out var saved))
+            if (DressPresetFile.TryLoad(PresetPath, out var saved))
             {
                 await DressPresets.ApplyAsync(saved, settings.Catalog, avatar, Appearance, ct);
             }
@@ -76,20 +76,10 @@ namespace AvatarDress.Demo
             if (openOnStart) screen.Open();
         }
 
-        private void OnFinished(DressPreset preset)
+        private static void OnFinished(DressPreset preset)
         {
-            var json = preset.ToJson(pretty: true);
-            System.IO.File.WriteAllText(PresetPath, json);
-            Debug.Log($"[DressDemo] 프리셋 저장 → {PresetPath}\n{json}");
-        }
-
-        private static bool TryLoadSaved(out DressPreset preset)
-        {
-            preset = null;
-            if (!System.IO.File.Exists(PresetPath)) return false;
-            if (DressPreset.TryParse(System.IO.File.ReadAllText(PresetPath), out preset)) return true;
-            Debug.LogWarning($"[DressDemo] 프리셋 파일을 읽지 못해 기본 구성으로 시작합니다: {PresetPath}");
-            return false;
+            if (DressPresetFile.TrySave(PresetPath, preset))
+                Debug.Log($"[DressDemo] 프리셋 저장 → {PresetPath}");
         }
     }
 }

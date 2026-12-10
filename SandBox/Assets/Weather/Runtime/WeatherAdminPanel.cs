@@ -10,10 +10,13 @@ namespace Weather
     /// 관리자 모드(F2). 계절·날씨·시간을 바꾸고 번개를 치며, 지금 Wwise에 보내는 State·RTPC를 실시간으로 보여 준다.
     /// 화면은 UI Toolkit(WeatherAdminScreen.uxml/uss)이고 이 컴포넌트는 열고 닫기·글꼴·매 프레임 갱신만 맡는다.
     /// 같은 오브젝트의 UIDocument에 PanelSettings와 UXML이 들어 있어야 한다(데모 생성기가 넣어 준다).
+    /// 개발용 도구라서 에디터와 Development Build에서만 동작한다. 시연용 정식 빌드에서 쓰려면 Allow In Release Build를 켠다.
     /// </summary>
     [RequireComponent(typeof(WeatherDirector), typeof(UIDocument))]
     public sealed class WeatherAdminPanel : MonoBehaviour
     {
+        [Tooltip("정식(비 Development) 빌드에서도 관리자 화면을 쓸지. 끄면 정식 빌드에서는 버튼도 F2도 동작하지 않는다")]
+        [SerializeField] private bool allowInReleaseBuild;
         [Tooltip("시작할 때 열어 둘지")]
         [SerializeField] private bool visible;
         [Tooltip("닫혀 있을 때 왼쪽 아래 '날씨 관리자 · F2' 버튼을 띄울지")]
@@ -43,10 +46,18 @@ namespace Weather
         /// <summary>화면 트리가 없으면(UXML 미지정) null.</summary>
         public WeatherAdminView View => view;
 
+        /// <summary>이 빌드에서 관리자 화면을 쓸 수 있는지. 에디터와 Development Build는 항상 true.</summary>
+        public bool Available => allowInReleaseBuild || Debug.isDebugBuild;
+
         private void Awake()
         {
             director = GetComponent<WeatherDirector>();
             document = GetComponent<UIDocument>();
+            if (Available) return;
+
+            // 정식 빌드: 화면 트리를 아예 띄우지 않는다(버튼이 보이거나 클릭을 가로채지 않게).
+            if (document != null) document.enabled = false;
+            enabled = false;
         }
 
         // UIDocument는 켜질 때마다 트리를 새로 만들므로 연결도 여기서 한다.

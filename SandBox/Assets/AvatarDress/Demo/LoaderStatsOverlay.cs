@@ -9,9 +9,12 @@ namespace AvatarDress.Demo
     /// <summary>
     /// 에셋 로더 상태 오버레이(F1). 아이템을 바꿀 때 이전 아이템이 참조 0 → 유예 카운트다운 → 해제되는지,
     /// 유예 중에 다시 입으면 새 로드 없이 되살아나는지 눈으로 확인하는 용도. 데모 전용 IMGUI.
+    /// 개발용 도구라서 에디터와 Development Build에서만 동작한다. 시연용 정식 빌드에서 쓰려면 Allow In Release Build를 켠다.
     /// </summary>
     public sealed class LoaderStatsOverlay : MonoBehaviour
     {
+        [Tooltip("정식(비 Development) 빌드에서도 F1 오버레이를 쓸지")]
+        [SerializeField] private bool allowInReleaseBuild;
         [Tooltip("시작할 때 켜 둘지")]
         [SerializeField] private bool visible;
 
@@ -22,6 +25,11 @@ namespace AvatarDress.Demo
         private float nextRefresh;
 
         public void Bind(AddressablesAssetProvider target) => provider = target;
+
+        private void Awake()
+        {
+            if (!allowInReleaseBuild && !Debug.isDebugBuild) enabled = false;
+        }
 
         private void Update()
         {

@@ -36,6 +36,8 @@ namespace Weather
         private ParticleSystem rain;
         private ParticleSystem snow;
         private Material skybox;
+        // 실행 중에 만든 머티리얼·텍스처. 씬을 나갈 때 함께 지운다(안 지우면 씬을 오갈 때마다 쌓인다).
+        private readonly System.Collections.Generic.List<Object> generated = new();
         private float flash;
 
         public void Configure(Light sunLight, Transform followTarget)
@@ -78,6 +80,9 @@ namespace Weather
         private void OnDestroy()
         {
             if (skybox != null) Destroy(skybox);
+            foreach (var obj in generated)
+                if (obj != null) Destroy(obj);
+            generated.Clear();
         }
 
         private void LateUpdate()
@@ -192,17 +197,27 @@ namespace Weather
                 renderer.velocityScale = 0.05f;
                 renderer.lengthScale = 1f;
             }
-            renderer.sharedMaterial = CreateMaterial(label, snowLike ? SoftDot(32) : Streak(8, 32));
+            var texture = snowLike ? SoftDot(32) : Streak(8, 32);
+            var material = CreateMaterial(label, texture);
+            generated.Add(texture);
+            if (material != null) generated.Add(material);
+            renderer.sharedMaterial = material;
 
             ps.Play();
             return ps;
         }
 
-        // URP 파티클 셰이더. 빌드에 넣으려면 Graphics 설정의 Always Included Shaders에 추가해야 한다(데모는 에디터 실행).
+        // URP 파티클 셰이더. 코드로만 찾으므로 빌드에 들어가도록 Graphics 설정의 Always Included Shaders에 넣어 두었다.
         private static Material CreateMaterial(string label, Texture2D texture)
         {
-            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Particles/Standard Unlit");
-            if (shader == null) return null;
+            var shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (shader == null) shader = Shader.Find("Particles/Standard Unlit");
+            if (shader == null)
+            {
+                Debug.LogWarning($"[Weather] 파티클 셰이더를 찾지 못해 {label} 효과가 보이지 않습니다. " +
+                                 "Graphics 설정의 Always Included Shaders에 'Universal Render Pipeline/Particles/Unlit'이 있는지 확인하세요.");
+                return null;
+            }
 
             var material = new Material(shader) { name = label + " (Weather)" };
             material.SetTexture("_BaseMap", texture);
