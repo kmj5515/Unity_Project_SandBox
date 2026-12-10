@@ -101,6 +101,23 @@ namespace AK.Wwise.Unity.OpenXR
                 return false;
             }
         }
+
+        // Clears the OpenXR function pointers and handles held by the Wwise Motion plugin.
+        // This must be called before the XrSession is destroyed: the Motion sink calls OpenXR from the audio thread,
+        // and the OpenXR runtime can be unloaded once the XrInstance is destroyed.
+        public static void Shutdown()
+        {
+            try
+            {
+                AkMotionSetOpenXRHapticAction(0, 0, 0);
+                AkMotionInitializeOpenXRFunctions(IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+                WwiseLogger.Verbose("[AkWwiseOpenXRMotionBridge] Cleared OpenXR function pointers and handles from AkMotion");
+            }
+            catch (Exception ex)
+            {
+                WwiseLogger.LogFormat(LogLevel.Error, "[AkWwiseOpenXRMotionBridge] Exception during shutdown: {0}", ex.Message);
+            }
+        }
     }
 }
 

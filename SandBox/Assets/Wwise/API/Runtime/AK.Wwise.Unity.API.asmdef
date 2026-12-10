@@ -8,10 +8,7 @@
         "AK.Wwise.Unity.Settings.Runtime"
     ],
     "includePlatforms": [],
-    "excludePlatforms": [
-        "Lumin",
-        "Stadia"
-    ],
+    "excludePlatforms": [],
     "allowUnsafeCode": true,
     "overrideReferences": false,
     "precompiledReferences": [],
@@ -29,6 +26,21 @@
             "name": "com.audiokinetic.wwise.addressables",
             "expression": "1.0.0",
             "define": "AK_WWISE_ADDRESSABLES"
+        },
+        {
+            "name": "Unity",
+            "expression": "[6000.3.16,6000.4)",
+            "define": "AK_LINUX_HAS_PLUGIN_ARCH_SUBFOLDER"
+        },
+        {
+            "name": "Unity",
+            "expression": "[6000.4.7,6000.5)",
+            "define": "AK_LINUX_HAS_PLUGIN_ARCH_SUBFOLDER"
+        },
+        {
+            "name": "Unity",
+            "expression": "6000.5",
+            "define": "AK_LINUX_HAS_PLUGIN_ARCH_SUBFOLDER"
         }
     ],
     "noEngineReferences": false

@@ -54,6 +54,9 @@ namespace AK.Wwise.Unity.OpenXR
         // Event that fires when OpenXR Motion is initialized and ready.
         public static event System.Action OnOpenXRMotionInitialized;
 
+        // Event that fires when the OpenXR session is about to be destroyed, before OpenXR Motion is shut down.
+        public static event System.Action OnOpenXRMotionShutdown;
+
         private static bool s_isInitialized = false;
         public static bool IsInitialized => s_isInitialized;
 
@@ -104,8 +107,11 @@ namespace AK.Wwise.Unity.OpenXR
             return base.OnInstanceCreate(xrInstance);
         }
 
+        // Called before xrDestroyInstance. OpenXR Motion should already be shut down by OnSessionDestroy,
+        // but make sure AkMotion never keeps function pointers into a runtime that is about to be unloaded.
         protected override void OnInstanceDestroy(ulong xrInstance)
         {
+            ShutdownWwiseMotionOpenXREnvironment();
             m_xrInstance = 0;
             base.OnInstanceDestroy(xrInstance);
         }
@@ -119,12 +125,37 @@ namespace AK.Wwise.Unity.OpenXR
             base.OnSessionCreate(xrSession);
         }
 
+        // Called before xrDestroySession. AkMotion must stop using the session before it is destroyed.
         protected override void OnSessionDestroy(ulong xrSession)
         {
             InputSystem.onAfterUpdate -= OnInputSystemAfterUpdate;
+            ShutdownWwiseMotionOpenXREnvironment();
             m_xrSession = 0;
             m_xrHapticAction = 0;
             base.OnSessionDestroy(xrSession);
+        }
+
+        static void ShutdownWwiseMotionOpenXREnvironment()
+        {
+            if (!s_isInitialized)
+            {
+                return;
+            }
+
+            s_isInitialized = false;
+
+            try
+            {
+                // Let the game remove its Motion outputs while the OpenXR handles are still valid.
+                OnOpenXRMotionShutdown?.Invoke();
+            }
+            catch (System.Exception ex)
+            {
+                WwiseLogger.LogFormat(LogLevel.Error, "[AkWwiseOpenXRMotionFeature] Exception in OnOpenXRMotionShutdown handler: {0}", ex.Message);
+            }
+
+            AkWwiseOpenXRMotionBridge.Shutdown();
+            WwiseLogger.Log("[AkWwiseOpenXRMotionFeature] Wwise Motion OpenXR integration shut down.");
         }
 
         // Will be called until the Input System's controller is ready. Then we unregister the callback.

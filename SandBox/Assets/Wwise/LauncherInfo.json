@@ -1,10 +1,10 @@
 {
-    "originalSdkFolder": "C:\\Audiokinetic\\Wwise2026.1.4.9341\\SDK",
+    "originalSdkFolder": "C:\\Audiokinetic\\Wwise2026.1.5.9357\\SDK",
     "currentVersion": {
         "nickname": "",
-        "build": 4472,
+        "build": 4494,
         "major": 1,
-        "minor": 4,
+        "minor": 5,
         "year": 2026
     },
     "installedBundleGroups": [

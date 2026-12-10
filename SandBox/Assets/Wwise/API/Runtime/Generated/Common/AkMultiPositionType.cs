@@ -13,6 +13,9 @@
 ///  AkMultiPositionType.
 ///
 ///  - If a sound has diffraction enabled, it is treated as AkMultiPositionType_MultiDirections. AkMultiPositionType_MultiSources is not supported in this case.
+///
+///  Rooms and Portals: Wwise Acoustics treats all the positions of a game object as being in the same Room, for every multi-position type.
+///  Keep all the positions of a game object in the same Room. For more information, refer to \ref spatial_audio_roomsportals_multiplepositions.
 /// <seealso cref="
 ///  - AK.SoundEngine.SetMultiplePosition"/>
 public enum AkMultiPositionType {

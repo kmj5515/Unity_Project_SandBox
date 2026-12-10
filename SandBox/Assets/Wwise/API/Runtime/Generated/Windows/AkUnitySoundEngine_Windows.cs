@@ -2179,6 +2179,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///
   ///  - Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   ///  - If a sound has diffraction enabled, it is treated as AkMultiPositionType_MultiDirections. AkMultiPositionType_MultiSources is not supported in this case.
@@ -2192,6 +2193,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply.</param> 
@@ -2203,6 +2205,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///
   ///  - Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   ///  - If a sound has diffraction enabled, it is treated as AkMultiPositionType_MultiDirections. AkMultiPositionType_MultiSources is not supported in this case.
@@ -2216,6 +2219,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply.</param> 
@@ -2226,6 +2230,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///
   ///  - Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   ///  - If a sound has diffraction enabled, it is treated as AkMultiPositionType_MultiDirections. AkMultiPositionType_MultiSources is not supported in this case.
@@ -2239,6 +2244,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply.</param> 
@@ -2248,6 +2254,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object, with flexible assignment of input channels.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///  Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   /// <returns>
   ///      - ``AK_Success`` when successful
@@ -2256,6 +2263,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply, each using its own channel mask.</param> 
@@ -2267,6 +2275,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object, with flexible assignment of input channels.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///  Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   /// <returns>
   ///      - ``AK_Success`` when successful
@@ -2275,6 +2284,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply, each using its own channel mask.</param> 
@@ -2285,6 +2295,7 @@ public partial class AkUnitySoundEngine {
   ///  Sets multiple positions to a single game object, with flexible assignment of input channels.
   ///  Setting multiple positions on a single game object is a way to simulate multiple emission sources while using the resources of only one voice.
   ///  This can be used to simulate wall openings, area sounds, or multiple objects emitting the same sound in the same area.
+  ///  When used with Rooms and Portals, keep all Game Object positions in the same Room. For more information, see \ref spatial_audio_roomsportals_multiplepositions.
   ///  Calling AK::SoundEngine::SetMultiplePositions() with only one position is the same as calling AK::SoundEngine::SetPosition()
   /// <returns>
   ///      - ``AK_Success`` when successful
@@ -2293,6 +2304,7 @@ public partial class AkUnitySoundEngine {
   /// <seealso cref="
   ///  - \ref soundengine_3dpositions
   ///  - \ref soundengine_3dpositions_multiplepos
+  ///  - \ref spatial_audio_roomsportals_multiplepositions
   ///  - \ref AkMultiPositionType"/>
   /// <param name="in_GameObjectID"> Game Object identifier.</param> 
   /// <param name="in_pPositions"> Array of positions to apply, each using its own channel mask.</param> 
@@ -5828,6 +5840,7 @@ public partial class AkUnitySoundEngine {
 
   ///  [\ref Experimental] Set the per-frame node expansion budget for the Diffraction Field.
   ///  Set to 0 to deactivate the Diffraction Field and use the per-emitter diffraction search instead.
+  ///  Setting 0 discards the Diffraction Field graphs. Setting a non-zero value again rebuilds the graphs over the following frames.
   ///  Set to a value N &gt; 0 to activate the Diffraction Field and allow up to N graph nodes to be expanded per audio frame.
   /// <seealso cref="
   ///  - \ref AkAcousticsInitSettings.uDiffractionFieldNodeBudget"/>

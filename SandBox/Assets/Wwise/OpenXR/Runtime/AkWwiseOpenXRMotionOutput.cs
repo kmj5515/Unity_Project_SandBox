@@ -30,10 +30,14 @@ namespace AK.Wwise.Unity.OpenXR
     /// to AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized.
     ///
     /// Usage: Attach this component to any persistent GameObject.
-    /// It will automatically add the Motion output at the correct time and remove it on destroy.
+    /// It will automatically add the Motion output at the correct time, and remove it when the
+    /// OpenXR session ends or when the component is disabled. The output is added again if a new OpenXR
+    /// session starts or the component is enabled again.
     ///
     /// For custom implementations, subscribe to AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized
     /// and call AkUnitySoundEngine.AddOutput(new AkOutputSettings("Motion"), out deviceId) in your handler.
+    /// Subscribe to AkWwiseOpenXRMotionFeature.OnOpenXRMotionShutdown and call AkUnitySoundEngine.RemoveOutput(deviceId)
+    /// in your handler.
     /// </summary>
     [AddComponentMenu("Wwise/Motion Output")]
     public class AkWwiseOpenXRMotionOutput : MonoBehaviour
@@ -43,36 +47,37 @@ namespace AK.Wwise.Unity.OpenXR
         [Tooltip("The name of the Motion shareset in your Wwise project.")]
         public string MotionSharesetName = "Motion";
 
-        void Start()
+        void OnEnable()
         {
-            // Check if already initialized (in case initialization happened before Start)
+            AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized += AddMotionOutput;
+            AkWwiseOpenXRMotionFeature.OnOpenXRMotionShutdown += RemoveMotionOutput;
+
+            // Check if already initialized (in case initialization happened before OnEnable)
             if (AkWwiseOpenXRMotionFeature.IsInitialized)
             {
                 AddMotionOutput();
             }
-            else
-            {
-                // Subscribe to the event
-                AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized += AddMotionOutput;
-            }
         }
 
-        void OnDestroy()
+        void OnDisable()
         {
-            // Always unsubscribe to avoid memory leaks
             AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized -= AddMotionOutput;
+            AkWwiseOpenXRMotionFeature.OnOpenXRMotionShutdown -= RemoveMotionOutput;
 
+            RemoveMotionOutput();
+        }
+
+        private void RemoveMotionOutput()
+        {
             if (m_motionOutputDeviceId != AkUnitySoundEngine.AK_INVALID_OUTPUT_DEVICE_ID)
             {
                 AkUnitySoundEngine.RemoveOutput(m_motionOutputDeviceId);
+                m_motionOutputDeviceId = AkUnitySoundEngine.AK_INVALID_OUTPUT_DEVICE_ID;
             }
         }
 
         private void AddMotionOutput()
         {
-            // Unsubscribe immediately since we only want this called once
-            AkWwiseOpenXRMotionFeature.OnOpenXRMotionInitialized -= AddMotionOutput;
-
             if (m_motionOutputDeviceId != AkUnitySoundEngine.AK_INVALID_OUTPUT_DEVICE_ID)
                 return; // Already added
 

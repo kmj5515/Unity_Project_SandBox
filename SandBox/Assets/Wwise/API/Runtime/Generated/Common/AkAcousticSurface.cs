@@ -81,7 +81,11 @@ public class AkAcousticSurface : global::System.IDisposable {
   public float transmissionLoss { set { AkUnitySoundEnginePINVOKE.CSharp_AkAcousticSurface_transmissionLoss_set(swigCPtr, value); }  get { return AkUnitySoundEnginePINVOKE.CSharp_AkAcousticSurface_transmissionLoss_get(swigCPtr); } 
   }
 
-  ///  Name to describe this surface.
+  ///  Name to describe this surface. This field is deprecated.
+  ///
+  /// Deprecated: The ability to name surfaces will be removed in a future version of Wwise. Surfaces must be uniformly identified by their geometry instance name, as set by \ref AK::Acoustics::SetGeometryInstance
+  ///
+  /// <seealso cref="AK.Acoustics.SetGeometryInstance"/>
   public string strName { set { AkUnitySoundEnginePINVOKE.CSharp_AkAcousticSurface_strName_set(swigCPtr, value); }  get { return AkUnitySoundEngine.StringFromIntPtrString(AkUnitySoundEnginePINVOKE.CSharp_AkAcousticSurface_strName_get(swigCPtr)); } 
   }
 
