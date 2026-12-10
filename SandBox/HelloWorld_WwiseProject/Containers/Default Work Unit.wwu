@@ -18,7 +18,7 @@
 							<ObjectRef Name="Vorbis Quality Medium" ID="{01D20CF3-9A4C-4EEE-AE3E-2942B47543E9}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
 						</Reference>
 						<Reference Name="OutputBus">
-							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+							<ObjectRef Name="Ambience" ID="{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
@@ -49,7 +49,7 @@
 							<ObjectRef Name="Vorbis Quality Medium" ID="{01D20CF3-9A4C-4EEE-AE3E-2942B47543E9}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
 						</Reference>
 						<Reference Name="OutputBus">
-							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+							<ObjectRef Name="Ambience" ID="{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
@@ -82,7 +82,7 @@
 							<ObjectRef Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}" WorkUnitID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}"/>
 						</Reference>
 						<Reference Name="OutputBus">
-							<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+							<ObjectRef Name="SFX" ID="{34EF0D49-BFF0-416D-9379-9440C102913D}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
 						</Reference>
 						<Reference Name="SwitchGroupOrStateGroup">
 							<ObjectRef Name="Footstep_Surface" ID="{3F408FA3-2055-40BD-A54D-DDB283D37BFD}" WorkUnitID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}"/>

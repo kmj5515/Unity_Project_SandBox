@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
     "Language": "SFX",
-    "Hash": "{7FFC7748-67A2-A708-4004-0192E25AB1DB}",
+    "Hash": "{ABD12A0B-7F34-707D-D93A-518DF3B1273F}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
     "ShortName": "Amb_Forest",
     "Path": "Amb_Forest.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Amb_Forest.wav",
-      "CachePath": "86/{86F6D0A7-E809-900F-6056-B20C4B9C4FB4}.wem"
+      "CachePath": "3C/{3CBB858A-97E7-CABD-D348-6D2CD0A875E8}.wem"
      }
     ],
     "Events": [
@@ -41,6 +41,6 @@
     ]
    }
   ],
-  "FileHash": "{B2025AC9-7F6B-3C03-5228-42C562DA078D}"
+  "FileHash": "{F4EB8C70-0C52-22CC-9702-4A095905E611}"
  }
 }

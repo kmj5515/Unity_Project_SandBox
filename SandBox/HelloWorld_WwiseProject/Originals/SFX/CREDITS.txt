@@ -12,3 +12,15 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
   Footstep_Dirt_03.wav   <- footstep_concrete_003.ogg
 
 변환: 모노 합치기, 피크 0.8로 정규화, -60 dB 아래 꼬리 자르고 10 ms 페이드 아웃, 16비트 44.1 kHz WAV.
+
+
+숲 앰비언스 원본 출처
+====================
+
+"Forest Ambience" by TinyWorlds (https://opengameart.org/content/forest-ambience)
+라이선스: CC0 1.0 - 표기 의무 없음
+
+  Amb_Forest.wav  <- Forest_Ambience.mp3 (44.7초)
+
+변환: 앞 50 ms(MP3 디코딩 무음) 자르기, +27.3 dB 증폭(-46.3 -> -19.0 LUFS, 피크 -0.8 dBFS),
+      끝 2초와 처음 2초를 등전력 크로스페이드로 겹쳐 이음새 없는 42.65초 루프, 16비트 48 kHz 스테레오 WAV.

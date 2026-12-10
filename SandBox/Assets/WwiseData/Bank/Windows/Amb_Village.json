@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{80CE7BF7-6178-D6D4-344F-2D13DCD99140}",
+    "Hash": "{5E3914CB-8482-C15F-881D-6C4F820A2B30}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -41,6 +41,6 @@
     ]
    }
   ],
-  "FileHash": "{DFBDB961-44C6-4CB6-9A88-9F0B3579F6A9}"
+  "FileHash": "{E274114F-1F8F-1CEF-E699-800CD4943FE7}"
  }
 }

@@ -2,5 +2,5 @@ Event	ID	Name			Wwise Object Path	Notes
 	994146778	Play_Amb_Forest			\Default Work Unit\Play_Amb_Forest	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	698300835	Amb_Forest	.cache\86\{86F6D0A7-E809-900F-6056-B20C4B9C4FB4}.wem		\Containers\Default Work Unit\Amb_Forest		98022
+	698300835	Amb_Forest	.cache\3C\{3CBB858A-97E7-CABD-D348-6D2CD0A875E8}.wem		\Containers\Default Work Unit\Amb_Forest		549272
 

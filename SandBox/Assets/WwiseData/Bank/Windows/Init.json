@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{DF371D58-681F-DA5A-1257-ECE7E6F7D9A6}",
+    "Hash": "{9E4B16E8-A3CF-4FBE-4D6F-3261B99A38F3}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -54,6 +54,27 @@
     },
     "Busses": [
      {
+      "Id": "85412153",
+      "Name": "Ambience",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience",
+      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "317282339",
+      "Name": "Weather",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience\\Weather",
+      "GUID": "{51393171-244E-44EF-AE84-60658010C061}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "393239870",
+      "Name": "SFX",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
+      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
@@ -91,6 +112,35 @@
       }
      }
     ],
+    "GameParameters": [
+     {
+      "Id": "269715282",
+      "Name": "Volume_Ambience",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Ambience",
+      "GUID": "{0804AD9E-AA39-4D32-B859-379667747384}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "3673881719",
+      "Name": "Volume_SFX",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_SFX",
+      "GUID": "{4EA2B0FF-B683-4D78-8B1B-061A8CAD7FF5}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "3695994288",
+      "Name": "Volume_Master",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Master",
+      "GUID": "{92D39ADE-5CBE-4E90-8D79-03BB61E25FFD}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     }
+    ],
     "SwitchGroups": [
      {
       "Id": "1833605183",
@@ -115,6 +165,6 @@
     ]
    }
   ],
-  "FileHash": "{2B6A3276-D1C9-A770-5220-70C33CEBFAB9}"
+  "FileHash": "{2906F263-D57A-FB5D-F555-87A466F457DD}"
  }
 }

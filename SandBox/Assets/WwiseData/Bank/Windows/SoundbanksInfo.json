@@ -56,7 +56,7 @@
     "Type": "User",
     "GUID": "{6920549E-45A8-4151-B768-44982911A1A5}",
     "Language": "SFX",
-    "Hash": "{7FFC7748-67A2-A708-4004-0192E25AB1DB}",
+    "Hash": "{ABD12A0B-7F34-707D-D93A-518DF3B1273F}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Forest",
     "ShortName": "Amb_Forest",
     "Path": "Amb_Forest.bnk",
@@ -67,7 +67,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Amb_Forest.wav",
-      "CachePath": "86/{86F6D0A7-E809-900F-6056-B20C4B9C4FB4}.wem"
+      "CachePath": "3C/{3CBB858A-97E7-CABD-D348-6D2CD0A875E8}.wem"
      }
     ],
     "Events": [
@@ -91,7 +91,7 @@
     "Type": "User",
     "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
     "Language": "SFX",
-    "Hash": "{1F43E049-1300-B0C0-A146-235470F5FE0E}",
+    "Hash": "{8CFE8122-0DA2-6E82-C853-90C094841075}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -226,7 +226,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{DF371D58-681F-DA5A-1257-ECE7E6F7D9A6}",
+    "Hash": "{9E4B16E8-A3CF-4FBE-4D6F-3261B99A38F3}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -270,6 +270,27 @@
     },
     "Busses": [
      {
+      "Id": "85412153",
+      "Name": "Ambience",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience",
+      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "317282339",
+      "Name": "Weather",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience\\Weather",
+      "GUID": "{51393171-244E-44EF-AE84-60658010C061}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "393239870",
+      "Name": "SFX",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
+      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
@@ -307,6 +328,35 @@
       }
      }
     ],
+    "GameParameters": [
+     {
+      "Id": "269715282",
+      "Name": "Volume_Ambience",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Ambience",
+      "GUID": "{0804AD9E-AA39-4D32-B859-379667747384}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "3673881719",
+      "Name": "Volume_SFX",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_SFX",
+      "GUID": "{4EA2B0FF-B683-4D78-8B1B-061A8CAD7FF5}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "3695994288",
+      "Name": "Volume_Master",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Master",
+      "GUID": "{92D39ADE-5CBE-4E90-8D79-03BB61E25FFD}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     }
+    ],
     "SwitchGroups": [
      {
       "Id": "1833605183",
@@ -335,7 +385,7 @@
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{80CE7BF7-6178-D6D4-344F-2D13DCD99140}",
+    "Hash": "{5E3914CB-8482-C15F-881D-6C4F820A2B30}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -404,6 +454,6 @@
     ]
    }
   ],
-  "FileHash": "{C3CD56EB-9147-5860-61A0-BF5BBC39B8F4}"
+  "FileHash": "{0C335E76-4D2C-1575-D2D2-C07533A39D73}"
  }
 }

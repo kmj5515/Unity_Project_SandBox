@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}" SchemaVersion="139">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}" PersistMode="Standalone">
+			<ChildrenList>
+				<GameParameter Name="Volume_Master" ID="{92D39ADE-5CBE-4E90-8D79-03BB61E25FFD}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
+					</PropertyList>
+				</GameParameter>
+				<GameParameter Name="Volume_Ambience" ID="{0804AD9E-AA39-4D32-B859-379667747384}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
+					</PropertyList>
+				</GameParameter>
+				<GameParameter Name="Volume_SFX" ID="{4EA2B0FF-B683-4D78-8B1B-061A8CAD7FF5}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
+					</PropertyList>
+				</GameParameter>
+			</ChildrenList>
+		</WorkUnit>
 	</GameParameters>
 </WwiseDocument>
