@@ -66,6 +66,9 @@ namespace AvatarDress.Editor.Chibi
 
         private const string AttachBone = "DEF_Head";
 
+        /// <summary>머리카락 기본색(짙은 갈색). 팩 원래색은 거의 검정이라 단조롭다. 원래색(마스크 기준)은 그대로 둔다.</summary>
+        private static readonly Color HairDefaultColor = new Color32(0x4A, 0x32, 0x24, 0xFF);
+
         /// <summary>아이템 프리팹과 정의를 만들거나 덮어쓴다. 반환: 성공한 (itemId, 프리팹) 목록.</summary>
         public static List<(string ItemId, GameObject Prefab)> GenerateItems()
         {
@@ -207,6 +210,7 @@ namespace AvatarDress.Editor.Chibi
             if (result.Material == null || result.Channels.Length == 0) return System.Array.Empty<DressColorChannel>();
 
             renderer.sharedMaterial = result.Material;
+            if (spec.Category == "Hair") result.Channels[0].DefaultColor = HairDefaultColor;
             return result.Channels;
         }
 

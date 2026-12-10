@@ -147,6 +147,7 @@ TEXTURE2D(_DressMask);          SAMPLER(sampler_DressMask);
 
 // 영역 안의 텍셀을 "밝기 비율 × 목표색"으로 바꾼다.
 // 원래색과 같은 텍셀은 정확히 목표색이 되고, 더 어둡거나 밝은 텍셀(음영·무늬)은 그 비율만큼 따라간다.
+// 색이 다른 텍셀(볼터치 등)은 원래색과의 차이를 더해 색감을 남긴다.
 // 채널별 나눗셈(목표/원래)과 달리 원래색에 0 인 성분이 있어도(빨강→파랑) 깨지지 않는다.
 // 선형 색 공간 Rec.709 밝기.
 half DressLuminance(half3 c)
@@ -156,8 +157,10 @@ half DressLuminance(half3 c)
 
 half3 DressRecolorRegion(half3 albedo, half lum, half4 source, half4 target)
 {
-    half sourceLum = max(DressLuminance(source.rgb), half(0.02));
-    return min(target.rgb * (lum / sourceLum), half(1.0));
+    half ratio = lum / max(DressLuminance(source.rgb), half(0.02));
+    // 원래색 계열에서 벗어난 색 차이(볼터치의 분홍 등)는 그대로 얹는다. 원래색 계열 텍셀은 차이가 0 이라 결과가 같다.
+    half3 detail = albedo - source.rgb * ratio;
+    return saturate(target.rgb * ratio + detail);
 }
 
 half3 DressRecolor(float2 uv, half3 albedo)

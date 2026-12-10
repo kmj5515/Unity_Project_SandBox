@@ -154,6 +154,8 @@ namespace AvatarDress.Editor.Chibi
         /// <summary>피부로 볼 색 거리(sRGB 0~255). 얼굴 텍스처의 피부 그라데이션·볼터치는 들어오고, 그려진 머리카락(갈색)·눈은 빠진다.</summary>
         private const float SkinTolerance = 90f;
         private const string HeadBoneName = "DEF_Head";
+        /// <summary>피부 기본색. 팩 원래색(창백한 분홍빛 흰색)보다 따뜻한 살구색. 마스크의 원래색은 여전히 몸 텍스처의 주 색.</summary>
+        private static readonly Color SkinDefaultColor = new Color32(0xF8, 0xD2, 0xB8, 0xFF);
 
         /// <summary>
         /// 피부색(기본 파트 전체, 머티리얼별 마스크) + 키(스켈레톤 루트 균일 배율) + 머리 크기(머리 본 배율).
@@ -203,7 +205,7 @@ namespace AvatarDress.Editor.Chibi
                 var p = colors.GetArrayElementAtIndex(0);
                 p.FindPropertyRelative("Id").stringValue = "skin";
                 p.FindPropertyRelative("Name").stringValue = "피부";
-                p.FindPropertyRelative("DefaultColor").colorValue = skin.Value;
+                p.FindPropertyRelative("DefaultColor").colorValue = SkinDefaultColor;
                 p.FindPropertyRelative("Channel").intValue = 0;
                 SetObjects(p.FindPropertyRelative("Renderers"), skinRenderers);
             }
