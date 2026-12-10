@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{5E3914CB-8482-C15F-881D-6C4F820A2B30}",
+    "Hash": "{8283DD1F-0320-CA78-73AF-E5B52F1073ED}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Amb_Village.wav",
-      "CachePath": "9B/{9B31C988-E34F-C05A-03FE-69353354D2F3}.wem"
+      "CachePath": "62/{62459743-3938-DF5E-9F21-649FCCF92C65}.wem"
      }
     ],
     "Events": [
@@ -41,6 +41,6 @@
     ]
    }
   ],
-  "FileHash": "{E274114F-1F8F-1CEF-E699-800CD4943FE7}"
+  "FileHash": "{A3D02FA7-AD47-7589-55CE-98301D3F1E84}"
  }
 }

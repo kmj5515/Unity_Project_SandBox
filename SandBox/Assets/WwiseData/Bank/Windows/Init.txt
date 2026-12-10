@@ -1,5 +1,22 @@
+State Group	ID	Name			Wwise Object Path	Notes
+	317282339	Weather			\Default Work Unit\Weather	
+	3381515358	Season			\Default Work Unit\Season	
+
+State	ID	Name	State Group			Notes
+	748895195	None	Weather			
+	787898836	Snow	Weather			
+	1686739424	Storm	Weather			
+	1754255536	Clear	Weather			
+	2043403999	Rain	Weather			
+	748895195	None	Season			
+	1296465106	Spring	Season			
+	2965343494	Winter	Season			
+	3924562482	Summer	Season			
+	4010875483	Autumn	Season			
+
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	269715282	Volume_Ambience			\Default Work Unit\Volume_Ambience	
+	3367563548	Game_Paused			\Default Work Unit\Game_Paused	
 	3673881719	Volume_SFX			\Default Work Unit\Volume_SFX	
 	3695994288	Volume_Master			\Default Work Unit\Volume_Master	
 

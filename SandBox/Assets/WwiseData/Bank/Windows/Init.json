@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{9E4B16E8-A3CF-4FBE-4D6F-3261B99A38F3}",
+    "Hash": "{D4C6ED95-75D3-1699-E2CE-CEAFD7DEFA0D}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -114,6 +114,15 @@
     ],
     "GameParameters": [
      {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     },
+     {
       "Id": "269715282",
       "Name": "Volume_Ambience",
       "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Ambience",
@@ -121,6 +130,51 @@
       "Min": "0",
       "Max": "100",
       "DefaultValue": "100"
+     },
+     {
+      "Id": "384739132",
+      "Name": "Snow_Cover",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Snow_Cover",
+      "GUID": "{E62151F1-0088-4E41-BEFA-821BBCCF8B76}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "855296609",
+      "Name": "Wind_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Wind_Intensity",
+      "GUID": "{D96AC5F0-4EEB-4687-85EE-65F3DD42FA33}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2507455184",
+      "Name": "Ground_Wetness",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Ground_Wetness",
+      "GUID": "{741E613E-F3A0-467F-B1D1-8D17CA86C9B1}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2520241501",
+      "Name": "Rain_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Rain_Intensity",
+      "GUID": "{D1C2BAED-4C84-4933-A7A0-AD7ADC157B62}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "3367563548",
+      "Name": "Game_Paused",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Game_Paused",
+      "GUID": "{37D19329-6FD8-4689-9599-FAE9AF520E22}",
+      "Min": "0",
+      "Max": "1",
+      "DefaultValue": "0"
      },
      {
       "Id": "3673881719",
@@ -139,6 +193,93 @@
       "Min": "0",
       "Max": "100",
       "DefaultValue": "100"
+     },
+     {
+      "Id": "4086082729",
+      "Name": "Thunder_Distance",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Thunder_Distance",
+      "GUID": "{1509E2C5-F08C-417A-AE48-242F3A331A1E}",
+      "Min": "0",
+      "Max": "10",
+      "DefaultValue": "1"
+     }
+    ],
+    "StateGroups": [
+     {
+      "Id": "317282339",
+      "Name": "Weather",
+      "ObjectPath": "\\States\\Default Work Unit\\Weather",
+      "GUID": "{FD18D2C8-BC7B-4B4E-9927-85D1170E7944}",
+      "States": [
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\None",
+        "GUID": "{0495C16B-0EB4-4C75-AB85-27D62BE77E9B}"
+       },
+       {
+        "Id": "787898836",
+        "Name": "Snow",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Snow",
+        "GUID": "{5CBA99AF-B874-4DB3-B777-E2019E1A9143}"
+       },
+       {
+        "Id": "1686739424",
+        "Name": "Storm",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Storm",
+        "GUID": "{C14CD0B5-A010-40FF-A3C9-8E041EBEEE38}"
+       },
+       {
+        "Id": "1754255536",
+        "Name": "Clear",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Clear",
+        "GUID": "{4D45A039-A166-4F4F-8E59-E2C5AC087114}"
+       },
+       {
+        "Id": "2043403999",
+        "Name": "Rain",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Rain",
+        "GUID": "{FE75728B-058F-4CE9-BD46-AC70F3199195}"
+       }
+      ]
+     },
+     {
+      "Id": "3381515358",
+      "Name": "Season",
+      "ObjectPath": "\\States\\Default Work Unit\\Season",
+      "GUID": "{C5264608-FE89-4E23-B143-B49B1220C369}",
+      "States": [
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\None",
+        "GUID": "{CE2CEEA4-3BAA-4C60-81A2-0EB68C0DB28E}"
+       },
+       {
+        "Id": "1296465106",
+        "Name": "Spring",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Spring",
+        "GUID": "{A258C61F-656F-42A8-8C50-F66722D6D491}"
+       },
+       {
+        "Id": "2965343494",
+        "Name": "Winter",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Winter",
+        "GUID": "{8842A33E-FD27-4BDB-8481-9DBBE7C3D0EB}"
+       },
+       {
+        "Id": "3924562482",
+        "Name": "Summer",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Summer",
+        "GUID": "{C1A4BBEE-21B3-4E04-B522-EDF804044A66}"
+       },
+       {
+        "Id": "4010875483",
+        "Name": "Autumn",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Autumn",
+        "GUID": "{ABAC9D22-F386-445C-89A8-511426585A90}"
+       }
+      ]
      }
     ],
     "SwitchGroups": [
@@ -165,6 +306,6 @@
     ]
    }
   ],
-  "FileHash": "{2906F263-D57A-FB5D-F555-87A466F457DD}"
+  "FileHash": "{800BBEE7-4840-0CF6-56B2-7ECC07CE3372}"
  }
 }

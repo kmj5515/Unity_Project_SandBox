@@ -1,0 +1,19 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3308884970	Play_Weather			\Default Work Unit\Play_Weather	
+	3870462868	Play_Thunder			\Default Work Unit\Play_Thunder	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	855296609	Wind_Intensity			\Default Work Unit\Wind_Intensity	
+	2520241501	Rain_Intensity			\Default Work Unit\Rain_Intensity	
+	4086082729	Thunder_Distance			\Default Work Unit\Thunder_Distance	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	51007837	Thunder_03	.cache\71\{7107EB71-A4AA-F197-5386-F6046E90087D}.wem		\Containers\Default Work Unit\Weather\Thunder\Thunder_03		124295
+	136761158	Thunder_01	.cache\0A\{0AAED179-CEED-7D1E-24EA-D599D6685B16}.wem		\Containers\Default Work Unit\Weather\Thunder\Thunder_01		209295
+	352215160	Wind_Gust_01	.cache\C9\{C935A529-98C3-37E6-0885-F0091442D383}.wem		\Containers\Default Work Unit\Weather\Weather_Loop\Wind_Gusts\Wind_Gust_01		50083
+	490700003	Thunder_02	.cache\9A\{9A67EF30-E3A9-F358-B305-CBE8CD47EB7A}.wem		\Containers\Default Work Unit\Weather\Thunder\Thunder_02		106395
+	798610159	Rain_Loop	.cache\C1\{C15C3604-A69C-A1BC-BCAC-7AA15969508F}.wem		\Containers\Default Work Unit\Weather\Weather_Loop\Rain_Loop		545197
+	868707869	Wind_Gust_03	.cache\F7\{F71A6DD4-3595-2186-AF4A-3E1585BB769F}.wem		\Containers\Default Work Unit\Weather\Weather_Loop\Wind_Gusts\Wind_Gust_03		12608
+	970438433	Wind_Loop	.cache\01\{0129EE2D-DC90-8E5F-040A-EBDA38E79B9F}.wem		\Containers\Default Work Unit\Weather\Weather_Loop\Wind_Loop		66441
+	1064404974	Wind_Gust_02	.cache\54\{54D26007-9097-368F-1200-E96167A47A89}.wem		\Containers\Default Work Unit\Weather\Weather_Loop\Wind_Gusts\Wind_Gust_02		48089
+

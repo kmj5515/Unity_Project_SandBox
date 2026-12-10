@@ -1,0 +1,164 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "317282339",
+    "Type": "User",
+    "GUID": "{07E03E3A-8E9C-48A3-A19B-5D8D6B532139}",
+    "Language": "SFX",
+    "Hash": "{EC95D5AC-64E9-7D47-FA12-70FF6BD2EF34}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Weather",
+    "ShortName": "Weather",
+    "Path": "Weather.bnk",
+    "Media": [
+     {
+      "Id": "51007837",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_03.wav",
+      "CachePath": "71/{7107EB71-A4AA-F197-5386-F6046E90087D}.wem"
+     },
+     {
+      "Id": "136761158",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_01.wav",
+      "CachePath": "0A/{0AAED179-CEED-7D1E-24EA-D599D6685B16}.wem"
+     },
+     {
+      "Id": "352215160",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_01.wav",
+      "CachePath": "C9/{C935A529-98C3-37E6-0885-F0091442D383}.wem"
+     },
+     {
+      "Id": "490700003",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_02.wav",
+      "CachePath": "9A/{9A67EF30-E3A9-F358-B305-CBE8CD47EB7A}.wem"
+     },
+     {
+      "Id": "798610159",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Rain_Loop.wav",
+      "CachePath": "C1/{C15C3604-A69C-A1BC-BCAC-7AA15969508F}.wem"
+     },
+     {
+      "Id": "868707869",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_03.wav",
+      "CachePath": "F7/{F71A6DD4-3595-2186-AF4A-3E1585BB769F}.wem"
+     },
+     {
+      "Id": "970438433",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Loop.wav",
+      "CachePath": "01/{0129EE2D-DC90-8E5F-040A-EBDA38E79B9F}.wem"
+     },
+     {
+      "Id": "1064404974",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_02.wav",
+      "CachePath": "54/{54D26007-9097-368F-1200-E96167A47A89}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3870462868",
+      "Name": "Play_Thunder",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Thunder",
+      "GUID": "{C874FC3B-3D21-4E1F-AC98-8BDF06F4A270}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "12",
+      "DurationMax": "23.572666",
+      "MediaRefs": [
+       {
+        "Id": "51007837"
+       },
+       {
+        "Id": "136761158"
+       },
+       {
+        "Id": "490700003"
+       }
+      ]
+     },
+     {
+      "Id": "3308884970",
+      "Name": "Play_Weather",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Weather",
+      "GUID": "{69D07BF5-33E2-442A-A5B9-C7F486FE1C7D}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "352215160"
+       },
+       {
+        "Id": "798610159"
+       },
+       {
+        "Id": "868707869"
+       },
+       {
+        "Id": "970438433"
+       },
+       {
+        "Id": "1064404974"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "855296609",
+      "Name": "Wind_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Wind_Intensity",
+      "GUID": "{D96AC5F0-4EEB-4687-85EE-65F3DD42FA33}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2520241501",
+      "Name": "Rain_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Rain_Intensity",
+      "GUID": "{D1C2BAED-4C84-4933-A7A0-AD7ADC157B62}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "4086082729",
+      "Name": "Thunder_Distance",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Thunder_Distance",
+      "GUID": "{1509E2C5-F08C-417A-AE48-242F3A331A1E}",
+      "Min": "0",
+      "Max": "10",
+      "DefaultValue": "1"
+     }
+    ]
+   }
+  ],
+  "FileHash": "{3C56D2B0-2E8F-8A52-AABB-46FF4CA89762}"
+ }
+}

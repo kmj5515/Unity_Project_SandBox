@@ -24,3 +24,36 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
 
 변환: 앞 50 ms(MP3 디코딩 무음) 자르기, +27.3 dB 증폭(-46.3 -> -19.0 LUFS, 피크 -0.8 dBFS),
       끝 2초와 처음 2초를 등전력 크로스페이드로 겹쳐 이음새 없는 42.65초 루프, 16비트 48 kHz 스테레오 WAV.
+
+
+마을 앰비언스 원본 출처
+======================
+
+"Birds and Wind - Ambient" by Spring Spring
+(https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth)
+라이선스: CC0 1.0 - 표기 의무 없음
+
+  Amb_Village.wav  <- Birds and Wind - Ambient_1.ogg (83.8초, 신스가 없는 판)
+
+변환: +10.6 dB(-31.6 -> -21.0 LUFS), 2초 이후 본문 뒤에 처음 2초를 등전력 크로스페이드로 이어
+      이음새 없는 81.78초 루프, 16비트 48 kHz 스테레오 WAV.
+
+
+날씨 원본 출처 (Weather/)
+========================
+
+라이선스: 모두 CC0 1.0 - 표기 의무 없음
+
+  Rain_Loop.wav     <- "Rain (loopable)" by Ylmir, 3.ogg (45초, 원본이 루프)
+                       https://opengameart.org/content/rain-loopable
+  Wind_Loop.wav     <- "wind whoosh loop" by SketchMan3 (6초, 원본이 루프)
+                       https://opengameart.org/content/wind-whoosh-loop
+  Wind_Gust_01~03   <- "Wind" by IgnasD, Wind.ogg / Wind2.ogg / Wind3.ogg
+                       https://opengameart.org/content/wind
+  Thunder_01~03     <- "Rain + Long Thunder" by WuxiaScrub, rain-thunder.ogg 의 20.8초 이후 천둥 구간
+                       https://opengameart.org/content/rain-long-thunder
+                       01: 20.8초~끝 긴 울림 / 02: 24~36초 가까운 일격 / 03: 20.8~33초를 0.84배로 낮춘 먼 울림
+
+변환: 고정 이득으로 목표 음량(피크 -1 dBFS 이하) — 비 -22, 바람 -26, 돌풍 -28, 천둥 -17~-20 LUFS.
+      돌풍·천둥은 앞 페이드 인 수십 ms, 끝 페이드 아웃 0.2~4초. 16비트 48 kHz WAV(돌풍은 모노).
+      Wwise에서는 Vorbis Quality Medium으로 변환한다.

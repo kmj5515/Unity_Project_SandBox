@@ -36,8 +36,13 @@ namespace Demo
         [Tooltip("Q/E 한 번에 도는 각도")]
         [SerializeField, Range(15f, 180f)] private float rotateStep = 45f;
 
+        [Tooltip("패드 오른쪽 스틱을 끝까지 밀었을 때 1초에 바뀌는 거리")]
+        [SerializeField, Min(0.1f)] private float padZoomSpeed = 14f;
+
         [Header("입력")]
         [SerializeField] private InputAction zoom = DefaultZoom();
+        // 스틱은 휠과 달리 계속 값이 들어오므로 칸 단위가 아니라 속도로 줌한다. 데드존은 Input System 기본값.
+        private readonly InputAction padZoom = new("PadZoom", InputActionType.Value, "<Gamepad>/rightStick/y", expectedControlType: "Axis");
         [SerializeField] private InputAction rotateLeft = DefaultButton("RotateLeft", "<Keyboard>/q", "<Gamepad>/leftShoulder");
         [SerializeField] private InputAction rotateRight = DefaultButton("RotateRight", "<Keyboard>/e", "<Gamepad>/rightShoulder");
 
@@ -76,6 +81,7 @@ namespace Demo
         private void OnEnable()
         {
             zoom.Enable();
+            padZoom.Enable();
             rotateLeft.Enable();
             rotateRight.Enable();
         }
@@ -83,9 +89,12 @@ namespace Demo
         private void OnDisable()
         {
             zoom.Disable();
+            padZoom.Disable();
             rotateLeft.Disable();
             rotateRight.Disable();
         }
+
+        private void OnDestroy() => padZoom.Dispose();
 
         private void Update()
         {
@@ -95,6 +104,11 @@ namespace Demo
             float scroll = zoom.ReadValue<float>();
             if (Mathf.Abs(scroll) > 0.01f)
                 distance = Mathf.Clamp(distance - Mathf.Sign(scroll) * zoomStep, distanceRange.x, distanceRange.y);
+
+            // 스틱 위 = 가까이.
+            float stick = padZoom.ReadValue<float>();
+            if (Mathf.Abs(stick) > 0.2f)
+                distance = Mathf.Clamp(distance - stick * padZoomSpeed * Time.deltaTime, distanceRange.x, distanceRange.y);
 
             if (rotateLeft.WasPressedThisFrame()) yaw += rotateStep;
             if (rotateRight.WasPressedThisFrame()) yaw -= rotateStep;

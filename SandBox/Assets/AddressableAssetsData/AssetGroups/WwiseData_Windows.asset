@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 27b1feb507764054cb2e008290b9b09e
+    m_Address: Assets/WwiseData/Bank/Windows/Weather.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 361dcf39d3faee94a83a09577639163e
     m_Address: Assets/WwiseData/Bank/Windows/Amb_Village.bnk
     m_ReadOnly: 0

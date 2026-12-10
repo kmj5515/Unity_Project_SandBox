@@ -23,6 +23,9 @@ namespace Weather
         [SerializeField] private WeatherSettings settings = new();
         [SerializeField] private WeatherAudioNames audioNames = new();
 
+        /// <summary>Wwise에 보낼 이름들(이름 검사용).</summary>
+        public WeatherAudioNames AudioNames => audioNames;
+
         public WeatherSystem State { get; private set; }
 
         /// <summary>소리 연결 전이면 null.</summary>

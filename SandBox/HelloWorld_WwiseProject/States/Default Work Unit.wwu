@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{CE3B2A82-0546-44B9-A206-ACADE8A9E8C0}" SchemaVersion="139">
 	<States>
-		<WorkUnit Name="Default Work Unit" ID="{CE3B2A82-0546-44B9-A206-ACADE8A9E8C0}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{CE3B2A82-0546-44B9-A206-ACADE8A9E8C0}" PersistMode="Standalone">
+			<ChildrenList>
+				<StateGroup Name="Season" ID="{C5264608-FE89-4E23-B143-B49B1220C369}">
+					<ChildrenList>
+						<State Name="None" ID="{CE2CEEA4-3BAA-4C60-81A2-0EB68C0DB28E}"/>
+						<State Name="Spring" ID="{A258C61F-656F-42A8-8C50-F66722D6D491}"/>
+						<State Name="Summer" ID="{C1A4BBEE-21B3-4E04-B522-EDF804044A66}"/>
+						<State Name="Autumn" ID="{ABAC9D22-F386-445C-89A8-511426585A90}"/>
+						<State Name="Winter" ID="{8842A33E-FD27-4BDB-8481-9DBBE7C3D0EB}"/>
+					</ChildrenList>
+				</StateGroup>
+				<StateGroup Name="Weather" ID="{FD18D2C8-BC7B-4B4E-9927-85D1170E7944}">
+					<ChildrenList>
+						<State Name="None" ID="{0495C16B-0EB4-4C75-AB85-27D62BE77E9B}"/>
+						<State Name="Clear" ID="{4D45A039-A166-4F4F-8E59-E2C5AC087114}"/>
+						<State Name="Rain" ID="{FE75728B-058F-4CE9-BD46-AC70F3199195}"/>
+						<State Name="Storm" ID="{C14CD0B5-A010-40FF-A3C9-8E041EBEEE38}"/>
+						<State Name="Snow" ID="{5CBA99AF-B874-4DB3-B777-E2019E1A9143}"/>
+					</ChildrenList>
+				</StateGroup>
+			</ChildrenList>
+		</WorkUnit>
 	</States>
 </WwiseDocument>

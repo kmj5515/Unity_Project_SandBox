@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="Project" SchemaVersion="139" WwiseVersion="v2026.1.4" WwiseBuild="9341">
+<WwiseDocument Type="Project" SchemaVersion="139" WwiseVersion="v2026.1.5" WwiseBuild="9357">
 	<ProjectInfo>
 		<Project Name="HelloWorld_WwiseProject" ID="{EF9A5772-3865-4ABE-8EDD-736134BCE5C1}">
 			<Platforms>
@@ -27,7 +27,7 @@
 				</Property>
 				<Property Name="GenerateMainSoundBank" Type="bool" Value="True" />
 				<Property Name="SoundBankGenerateHeaderFile" Type="bool" Value="True" />
-				<Property Name="SoundBankGenerateEstimatedDuration" Type="bool" Value="True" /><Property Name="GenerateSoundBankXML" Type="bool" Value="False" /><Property Name="SoundBankGenerateMaxAttenuationInfo" Type="bool" Value="True" /><Property Name="GenerateSoundBankJSON" Type="bool" Value="True" /><Property Name="SoundBankGeneratePrintGUID" Type="bool" Value="True" /><Property Name="SoundBankGeneratePrintPath" Type="bool" Value="True" /><Property Name="AutoSoundBankEnabled" Type="bool" Value="True" /><Property Name="SoundBankHeaderFilePath" Type="string" Value="../Assets/WwiseData/Bank" />
+				<Property Name="SoundBankGenerateEstimatedDuration" Type="bool" Value="True" /><Property Name="SoundBankHeaderFilePath" Type="string" Value="../Assets/WwiseData/Bank" />
 				<Property Name="SoundBankPaths" Type="string">
 					<ValueList>
 						<Value Platform="Windows">..\Assets\WwiseData\Bank\Windows\</Value>

@@ -14,40 +14,155 @@
   "DialogueEvents": [],
   "SoundBanks": [
    {
-    "Id": "432743731",
-    "Type": "Bus",
-    "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+    "Id": "317282339",
+    "Type": "User",
+    "GUID": "{07E03E3A-8E9C-48A3-A19B-5D8D6B532139}",
     "Language": "SFX",
-    "Hash": "{DF958A13-EA86-7403-DD03-DE25847018A6}",
-    "ObjectPath": "Reverb_Forest",
-    "ShortName": "Reverb_Forest",
-    "Path": "Bus/Reverb_Forest.bnk",
-    "Plugins": {
-     "ShareSets": [
-      {
-       "Id": "48620415",
-       "Name": "Have_U_Ever_Been_Outside",
-       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Exteriors\\Have_U_Ever_Been_Outside",
-       "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
-       "LibName": "Wwise RoomVerb",
-       "LibId": "7733251"
-      }
-     ]
-    },
-    "AuxBusses": [
+    "Hash": "{EC95D5AC-64E9-7D47-FA12-70FF6BD2EF34}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Weather",
+    "ShortName": "Weather",
+    "Path": "Weather.bnk",
+    "Media": [
      {
-      "Id": "432743731",
-      "Name": "Reverb_Forest",
-      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
-      "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+      "Id": "51007837",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_03.wav",
+      "CachePath": "71/{7107EB71-A4AA-F197-5386-F6046E90087D}.wem"
+     },
+     {
+      "Id": "136761158",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_01.wav",
+      "CachePath": "0A/{0AAED179-CEED-7D1E-24EA-D599D6685B16}.wem"
+     },
+     {
+      "Id": "352215160",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_01.wav",
+      "CachePath": "C9/{C935A529-98C3-37E6-0885-F0091442D383}.wem"
+     },
+     {
+      "Id": "490700003",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Thunder_02.wav",
+      "CachePath": "9A/{9A67EF30-E3A9-F358-B305-CBE8CD47EB7A}.wem"
+     },
+     {
+      "Id": "798610159",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Rain_Loop.wav",
+      "CachePath": "C1/{C15C3604-A69C-A1BC-BCAC-7AA15969508F}.wem"
+     },
+     {
+      "Id": "868707869",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_03.wav",
+      "CachePath": "F7/{F71A6DD4-3595-2186-AF4A-3E1585BB769F}.wem"
+     },
+     {
+      "Id": "970438433",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Loop.wav",
+      "CachePath": "01/{0129EE2D-DC90-8E5F-040A-EBDA38E79B9F}.wem"
+     },
+     {
+      "Id": "1064404974",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Weather\\Wind_Gust_02.wav",
+      "CachePath": "54/{54D26007-9097-368F-1200-E96167A47A89}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3870462868",
+      "Name": "Play_Thunder",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Thunder",
+      "GUID": "{C874FC3B-3D21-4E1F-AC98-8BDF06F4A270}",
       "MaxAttenuationType": "Infinite",
-      "PluginRefs": {
-       "ShareSets": [
-        {
-         "Id": "48620415"
-        }
-       ]
-      }
+      "DurationType": "OneShot",
+      "DurationMin": "12",
+      "DurationMax": "23.572666",
+      "MediaRefs": [
+       {
+        "Id": "51007837"
+       },
+       {
+        "Id": "136761158"
+       },
+       {
+        "Id": "490700003"
+       }
+      ]
+     },
+     {
+      "Id": "3308884970",
+      "Name": "Play_Weather",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Weather",
+      "GUID": "{69D07BF5-33E2-442A-A5B9-C7F486FE1C7D}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "352215160"
+       },
+       {
+        "Id": "798610159"
+       },
+       {
+        "Id": "868707869"
+       },
+       {
+        "Id": "970438433"
+       },
+       {
+        "Id": "1064404974"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "855296609",
+      "Name": "Wind_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Wind_Intensity",
+      "GUID": "{D96AC5F0-4EEB-4687-85EE-65F3DD42FA33}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2520241501",
+      "Name": "Rain_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Rain_Intensity",
+      "GUID": "{D1C2BAED-4C84-4933-A7A0-AD7ADC157B62}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "4086082729",
+      "Name": "Thunder_Distance",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Thunder_Distance",
+      "GUID": "{1509E2C5-F08C-417A-AE48-242F3A331A1E}",
+      "Min": "0",
+      "Max": "10",
+      "DefaultValue": "1"
      }
     ]
    },
@@ -226,7 +341,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{9E4B16E8-A3CF-4FBE-4D6F-3261B99A38F3}",
+    "Hash": "{D4C6ED95-75D3-1699-E2CE-CEAFD7DEFA0D}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -330,6 +445,15 @@
     ],
     "GameParameters": [
      {
+      "Id": "207908541",
+      "Name": "Time_Of_Day",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Time_Of_Day",
+      "GUID": "{D111326E-E855-492A-83EF-0110FAED4305}",
+      "Min": "0",
+      "Max": "24",
+      "DefaultValue": "12"
+     },
+     {
       "Id": "269715282",
       "Name": "Volume_Ambience",
       "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Ambience",
@@ -337,6 +461,51 @@
       "Min": "0",
       "Max": "100",
       "DefaultValue": "100"
+     },
+     {
+      "Id": "384739132",
+      "Name": "Snow_Cover",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Snow_Cover",
+      "GUID": "{E62151F1-0088-4E41-BEFA-821BBCCF8B76}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "855296609",
+      "Name": "Wind_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Wind_Intensity",
+      "GUID": "{D96AC5F0-4EEB-4687-85EE-65F3DD42FA33}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2507455184",
+      "Name": "Ground_Wetness",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Ground_Wetness",
+      "GUID": "{741E613E-F3A0-467F-B1D1-8D17CA86C9B1}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "2520241501",
+      "Name": "Rain_Intensity",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Rain_Intensity",
+      "GUID": "{D1C2BAED-4C84-4933-A7A0-AD7ADC157B62}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "3367563548",
+      "Name": "Game_Paused",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Game_Paused",
+      "GUID": "{37D19329-6FD8-4689-9599-FAE9AF520E22}",
+      "Min": "0",
+      "Max": "1",
+      "DefaultValue": "0"
      },
      {
       "Id": "3673881719",
@@ -355,6 +524,93 @@
       "Min": "0",
       "Max": "100",
       "DefaultValue": "100"
+     },
+     {
+      "Id": "4086082729",
+      "Name": "Thunder_Distance",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Thunder_Distance",
+      "GUID": "{1509E2C5-F08C-417A-AE48-242F3A331A1E}",
+      "Min": "0",
+      "Max": "10",
+      "DefaultValue": "1"
+     }
+    ],
+    "StateGroups": [
+     {
+      "Id": "317282339",
+      "Name": "Weather",
+      "ObjectPath": "\\States\\Default Work Unit\\Weather",
+      "GUID": "{FD18D2C8-BC7B-4B4E-9927-85D1170E7944}",
+      "States": [
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\None",
+        "GUID": "{0495C16B-0EB4-4C75-AB85-27D62BE77E9B}"
+       },
+       {
+        "Id": "787898836",
+        "Name": "Snow",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Snow",
+        "GUID": "{5CBA99AF-B874-4DB3-B777-E2019E1A9143}"
+       },
+       {
+        "Id": "1686739424",
+        "Name": "Storm",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Storm",
+        "GUID": "{C14CD0B5-A010-40FF-A3C9-8E041EBEEE38}"
+       },
+       {
+        "Id": "1754255536",
+        "Name": "Clear",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Clear",
+        "GUID": "{4D45A039-A166-4F4F-8E59-E2C5AC087114}"
+       },
+       {
+        "Id": "2043403999",
+        "Name": "Rain",
+        "ObjectPath": "\\States\\Default Work Unit\\Weather\\Rain",
+        "GUID": "{FE75728B-058F-4CE9-BD46-AC70F3199195}"
+       }
+      ]
+     },
+     {
+      "Id": "3381515358",
+      "Name": "Season",
+      "ObjectPath": "\\States\\Default Work Unit\\Season",
+      "GUID": "{C5264608-FE89-4E23-B143-B49B1220C369}",
+      "States": [
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\None",
+        "GUID": "{CE2CEEA4-3BAA-4C60-81A2-0EB68C0DB28E}"
+       },
+       {
+        "Id": "1296465106",
+        "Name": "Spring",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Spring",
+        "GUID": "{A258C61F-656F-42A8-8C50-F66722D6D491}"
+       },
+       {
+        "Id": "2965343494",
+        "Name": "Winter",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Winter",
+        "GUID": "{8842A33E-FD27-4BDB-8481-9DBBE7C3D0EB}"
+       },
+       {
+        "Id": "3924562482",
+        "Name": "Summer",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Summer",
+        "GUID": "{C1A4BBEE-21B3-4E04-B522-EDF804044A66}"
+       },
+       {
+        "Id": "4010875483",
+        "Name": "Autumn",
+        "ObjectPath": "\\States\\Default Work Unit\\Season\\Autumn",
+        "GUID": "{ABAC9D22-F386-445C-89A8-511426585A90}"
+       }
+      ]
      }
     ],
     "SwitchGroups": [
@@ -385,7 +641,7 @@
     "Type": "User",
     "GUID": "{2A94F801-E5C9-413F-AD3C-86279EB3CE80}",
     "Language": "SFX",
-    "Hash": "{5E3914CB-8482-C15F-881D-6C4F820A2B30}",
+    "Hash": "{8283DD1F-0320-CA78-73AF-E5B52F1073ED}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Amb_Village",
     "ShortName": "Amb_Village",
     "Path": "Amb_Village.bnk",
@@ -396,7 +652,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Amb_Village.wav",
-      "CachePath": "9B/{9B31C988-E34F-C05A-03FE-69353354D2F3}.wem"
+      "CachePath": "62/{62459743-3938-DF5E-9F21-649FCCF92C65}.wem"
      }
     ],
     "Events": [
@@ -414,46 +670,8 @@
       ]
      }
     ]
-   },
-   {
-    "Id": "3342813066",
-    "Type": "Bus",
-    "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
-    "Language": "SFX",
-    "Hash": "{704C17EB-88B5-3531-920F-8BB4A5A0E7E7}",
-    "ObjectPath": "Reverb_Cliff",
-    "ShortName": "Reverb_Cliff",
-    "Path": "Bus/Reverb_Cliff.bnk",
-    "Plugins": {
-     "ShareSets": [
-      {
-       "Id": "1588715066",
-       "Name": "Echoes_Linear",
-       "ObjectPath": "\\Effects\\Factory Effects\\Delay\\Echoes_Linear",
-       "GUID": "{D20F3717-EBA2-4E3A-84F8-C8BD431563FB}",
-       "LibName": "Wwise Delay",
-       "LibId": "6946819"
-      }
-     ]
-    },
-    "AuxBusses": [
-     {
-      "Id": "3342813066",
-      "Name": "Reverb_Cliff",
-      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
-      "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
-      "MaxAttenuationType": "Infinite",
-      "PluginRefs": {
-       "ShareSets": [
-        {
-         "Id": "1588715066"
-        }
-       ]
-      }
-     }
-    ]
    }
   ],
-  "FileHash": "{0C335E76-4D2C-1575-D2D2-C07533A39D73}"
+  "FileHash": "{91DEF304-52EA-3F83-32C0-6F758DA36F20}"
  }
 }

@@ -1,6 +1,0 @@
-Auxiliary Bus	ID	Name			Wwise Object Path	Notes
-	3342813066	Reverb_Cliff			\Default Work Unit\Main Audio Bus\Reverb_Cliff	
-
-Effect plug-ins	ID	Name	Type				Notes
-	1588715066	Echoes_Linear	Wwise Delay			
-

@@ -16,7 +16,41 @@ namespace AK
         static const AkUniqueID PLAY_AMB_FOREST = 994146778U;
         static const AkUniqueID PLAY_AMB_VILLAGE = 3131519631U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
+        static const AkUniqueID PLAY_THUNDER = 3870462868U;
+        static const AkUniqueID PLAY_WEATHER = 3308884970U;
     } // namespace EVENTS
+
+    namespace STATES
+    {
+        namespace SEASON
+        {
+            static const AkUniqueID GROUP = 3381515358U;
+
+            namespace STATE
+            {
+                static const AkUniqueID AUTUMN = 4010875483U;
+                static const AkUniqueID NONE = 748895195U;
+                static const AkUniqueID SPRING = 1296465106U;
+                static const AkUniqueID SUMMER = 3924562482U;
+                static const AkUniqueID WINTER = 2965343494U;
+            } // namespace STATE
+        } // namespace SEASON
+
+        namespace WEATHER
+        {
+            static const AkUniqueID GROUP = 317282339U;
+
+            namespace STATE
+            {
+                static const AkUniqueID CLEAR = 1754255536U;
+                static const AkUniqueID NONE = 748895195U;
+                static const AkUniqueID RAIN = 2043403999U;
+                static const AkUniqueID SNOW = 787898836U;
+                static const AkUniqueID STORM = 1686739424U;
+            } // namespace STATE
+        } // namespace WEATHER
+
+    } // namespace STATES
 
     namespace SWITCHES
     {
@@ -35,9 +69,16 @@ namespace AK
 
     namespace GAME_PARAMETERS
     {
+        static const AkUniqueID GAME_PAUSED = 3367563548U;
+        static const AkUniqueID GROUND_WETNESS = 2507455184U;
+        static const AkUniqueID RAIN_INTENSITY = 2520241501U;
+        static const AkUniqueID SNOW_COVER = 384739132U;
+        static const AkUniqueID THUNDER_DISTANCE = 4086082729U;
+        static const AkUniqueID TIME_OF_DAY = 207908541U;
         static const AkUniqueID VOLUME_AMBIENCE = 269715282U;
         static const AkUniqueID VOLUME_MASTER = 3695994288U;
         static const AkUniqueID VOLUME_SFX = 3673881719U;
+        static const AkUniqueID WIND_INTENSITY = 855296609U;
     } // namespace GAME_PARAMETERS
 
     namespace BANKS
@@ -46,6 +87,7 @@ namespace AK
         static const AkUniqueID AMB_FOREST = 1006024461U;
         static const AkUniqueID AMB_VILLAGE = 2699383670U;
         static const AkUniqueID PLAYER = 1069431850U;
+        static const AkUniqueID WEATHER = 317282339U;
     } // namespace BANKS
 
     namespace BUSSES

@@ -42,6 +42,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Weather" ID="{69D07BF5-33E2-442A-A5B9-C7F486FE1C7D}">
+					<ChildrenList>
+						<Action Name="" ID="{2CE8A8B3-1391-449F-B993-A57325724F73}" ShortID="484358018">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Weather_Loop" ID="{92BBCACC-735F-4E5C-948E-AE88F8F57912}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Thunder" ID="{C874FC3B-3D21-4E1F-AC98-8BDF06F4A270}">
+					<ChildrenList>
+						<Action Name="" ID="{71C0063A-5AAD-4BC1-84C8-C76FD7C6D435}" ShortID="354415129">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Thunder" ID="{8431751A-CE9E-4F34-B186-C7B66A31A392}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

@@ -8,8 +8,10 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// Esc 일시 정지 메뉴. 계속하기 / 볼륨(전체·환경음·효과음) / 기본값으로 / 게임 종료.
+    /// Esc(패드 Start) 일시 정지 메뉴. 계속하기 / 볼륨(전체·환경음·효과음) / 기본값으로 / 게임 종료.
     /// 열린 동안 게임을 멈추고(GamePause) 볼륨은 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
+    /// 멈춘 동안에는 일시정지 RTPC(기본 Game_Paused = 1)를 보내 Wwise가 효과음을 끄고 환경음을 낮춘다.
+    /// 열린 동안 패드 B는 메뉴를 닫는다.
     /// 옷 갈아입기 화면이 열려 있으면 Esc는 그 화면의 '돌아가기'가 쓰므로 이 메뉴는 열리지 않는다.
     /// 화면은 UI Toolkit(PauseMenu.uxml/uss)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
     /// 오디오 서비스는 WwiseAudioBootstrap이 IAudioClient로 넘겨준다. 없으면 값 저장·화면만 동작한다.
@@ -19,9 +21,18 @@ namespace Demo
     public sealed class PauseMenu : MonoBehaviour, IAudioClient
     {
         [Tooltip("메뉴를 열고 닫는 키")]
-        [SerializeField] private InputAction toggle = new("Pause", InputActionType.Button, "<Keyboard>/escape");
+        [SerializeField] private InputAction toggle = DefaultToggle();
         [Tooltip("Esc를 양보할 꾸미기 화면. 비우면 씬에서 찾는다")]
         [SerializeField] private DressCustomizeScreen customizeScreen;
+        [Tooltip("멈춘 동안 1, 아니면 0을 보내는 Wwise RTPC. 비우면 보내지 않는다")]
+        [SerializeField] private string pausedRtpc = DefaultPausedRtpc;
+
+        public const string DefaultPausedRtpc = "Game_Paused";
+        private const string GamepadToggle = "<Gamepad>/start";
+
+        // 메뉴가 열려 있을 때만 쓰는 닫기 버튼(패드 B). 키보드는 Esc 토글이 닫기를 겸한다.
+        private readonly InputAction back = new("PauseBack", InputActionType.Button, "<Gamepad>/buttonEast");
+        private IAudioService audioService;
 
         [Header("글꼴")]
         [Tooltip("비우면 아래 OS 글꼴 중 처음 찾은 것을 쓴다.")]
@@ -40,6 +51,9 @@ namespace Demo
 
         public VolumeSettings Volume => volume ??= new VolumeSettings(new PlayerPrefsVolumeStore());
 
+        /// <summary>일시정지 덕킹 RTPC 이름(이름 검사용).</summary>
+        public string PausedRtpc => pausedRtpc;
+
         // 같은 Esc 입력으로 꾸미기 화면이 먼저 닫혔을 수도 있어서 지난 프레임에 열려 있었는지도 본다.
         private bool DressHasEscape =>
             customizeScreen != null && (customizeScreen.IsOpen || dressOpenLastFrame);
@@ -50,22 +64,33 @@ namespace Demo
             if (customizeScreen == null)
                 customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
             Volume.Changed += OnVolumeChanged;
+            InputDefaults.EnsureGamepadBinding(toggle, GamepadToggle);
+            GamePause.Changed += OnPauseChanged;
         }
 
-        public void Initialize(IAudioService audioService, SoundBankManager bankManager) => Volume.Bind(audioService);
+        public void Initialize(IAudioService audioService, SoundBankManager bankManager)
+        {
+            this.audioService = audioService;
+            Volume.Bind(audioService);
+            OnPauseChanged(GamePause.IsPaused);
+        }
 
         // UIDocument는 켜질 때마다 트리를 새로 만들므로 연결도 여기서 한다.
         private void OnEnable()
         {
             toggle.performed += OnTogglePressed;
+            back.performed += OnBackPressed;
             toggle.Enable();
+            back.Enable();
             BuildView();
         }
 
         private void OnDisable()
         {
             toggle.performed -= OnTogglePressed;
+            back.performed -= OnBackPressed;
             toggle.Disable();
+            back.Disable();
             Close();
             view = null;
         }
@@ -73,6 +98,25 @@ namespace Demo
         private void OnDestroy()
         {
             if (volume != null) volume.Changed -= OnVolumeChanged;
+            GamePause.Changed -= OnPauseChanged;
+            back.Dispose();
+        }
+
+        private void OnPauseChanged(bool paused)
+        {
+            if (audioService != null && !string.IsNullOrEmpty(pausedRtpc)) audioService.SetRtpc(pausedRtpc, paused ? 1f : 0f);
+        }
+
+        private void OnBackPressed(InputAction.CallbackContext _)
+        {
+            if (open) Close();
+        }
+
+        private static InputAction DefaultToggle()
+        {
+            var action = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
+            action.AddBinding(GamepadToggle);
+            return action;
         }
 
         private void LateUpdate() => dressOpenLastFrame = customizeScreen != null && customizeScreen.IsOpen;
