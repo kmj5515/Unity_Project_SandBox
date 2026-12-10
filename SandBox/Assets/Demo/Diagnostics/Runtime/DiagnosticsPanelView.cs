@@ -24,7 +24,7 @@ namespace Demo.Diagnostics
         public DiagnosticsPanelView(VisualElement root, int logCapacity)
         {
             var panel = Box(root);
-            panel.style.width = 1100;
+            panel.style.flexGrow = 1; // HUD 전체 화면 크기를 그대로 쓴다
 
             var columns = Box(panel);
             columns.style.flexDirection = FlexDirection.Row;
@@ -37,10 +37,10 @@ namespace Demo.Diagnostics
             logBox.style.paddingTop = 6;
             logBox.style.borderTopWidth = 1;
             logBox.style.borderTopColor = new Color(1f, 1f, 1f, 0.12f);
-            Text(logBox, "타임라인 (최근 순)", 13, DimColor);
+            Text(logBox, "타임라인 (최근 순)", 17, DimColor);
             for (int i = 0; i < logCapacity; i++)
             {
-                var line = Text(logBox, "", 12, TextColor);
+                var line = Text(logBox, "", 16, TextColor);
                 line.style.display = DisplayStyle.None;
                 logLines.Add(line);
             }
@@ -88,11 +88,13 @@ namespace Demo.Diagnostics
                 var root = Box(parent);
                 root.style.flexGrow = 1;
                 root.style.flexBasis = 0;
-                root.style.marginRight = 10;
+                root.style.marginRight = 16;
+                root.style.minWidth = 0;            // 긴 이름이 열을 밀어내지 않게
+                root.style.overflow = Overflow.Hidden;
 
-                var head = Text(root, title, 14, color);
+                var head = Text(root, title, 18, color);
                 head.style.unityFontStyleAndWeight = FontStyle.Bold;
-                summary = Text(root, "", 12, TextColor);
+                summary = Text(root, "", 16, TextColor);
                 summary.style.marginBottom = 4;
                 summary.style.whiteSpace = WhiteSpace.Normal;
                 rowsRoot = Box(root);
@@ -129,16 +131,17 @@ namespace Demo.Diagnostics
                 root = Box(parent);
                 root.style.flexDirection = FlexDirection.Row;
                 root.style.alignItems = Align.Center;
-                root.style.height = 18;
+                root.style.minHeight = 24; // 글자 크기에 맞춰 늘어나게(고정 높이면 줄이 겹친다)
 
-                name = Text(root, "", 12, TextColor);
+                name = Text(root, "", 16, TextColor);
                 name.style.flexGrow = 1;
                 name.style.flexShrink = 1;
+                name.style.minWidth = 0; // 줄임표(…)가 나오려면 최소 너비를 풀어야 한다
                 name.style.overflow = Overflow.Hidden;
                 name.style.textOverflow = TextOverflow.Ellipsis;
                 name.style.whiteSpace = WhiteSpace.NoWrap;
 
-                info = Text(root, "", 12, DimColor);
+                info = Text(root, "", 15, DimColor);
                 info.style.flexShrink = 0;
                 info.style.marginLeft = 6;
                 info.style.unityTextAlign = TextAnchor.MiddleRight;

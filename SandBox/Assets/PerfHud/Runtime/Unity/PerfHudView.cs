@@ -18,6 +18,10 @@ namespace PerfHud
         public static readonly Color WarnColor = new(1f, 0.78f, 0.31f);
         public static readonly Color BadColor = new(1f, 0.37f, 0.33f);
         private static readonly Color BackColor = new(0.04f, 0.05f, 0.07f, 0.86f);
+        // 전체 모드는 화면을 덮으므로 더 투명하게 해서 게임이 뒤에 비치게 한다.
+        private static readonly Color FullBackColor = new(0.03f, 0.04f, 0.06f, 0.74f);
+        private static readonly Color DividerColor = new(1f, 1f, 1f, 0.12f);
+        private const float FullMargin = 16f;
         private static readonly Color TabOnColor = new(1f, 1f, 1f, 0.16f);
 
         private readonly VisualElement compact;
@@ -62,72 +66,89 @@ namespace PerfHud
             compact.style.paddingTop = compact.style.paddingBottom = 3;
             compact.style.backgroundColor = BackColor;
             SetRadius(compact, 4);
-            compactText = Text(compact, "", 13, TextColor);
+            compactText = Text(compact, "", 15, TextColor);
             compactText.style.whiteSpace = WhiteSpace.NoWrap;
 
-            // ── 전체 모드 ──
+            // ── 전체 모드: 화면 전체를 반투명하게 덮는다. 게임은 계속 돌고 입력도 게임으로 간다 ──
             full = Box(root);
             full.style.position = Position.Absolute;
-            full.style.left = 8;
-            full.style.top = 6;
-            full.style.minWidth = 560;
-            full.style.paddingLeft = full.style.paddingRight = 12;
-            full.style.paddingTop = full.style.paddingBottom = 10;
-            full.style.backgroundColor = BackColor;
-            SetRadius(full, 6);
+            full.style.left = full.style.right = full.style.top = full.style.bottom = FullMargin;
+            full.style.paddingLeft = full.style.paddingRight = 18;
+            full.style.paddingTop = full.style.paddingBottom = 14;
+            full.style.backgroundColor = FullBackColor;
+            SetRadius(full, 8);
 
             var header = Box(full);
             header.style.flexDirection = FlexDirection.Row;
             header.style.alignItems = Align.Center;
-            header.style.marginBottom = 6;
-            var title = Text(header, "성능 HUD", 15, TextColor);
+            header.style.marginBottom = 10;
+            header.style.flexShrink = 0;
+            var title = Text(header, "성능 HUD", 20, TextColor);
             title.style.unityFontStyleAndWeight = FontStyle.Bold;
-            title.style.marginRight = 12;
+            title.style.marginRight = 16;
             tabBar = Box(header);
             tabBar.style.flexDirection = FlexDirection.Row;
             tabBar.style.flexGrow = 1;
-            Text(header, "F9 모드 · Shift+F9 탭", 11, DimColor);
+            Text(header, "F9 모드 · Shift+F9 탭", 14, DimColor);
 
             pages = Box(full);
+            pages.style.flexGrow = 1;
+            pages.style.minHeight = 0;
+            pages.style.overflow = Overflow.Hidden;
 
+            // 성능 탭: 왼쪽은 그래프와 수치, 오른쪽은 진단과 AI 조언
             perfPage = Box(pages);
-            perfPage.style.width = 536;
-            fpsLine = Text(perfPage, "", 14, TextColor);
+            perfPage.style.flexGrow = 1;
+            perfPage.style.flexDirection = FlexDirection.Row;
+
+            var left = Box(perfPage);
+            left.style.flexGrow = 3;
+            left.style.flexBasis = 0;
+            left.style.minWidth = 0;
+            fpsLine = Text(left, "", 24, TextColor);
             fpsLine.style.unityFontStyleAndWeight = FontStyle.Bold;
             graph = new FrameGraph();
-            graph.style.height = 56;
-            graph.style.marginTop = 4;
-            graph.style.marginBottom = 4;
+            graph.style.height = Length.Percent(45); // 나머지는 수치 줄에 남긴다
+            graph.style.minHeight = 100;
+            graph.style.marginTop = 8;
+            graph.style.marginBottom = 10;
             graph.style.backgroundColor = new Color(1f, 1f, 1f, 0.05f);
-            perfPage.Add(graph);
-            timeLine = Text(perfPage, "", 12, TextColor);
-            memoryLine = Text(perfPage, "", 12, TextColor);
-            gcLine = Text(perfPage, "", 12, TextColor);
-            renderLine = Text(perfPage, "", 12, TextColor);
-            noteLine = Text(perfPage, "", 11, DimColor);
+            left.Add(graph);
+            timeLine = Text(left, "", 17, TextColor);
+            memoryLine = Text(left, "", 17, TextColor);
+            gcLine = Text(left, "", 17, TextColor);
+            renderLine = Text(left, "", 17, TextColor);
+            foreach (var line in new[] { timeLine, memoryLine, gcLine, renderLine }) line.style.marginBottom = 3;
+            noteLine = Text(left, "", 15, DimColor);
             noteLine.style.whiteSpace = WhiteSpace.Normal;
+            noteLine.style.marginTop = 4;
 
             var findingsBox = Box(perfPage);
-            findingsBox.style.marginTop = 8;
-            findingsBox.style.paddingTop = 6;
-            findingsBox.style.borderTopWidth = 1;
-            findingsBox.style.borderTopColor = new Color(1f, 1f, 1f, 0.12f);
-            var findingsHead = Text(findingsBox, "진단", 13, DimColor);
-            findingsHead.style.marginBottom = 2;
+            findingsBox.style.flexGrow = 2;
+            findingsBox.style.flexBasis = 0;
+            findingsBox.style.minWidth = 0;
+            findingsBox.style.marginLeft = 18;
+            findingsBox.style.paddingLeft = 18;
+            findingsBox.style.borderLeftWidth = 1;
+            findingsBox.style.borderLeftColor = DividerColor;
+            findingsBox.style.overflow = Overflow.Hidden;
+            var findingsHead = Text(findingsBox, "진단", 18, DimColor);
+            findingsHead.style.unityFontStyleAndWeight = FontStyle.Bold;
+            findingsHead.style.marginBottom = 6;
             findingsRoot = Box(findingsBox);
-            noFindings = Text(findingsRoot, "문제 없음", 12, GoodColor);
+            noFindings = Text(findingsRoot, "문제 없음", 17, GoodColor);
 
             var askRow = Box(findingsBox);
             askRow.style.flexDirection = FlexDirection.Row;
             askRow.style.justifyContent = Justify.FlexEnd;
-            askRow.style.marginTop = 6;
+            askRow.style.marginTop = 8;
             askButton = new Button(() => AskClicked?.Invoke()) { text = "AI에게 물어보기" };
-            askButton.style.fontSize = 12;
+            askButton.style.fontSize = 16;
             askButton.focusable = false; // 게임패드·키보드 포커스를 가져가지 않게
             askRow.Add(askButton);
-            adviceText = Text(findingsBox, "", 12, TextColor);
+            adviceText = Text(findingsBox, "", 16, TextColor);
             adviceText.style.whiteSpace = WhiteSpace.Normal;
-            adviceText.style.marginTop = 4;
+            adviceText.style.marginTop = 6;
 
             SetMode(PerfHudMode.Off);
         }
@@ -154,6 +175,7 @@ namespace PerfHud
             {
                 AddTab(panels[i].Title, i + 1);
                 var page = Box(pages);
+                page.style.flexGrow = 1; // 탭 화면도 전체 크기를 쓴다
                 panelPages.Add(page);
                 panelBuilt.Add(false);
             }
@@ -187,7 +209,7 @@ namespace PerfHud
         private void AddTab(string label, int index)
         {
             var tab = new Button(() => TabClicked?.Invoke(index)) { text = label, focusable = false };
-            tab.style.fontSize = 12;
+            tab.style.fontSize = 16;
             tab.style.marginLeft = 0;
             tab.style.marginRight = 4;
             tab.style.paddingLeft = tab.style.paddingRight = 8;
@@ -270,12 +292,12 @@ namespace PerfHud
             public FindingRow(VisualElement parent)
             {
                 root = Box(parent);
-                root.style.marginBottom = 4;
-                title = Text(root, "", 13, WarnColor);
+                root.style.marginBottom = 10;
+                title = Text(root, "", 17, WarnColor);
                 title.style.unityFontStyleAndWeight = FontStyle.Bold;
-                evidence = Text(root, "", 12, TextColor);
+                evidence = Text(root, "", 16, TextColor);
                 evidence.style.whiteSpace = WhiteSpace.Normal;
-                suggestion = Text(root, "", 12, DimColor);
+                suggestion = Text(root, "", 16, DimColor);
                 suggestion.style.whiteSpace = WhiteSpace.Normal;
             }
 
