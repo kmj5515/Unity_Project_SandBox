@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
     "Language": "SFX",
-    "Hash": "{7BCB5959-1998-AF9D-28A4-4FA827B2FFDF}",
+    "Hash": "{1F43E049-1300-B0C0-A146-235470F5FE0E}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Dirt_03.wav",
-      "CachePath": "F1/{F1B1053F-C549-0E21-216A-72284901E5AF}.wem"
+      "CachePath": "EF/{EF7D2DED-6182-DC60-4F98-BAE0C4B63275}.wem"
      },
      {
       "Id": "456364603",
@@ -29,7 +29,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Grass_03.wav",
-      "CachePath": "84/{845180A0-242C-5A1E-2816-CE1677734658}.wem"
+      "CachePath": "95/{951EC67E-5EB5-4D65-66A3-00A79A617B0E}.wem"
      },
      {
       "Id": "482812089",
@@ -37,7 +37,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Grass_01.wav",
-      "CachePath": "25/{259D8038-8334-E566-A241-D3C75AF9884E}.wem"
+      "CachePath": "1F/{1FE74505-A1E2-2848-0CBE-B82C16506753}.wem"
      },
      {
       "Id": "557524287",
@@ -45,7 +45,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Dirt_01.wav",
-      "CachePath": "D2/{D2EC0967-3407-EE84-5ECB-C7C93A863A62}.wem"
+      "CachePath": "DC/{DC878FB8-A4FC-E59C-3A9F-7B3319DD8362}.wem"
      },
      {
       "Id": "560938880",
@@ -53,7 +53,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Grass_02.wav",
-      "CachePath": "1E/{1E266E05-55AE-DE80-3F7E-C3D80CC536A8}.wem"
+      "CachePath": "EB/{EB9C03DB-95C1-7528-7FCE-6D1BF4582463}.wem"
      },
      {
       "Id": "738267005",
@@ -61,7 +61,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footstep_Dirt_02.wav",
-      "CachePath": "5E/{5E88E0D4-F2DD-838F-DA1A-1DDFBA73C559}.wem"
+      "CachePath": "D2/{D2BE69AE-95BC-6D60-8D9B-DA06E22B76CE}.wem"
      }
     ],
     "Events": [
@@ -70,9 +70,10 @@
       "Name": "Play_Footstep",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Footstep",
       "GUID": "{55A2D51B-FB32-4682-B88D-D0273CF995B8}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
-      "DurationMin": "0.22",
-      "DurationMax": "0.22",
+      "DurationMin": "0.10591837",
+      "DurationMax": "0.7775737",
       "SwitchContainers": [
        {
         "SwitchValue": {
@@ -140,6 +141,6 @@
     ]
    }
   ],
-  "FileHash": "{DA13671E-F9AF-B01F-D1D2-36F14B2C27B9}"
+  "FileHash": "{9FFE3CF3-815B-9402-B157-0B868CD72694}"
  }
 }

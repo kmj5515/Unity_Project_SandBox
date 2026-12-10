@@ -57,7 +57,8 @@
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
-      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
+      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
+      "MaxAttenuationType": "Infinite"
      }
     ],
     "AuxBusses": [
@@ -66,6 +67,7 @@
       "Name": "Reverb_Forest",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
       "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -79,6 +81,7 @@
       "Name": "Reverb_Cliff",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
       "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
+      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -112,6 +115,6 @@
     ]
    }
   ],
-  "FileHash": "{0A996409-83D3-DB72-5B83-C0B16DC316E3}"
+  "FileHash": "{2B6A3276-D1C9-A770-5220-70C33CEBFAB9}"
  }
 }

@@ -30,6 +30,7 @@
       "Name": "Play_Amb_Village",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Village",
       "GUID": "{987BF102-35FA-4565-B980-0C8AF1254225}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -40,6 +41,6 @@
     ]
    }
   ],
-  "FileHash": "{4D796E66-920D-8327-4449-8DE5FDCF92D4}"
+  "FileHash": "{DFBDB961-44C6-4CB6-9A88-9F0B3579F6A9}"
  }
 }

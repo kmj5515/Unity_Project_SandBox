@@ -1,0 +1,49 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "3342813066",
+    "Type": "Bus",
+    "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
+    "Language": "SFX",
+    "Hash": "{704C17EB-88B5-3531-920F-8BB4A5A0E7E7}",
+    "ObjectPath": "Reverb_Cliff",
+    "ShortName": "Reverb_Cliff",
+    "Path": "Bus/Reverb_Cliff.bnk",
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "1588715066",
+       "Name": "Echoes_Linear",
+       "ObjectPath": "\\Effects\\Factory Effects\\Delay\\Echoes_Linear",
+       "GUID": "{D20F3717-EBA2-4E3A-84F8-C8BD431563FB}",
+       "LibName": "Wwise Delay",
+       "LibId": "6946819"
+      }
+     ]
+    },
+    "AuxBusses": [
+     {
+      "Id": "3342813066",
+      "Name": "Reverb_Cliff",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
+      "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
+      "MaxAttenuationType": "Infinite",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "1588715066"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "FileHash": "{262A94CE-5990-31CB-1496-6D74AB58B188}"
+ }
+}

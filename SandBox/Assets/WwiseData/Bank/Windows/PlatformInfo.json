@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Windows",
    "BasePlatform": "Windows",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2026.1.5.9357"
   },
   "RootPaths": {
    "ProjectRoot": "../../../../HelloWorld_WwiseProject",
@@ -14,7 +14,7 @@
   },
   "DefaultAlign": "16",
   "Settings": {
-   "AutoSoundBankDefinition": "false",
+   "AutoSoundBankDefinition": "true",
    "CopyLooseStreamedMediaFiles": "true",
    "SubFoldersForGeneratedFiles": "false",
    "RemoveUnusedGeneratedFiles": "true",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{182D12D9-57D6-EAB4-8668-1CBDF32AE0DD}"
+  "FileHash": "{FECC56D1-BC69-D299-AD24-FA393E48E8F6}"
  }
 }

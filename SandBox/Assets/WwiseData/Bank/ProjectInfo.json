@@ -3,7 +3,7 @@
   "Project": {
    "Name": "HelloWorld_WwiseProject",
    "GUID": "{EF9A5772-3865-4ABE-8EDD-736134BCE5C1}",
-   "Generator": "2026.1.4.9341"
+   "Generator": "2026.1.5.9357"
   },
   "CacheRoot": "../../../HelloWorld_WwiseProject/.cache",
   "Platforms": [
@@ -31,6 +31,6 @@
     "UseAsStandIn": "true"
    }
   ],
-  "FileHash": "{8671CE26-C076-9244-023A-39A64DE8C5D5}"
+  "FileHash": "{715511FA-8A7E-6B77-912B-FDA8E9DD22E6}"
  }
 }

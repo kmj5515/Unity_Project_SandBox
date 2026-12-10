@@ -1,0 +1,49 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "432743731",
+    "Type": "Bus",
+    "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+    "Language": "SFX",
+    "Hash": "{DF958A13-EA86-7403-DD03-DE25847018A6}",
+    "ObjectPath": "Reverb_Forest",
+    "ShortName": "Reverb_Forest",
+    "Path": "Bus/Reverb_Forest.bnk",
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "48620415",
+       "Name": "Have_U_Ever_Been_Outside",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Exteriors\\Have_U_Ever_Been_Outside",
+       "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      }
+     ]
+    },
+    "AuxBusses": [
+     {
+      "Id": "432743731",
+      "Name": "Reverb_Forest",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
+      "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
+      "MaxAttenuationType": "Infinite",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "48620415"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "FileHash": "{E98B3268-835D-E783-D105-DF963E595F96}"
+ }
+}

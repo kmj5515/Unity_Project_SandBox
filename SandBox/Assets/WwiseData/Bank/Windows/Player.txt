@@ -9,10 +9,10 @@ Switch	ID	Name	Switch Group			Notes
 	4248645337	Grass	Footstep_Surface			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	443812392	Footstep_Dirt_03	.cache\F1\{F1B1053F-C549-0E21-216A-72284901E5AF}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_03		19500
-	456364603	Footstep_Grass_03	.cache\84\{845180A0-242C-5A1E-2816-CE1677734658}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_03		19500
-	482812089	Footstep_Grass_01	.cache\25\{259D8038-8334-E566-A241-D3C75AF9884E}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_01		19500
-	557524287	Footstep_Dirt_01	.cache\D2\{D2EC0967-3407-EE84-5ECB-C7C93A863A62}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_01		19500
-	560938880	Footstep_Grass_02	.cache\1E\{1E266E05-55AE-DE80-3F7E-C3D80CC536A8}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_02		19500
-	738267005	Footstep_Dirt_02	.cache\5E\{5E88E0D4-F2DD-838F-DA1A-1DDFBA73C559}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_02		19500
+	443812392	Footstep_Dirt_03	.cache\EF\{EF7D2DED-6182-DC60-4F98-BAE0C4B63275}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_03		9842
+	456364603	Footstep_Grass_03	.cache\95\{951EC67E-5EB5-4D65-66A3-00A79A617B0E}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_03		61170
+	482812089	Footstep_Grass_01	.cache\1F\{1FE74505-A1E2-2848-0CBE-B82C16506753}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_01		68678
+	557524287	Footstep_Dirt_01	.cache\DC\{DC878FB8-A4FC-E59C-3A9F-7B3319DD8362}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_01		9438
+	560938880	Footstep_Grass_02	.cache\EB\{EB9C03DB-95C1-7528-7FCE-6D1BF4582463}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_02		59508
+	738267005	Footstep_Dirt_02	.cache\D2\{D2BE69AE-95BC-6D60-8D9B-DA06E22B76CE}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_02		10044
 
