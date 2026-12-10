@@ -3,7 +3,7 @@
 > 대상 독자: 이 프로젝트에 새로 합류한 유니티 개발자.
 > **먼저 알아야 할 것 하나:** 이 패키지에는 런타임 맵 로더가 없다. 맵은 에디터에서 씬에 구워진다. 자세한 건 4장.
 
-- 패키지: `com.kmj5515.maptool` v1.0.0 (`github.com/kmj5515/unity-maptool#v1.0.0`)
+- 패키지: `com.kmj5515.maptool` v1.2.0 (`github.com/kmj5515/unity-maptool#v1.2.0`)
 - Unity 6000.0 이상
 - 아티스트용 사용법은 패키지 안의 `Documentation~/MapTool-Guide.md`에 있다. 이 문서는 **구조와 API**를 다룬다.
 
@@ -34,7 +34,7 @@ MapTool.Audio.Editor  → Core, Editor, Audio.  오디오 존 연동 (선택)
 
 - `Audio.Editor`에는 `defineConstraints: ["KMJ_AUDIO"]`가 걸려 있고, `com.kmj5515.audio`가 설치돼 있을 때만 정의된다. 오디오 패키지가 없으면 이 어셈블리만 빠진다.
 - `package.json`에 `dependencies`가 없다. 오디오는 **선택 의존**이다.
-- `Editor/AssemblyInfo.cs`가 `InternalsVisibleTo`를 `MapTool.Editor.Tests`와 **`Demo.Editor`**에 연다. 그래서 `VillageDemoGenerator`가 internal API(`MapAsset.Initialize()`, `MapObjectDefinition.Configure()`)를 부를 수 있다.
+- `Editor/AssemblyInfo.cs`가 `InternalsVisibleTo`를 `MapTool.Editor.Tests`와 **`Demo.Editor`**에 연다. 그래서 마을 데모 생성기(`Assets/Demo/Editor/Village/`)가 internal API(`MapAsset.Initialize()`, `MapObjectDefinition.Configure()`)를 부를 수 있다.
 
 > **README의 오류:** `README.md:51`은 "MapTool.Runtime = 맵 에셋·오브젝트 정의"라고 쓰지만 사실이 아니다.
 > `MapAsset`과 `MapObjectDefinition`은 **`MapTool.Editor`** 어셈블리에 있다.
@@ -173,11 +173,12 @@ InvalidScatter, InvalidZone, DuplicateId, NoSpawn, SpawnBlocked
 
 ## 5. 에디터 도구
 
-메뉴는 두 개뿐이다.
+메뉴는 세 개다.
 
 | 메뉴 | 하는 일 |
 |---|---|
 | `Tools/Map Tool/Map Tool 창` | 편집 창을 연다 |
+| `Tools/Map Tool/모든 맵 검사` | 프로젝트의 모든 맵 에셋을 검증해 콘솔에 결과를 낸다 (빌드 게이트와 같은 검사) |
 | `Tools/Map Tool/샘플 오브젝트 생성` | `Assets/MapToolSamples`에 정의·프리팹·머티리얼 10종 생성. 여러 번 눌러도 안전 |
 
 프로젝트 창 우클릭: `Create > Map Tool/Map`, `Create > Map Tool/Object Definition`.
@@ -238,9 +239,30 @@ InvalidScatter, InvalidZone, DuplicateId, NoSpawn, SpawnBlocked
 
 ---
 
-## 6. 실제 사용 예: `VillageDemoGenerator`
+## 6. 실제 사용 예: 마을 데모 생성기
 
-`Assets/Demo/Editor/VillageDemoGenerator.cs` (1206줄). 메뉴 `Tools/Demo/마을 데모 맵 생성`.
+`Assets/Demo/Editor/Village/` 폴더에 단계별 클래스로 나뉘어 있다.
+
+| 클래스 | 역할 |
+|---|---|
+| `VillageDemoMenu` | 메뉴 4개와 단계 호출 순서 |
+| `VillageDefinitionBuilder` | 팔레트 머티리얼 보정, 래퍼 프리팹 + `MapObjectDefinition` |
+| `VillageMapBuilder` | `AudioZoneProfile` 3종, 맵 에셋 구성(`VillageLayout`), 데모 스폰 |
+| `VillageSceneBuilder` | 새 데모 씬: 바닥, 꾸밈, 굽기, 플레이어, 오디오 |
+| `VillageDecor` | 맵 밖 꾸밈(흙길 바닥, 남쪽 숲띠, 배경 산) |
+| `VillagePlayerSetup` | 스폰 동기화, 플레이어·추적 카메라 배치 |
+| `VillageSceneServices` | 오디오·UI 서비스 오브젝트 배치 |
+| `VillageUndo` | 고치기 메뉴를 Undo 한 번으로 묶음 |
+| `VillageDemoConfig` | 경로·맵 크기 같은 상수 |
+
+| 메뉴 (`Tools/Demo/…`) | 하는 일 |
+|---|---|
+| `마을 데모 맵 생성` | 아래 전체 단계. 이미 있는 에셋은 건너뛴다 |
+| `마을 데모 플레이어 배치` | 기존 씬에 스폰 동기화 + 플레이어 배치(빠진 컴포넌트만 채움) |
+| `마을 데모 배경 새로 고침` | 맵 밖 꾸밈만 지우고 다시 만든다(확인 창) |
+| `마을 데모 오디오 배치` | 오디오·UI 오브젝트만 다시 배치 |
+
+고치기 메뉴 3개는 씬을 저장하지 않고 **Ctrl+Z 한 번으로 되돌아간다.** 저장은 사용자가 한다.
 
 **원칙: 이미 있는 에셋은 건너뛴다.** 아티스트가 고친 맵과 씬을 덮어쓰지 않는다.
 산출물은 `Assets/LocalContent/Village/`에 두고 이 폴더는 **gitignore 대상**이다 (라이선스 에셋이라서).
@@ -250,8 +272,8 @@ InvalidScatter, InvalidZone, DuplicateId, NoSpawn, SpawnBlocked
 2. FixPaletteMaterial()          — Color.mat 텍스처 연결 보정
 3. GenerateDefinitions()         — 원본 프리팹 → 래퍼 프리팹 + MapObjectDefinition
 4. GenerateProfiles()            — AudioZoneProfile 3종, GUID 반환
-5. GenerateMap(profiles)         — MapData 구성
-6. GenerateScene(...)            — 씬 생성 + 굽기
+5. GenerateMap(profiles)         — MapData 구성 (기존 맵이면 스폰만 보충)
+6. GenerateScene(...)            — 씬 생성 + 굽기 (기존 씬이면 건너뜀)
 7. 씬 열기 + MapToolWindow.Open(map)
 ```
 
@@ -283,14 +305,14 @@ AssetDatabase.CreateAsset(map, ".../VillageMap.asset");
 ### 6단계 — 씬에 굽기
 
 ```csharp
-var root = MapSceneView.CreateRoot(scene, map.name);
-new MapSceneView(service, catalog, root).Sync();
-ZoneBridge.Current?.CreateSceneSync(service, mapRoot).Sync();
-new SpawnSceneSync(service, mapRoot).Sync();
+var mapRoot = MapSceneView.CreateRoot(scene, map.name);
+using (var view = new MapSceneView(service, catalog, mapRoot)) view.Sync();
+using (var zones = ZoneBridge.Current?.CreateSceneSync(service, mapRoot)) zones?.Sync();
+using (var spawns = new SpawnSceneSync(service, mapRoot)) spawns.Sync();
 ```
 
-이 세 줄이 4장에서 말한 "굽기"의 실체다.
-이어서 `PlacePlayer`가 기본 스폰 위치에 Player를 세우고 `PlayerSpawner`를 붙인다.
+이 세 줄이 4장에서 말한 "굽기"의 실체다. 동기화 클래스는 `IDisposable`이라 한 번 굽고 바로 해제한다.
+이어서 `VillagePlayerSetup.PlacePlayer`가 기본 스폰 위치에 Player를 세우고 `PlayerSpawner`를 붙인다.
 
 > `PlacePlayer`, `SetupAudio`, 날씨, Esc 메뉴, `PlayerMover`, `PlayerOutfit`은 **MapTool 기능이 아니라 이 프로젝트의 데모 코드**다.
 

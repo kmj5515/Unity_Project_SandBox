@@ -4,9 +4,8 @@
 > Wwise를 처음 만져도 읽을 수 있게 썼다. **게임 코드를 짤 때는 Wwise를 몰라도 된다**는 것이 이 설계의 핵심이다.
 
 - 패키지: `com.kmj5515.audio` (코어) + `com.kmj5515.audio.wwise` (Wwise 구현)
-- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.0.0
-- Wwise SDK 2026.1.4 Build 9341 / Unity Integration 2026.1.4.4472
-
+- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.1.0
+- Wwise SDK 2026.1.5 Build 9357 / Unity Integration 2026.1.5.4494 / Wwise Addressables v26.1.5
 ---
 
 ## 1. 왜 패키지가 두 개인가
@@ -167,15 +166,18 @@ Wwise Addressables의 로드는 비동기인데 완료 콜백이 없어서 **`Lo
 
 **Init 뱅크는 여기에 넣지 않는다.** Init은 Wwise 통합의 `InitBankHolder`가 직접 올린다.
 인스펙터의 "프로젝트의 뱅크 수집" 버튼이 프로젝트 전체에서 뱅크를 모으되 Init만 제외한다.
+이 프로젝트에서는 `BankRegistryAutoRefresh`(Demo.Editor)가 뱅크 에셋이 생기거나 지워질 때 자동으로 다시 모은다.
 
 ### 이 프로젝트의 실제 구성
 
 | 어드레서블 그룹 | 내용 |
 |---|---|
-| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk` |
-| `WwiseData_Windows_InitBank` | `Init.bnk` |
+| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk`, `Weather.bnk` |
+| `WwiseData_Windows_InitBank` | `Init.bnk` (버스, RTPC, State 정의) |
 
-레지스트리 에셋: `Assets/LocalContent/Village/Demo/WwiseBankRegistry.asset` (뱅크 3개, Init 제외)
+레지스트리 에셋: `Assets/LocalContent/Village/Demo/WwiseBankRegistry.asset` (Init 제외)
+
+**Auto-defined SoundBanks는 끈다.** Wwise Launcher가 통합을 업그레이드할 때 이 설정을 켜서 리버브 Aux 버스마다 뱅크(`Bank/Windows/Bus/`)가 따로 생겼다. 리버브 버스는 Init에 이미 있으므로 중복이고, 레지스트리에 끼어든다. 업그레이드 후에는 프로젝트 설정을 확인한다.
 
 ---
 
@@ -277,6 +279,38 @@ VolumeChannel.Sfx      → RTPC "Volume_SFX"
 
 일시정지 메뉴(`PauseMenu`)가 `IAudioClient`로 이걸 쓴다. UI 요소명은 `volume-master`, `volume-ambience`, `volume-sfx`.
 
+Wwise 쪽: RTPC 범위 0~100, 각각 `Main Audio Bus` / `Ambience` / `SFX`의 Bus Volume에 연결(0 → -96 dB, 25 → -12, 50 → -6, 100 → 0 dB).
+
+### 일시정지
+
+`PauseMenu`가 `GamePause.Changed`를 받아 RTPC `Game_Paused`를 1(멈춤) / 0(재개)으로 보낸다.
+Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10 dB로 낮춘다. Slew Rate 4/초라 0.25초에 걸쳐 바뀐다.
+볼륨 RTPC와 같은 버스 볼륨에 걸려 있어 둘이 더해진다. 그래서 멈춘 상태에서 볼륨을 바꿔도 바로 들린다.
+
+## 6-1. 날씨 소리
+
+`WeatherDirector`(IAudioClient)가 만든 `WeatherAudio`가 Wwise에 값만 보낸다. 소리를 어떻게 바꿀지는 Wwise가 정한다.
+
+| Unity가 보내는 것 | Wwise 쪽 |
+|---|---|
+| 뱅크 `Weather` | 아래 두 이벤트와 음원 |
+| `Play_Weather` (시작 시 1회, 끝날 때 2초 페이드 아웃) | Blend Container `Weather_Loop` = 비 루프 + 바람 루프 + 돌풍(Random, Continuous, 2.5초 간격) |
+| `Rain_Intensity` 0~100 | 비 루프 볼륨 (0 → 무음, 25 → -14, 100 → 0 dB) |
+| `Wind_Intensity` 0~100 | 바람 루프 볼륨, 돌풍은 40 이상에서만 들림 |
+| `Play_Thunder` + `Thunder_Distance` km | 천둥 3종 Random. 거리에 따라 볼륨(10 km → -24 dB)과 Low-pass |
+| State `Season`, `Weather` / RTPC `Ground_Wetness`, `Snow_Cover`, `Time_Of_Day` | Init에 정의만 있다. 아직 어떤 소리에도 연결하지 않았다 |
+
+날씨 오브젝트는 `Weather` 버스(`Ambience` 아래)로 나가므로 환경음 볼륨을 따른다. 천둥은 번개 거리 ÷ 소리 속도만큼 늦게 재생된다(Unity 쪽 계산).
+뱅크가 레지스트리에 없으면 `WeatherAudio`는 경고 한 번 뒤 아무것도 보내지 않는다(`Silenced`).
+
+## 6-2. Wwise 프로젝트 작업
+
+- 위치: `SandBox/HelloWorld_WwiseProject`. Wwise 2026.1.5 Build 9357, Unity 통합 2026.1.5.4494.
+- 통합을 업그레이드할 때는 Unity 에디터를 닫고, **git이 PATH에 있어야 한다**(UniTask·MapTool·Audio·Wwise Addressables가 git URL 패키지).
+- 뱅크 생성: Wwise에서 Generate SoundBanks(Windows) 또는 `WwiseConsole generate-soundbank <wproj> --platform Windows`. 결과는 `Assets/WwiseData/Bank/Windows/`에 바로 써지고, 이 폴더는 커밋한다(Wwise 없이 클론해도 소리가 나게).
+- 음원은 `Originals/SFX/`(날씨는 `Weather/`). 같은 이름으로 덮어쓰면 이벤트·코드 변경 없이 교체된다. 출처와 변환 내역은 `Originals/SFX/CREDITS.txt`에 적는다. 앰비언스·날씨는 Vorbis Quality Medium으로 변환한다.
+- 이름을 바꾸거나 추가했으면 뱅크를 다시 생성한 뒤 두 이름 검사 메뉴를 돌린다(8장).
+
 ---
 
 ## 7. 초기화 순서 — 누가 언제 켜지는가
@@ -317,7 +351,7 @@ public interface IAudioClient
 `Initialize`는 bootstrap의 `Start`에서 불린다. 따라서 **각 컴포넌트의 `Awake`/`OnEnable` 시점에는 아직 서비스가 없다.**
 `DefaultExecutionOrder(-100)`이 보장하는 것은 bootstrap이 먼저 돈다는 것뿐이다.
 
-현재 구현체: `AudioZoneListener`, `FootstepAudio`, `PauseMenu`.
+현재 구현체: `AudioZoneListener`, `FootstepAudio`, `PauseMenu`, `WeatherDirector`.
 
 > `Start` 이후에 생성된 오브젝트는 자동으로 연결되지 않는다. `bootstrap.Initialize(client)`를 직접 불러야 한다.
 
@@ -368,7 +402,16 @@ public interface IAudioClient
 - `SoundbanksInfo.json`이 없으면(뱅크를 아직 생성하지 않음) 기준이 없으므로 경고만 남기고 빌드를 통과시킨다.
 - 메뉴는 **열려 있는 씬만** 검사한다. 프리팹 검사는 `Assets`의 프리팹을 전부 읽으므로 프로젝트가 커지면 느려질 수 있다.
 
-첫 실행 결과(이름 17개): 오류 0, 경고 3. **볼륨 RTPC 3개(`Volume_Master`, `Volume_Ambience`, `Volume_SFX`)가 Wwise 프로젝트에 없다.** 볼륨 슬라이더는 저장되고 움직이지만 실제 소리에는 영향이 없는 상태다(부록 참고).
+첫 실행 결과(이름 17개): 오류 0, 경고 3. **볼륨 RTPC 3개가 Wwise 프로젝트에 없었다.** 볼륨 슬라이더는 저장되고 움직였지만 실제 소리에는 영향이 없었다. 이후 Wwise에 만들어 버스 볼륨에 연결했다(6장).
+
+### 날씨·일시정지 이름 검사 (프로젝트)
+
+패키지 검사기는 날씨와 일시정지 이름을 모른다. 그래서 `ProjectAudioNameCheck`(Demo.Editor)가 같은 규칙으로 따로 검사한다.
+메뉴 `Tools/Audio/날씨·일시정지 이름 검사`, 빌드할 때는 빌드 씬마다 자동으로 돈다.
+
+- 대상: 씬의 `WeatherDirector`(뱅크, 이벤트 2, RTPC 6)와 `PauseMenu`(`Game_Paused`). 씬에 없으면 코드 기본값.
+- 패키지 검증기에는 State 종류가 없어서, State 그룹과 값(`Season`·`WeatherKind` enum 이름)은 `SoundbanksInfo.json`의 `StateGroups`를 직접 읽어 검사한다(경고).
+- EditMode 테스트 `RealBanks_HaveEveryWeatherAndPauseName`이 실제 뱅크 기준으로 이름 10개와 State가 모두 있는지 확인한다.
 
 ---
 
@@ -409,7 +452,7 @@ public interface IAudioClient
 
 | 테스트 | 확인 |
 |---|---|
-| `Registry_HasProjectBanks` | 뱅크 3개가 있고 Init은 없다 |
+| `Registry_HasProjectBanks` | `Amb_Village`·`Amb_Forest`·`Player`가 있고 Init은 없다 |
 | `ZoneEnter_WaitsForBank_PlaysAmbience_AndUnloadsAfterExit` | 보류 → 로드 → 재생 → 퇴장 후 언로드 전 과정 |
 | `Footstep_SwitchAndAuxSend_PostsEvent` | 스위치 + Aux Send + 이벤트 |
 | `UnknownBank_ThrowsWithoutTouchingEngine` | 모르는 뱅크는 엔진을 건드리지 않고 예외 |
@@ -429,13 +472,16 @@ public interface IAudioClient
 | 동적 생성한 오브젝트가 소리를 안 낸다 | `Start` 이후 생성분은 `bootstrap.Initialize(client)`를 직접 불러야 한다 |
 | 빌드에서만 Init 뱅크가 없다 | `InitBankHolder.InitBank` 직렬화 참조가 비었다. 배치 메뉴를 다시 돌려라 |
 | `Audio.Wwise`가 통째로 사라졌다 | `com.audiokinetic.wwise.addressables`가 빠져서 `KMJ_WWISE`가 정의되지 않았다 |
+| 날씨가 조용하다 | 콘솔에 "날씨 뱅크를 올리지 못해" 경고가 있으면 레지스트리에 `Weather`가 없다. 뱅크 생성 후 Unity로 돌아오면 자동 등록된다 |
+| 레지스트리에 `Reverb_*` 뱅크가 생겼다 | Wwise 프로젝트의 Auto-defined SoundBanks가 다시 켜졌다(통합 업그레이드 후 흔함). 끄고 뱅크를 다시 생성한다 |
 
 ---
 
 ## 부록: 미해결 / 확인 필요
 
-- `Assets/Wwise/Resources/WwiseRuntimeSettings.json`의 `LoadBanksAsynchronously`가 작업 트리에서 `true → false`로 바뀐 채 커밋되지 않았다. 이 플래그는 Wwise 기본 뱅크 로더용이라 Addressables 경로에 영향을 주는지 확인되지 않았다.
-- `AudioZoneProfile`의 이름 피커 드롭다운은 주석만 있고 미구현이다. 이름 오류는 지금은 검사 메뉴와 빌드 게이트로 잡는다.
-- Wwise 프로젝트의 Game Parameters가 비어 있다. `VolumeSettings`가 쓰는 RTPC `Volume_Master`, `Volume_Ambience`, `Volume_SFX`를 Wwise에 만들고 버스 볼륨에 연결해야 볼륨 슬라이더가 실제로 동작한다.
-- `AudioZoneProfile`이 맵의 `AudioZone` 컴포넌트로 베이크되는 경로는 MapTool(`MapData`) 쪽이다 — [maptool.md](maptool.md) 참고.
-- `GamePause`는 `timeScale = 0`이어도 Wwise 소리가 계속 난다는 주석만 있고, 이를 처리하는 코드는 확인되지 않았다.
+- **소리를 귀로 확인하지 않았다.** 데모 에셋이 없는 환경에서 작업해 날씨·일시정지·마을 앰비언스 믹스는 LUFS와 RTPC 커브 수치로만 맞췄다. 데모 씬에서 들어 보고 조정한다.
+- 날씨 State(`Season`, `Weather`)와 RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 정의만 있고 아무 소리도 바꾸지 않는다.
+- 발소리는 표면당 3개뿐이고 `Dirt`는 실제로 돌길(콘크리트) 소리다.
+- `LoadBanksAsynchronously`(`WwiseRuntimeSettings.json`)가 Addressables 경로에 영향을 주는지 확인하지 않았다.
+- `AudioZoneProfile`의 Wwise 이름 피커는 미구현이다. 이름 오류는 검사 메뉴와 빌드 게이트로 잡는다.
+- 존 프로필이 씬의 `AudioZone`으로 구워지는 경로는 MapTool 쪽이다 — [maptool.md](maptool.md).
