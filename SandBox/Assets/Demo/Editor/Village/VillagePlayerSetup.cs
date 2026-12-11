@@ -14,7 +14,7 @@ namespace Demo.Editor
     internal static class VillagePlayerSetup
     {
         internal const string AvatarPrefabPath = "Assets/LocalContent/Chibi/Avatar/PFB_Avatar_Chibi.prefab";
-        private const string DressSettingsPath = "Assets/LocalContent/Chibi/Demo/DressDemoSettings_Chibi.asset";
+        internal const string DressSettingsPath = "Assets/LocalContent/Chibi/Demo/DressDemoSettings_Chibi.asset";
 
         /// <summary>씬에 스폰 지점도, 기존 플레이어도 없을 때 둘 자리(마을 입구 근처).</summary>
         private static readonly Vector3 FallbackPlayerPosition = new(31.5f, 0.2f, 14f);
@@ -165,7 +165,7 @@ namespace Demo.Editor
         /// 이미 있으면 그대로 쓴다(아티스트가 문턱·클립을 바꿨을 수 있다). 다시 만들려면 지우고 메뉴를 실행한다.
         /// 클립이 없으면(Starter Assets 미설치) null.
         /// </summary>
-        private static RuntimeAnimatorController EnsureLocomotionController()
+        internal static RuntimeAnimatorController EnsureLocomotionController()
         {
             var existing = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(LocomotionControllerPath);
             if (existing != null) return existing;
@@ -232,7 +232,7 @@ namespace Demo.Editor
             return visual.transform;
         }
 
-        private static float MeasureHeight(Transform visual, float fallback)
+        internal static float MeasureHeight(Transform visual, float fallback)
         {
             var renderers = visual.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0) return fallback;

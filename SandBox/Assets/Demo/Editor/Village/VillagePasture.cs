@@ -218,7 +218,7 @@ namespace Demo.Editor
         }
 
         // ── 대화창: 꾸미기 화면과 같은 GameMenu 레이어라 같은 PanelSettings를 쓴다 ──
-        private static NpcDialogueView BuildDialogue(Transform parent, Scene scene)
+        internal static NpcDialogueView BuildDialogue(Transform parent, Scene scene)
         {
             var go = new GameObject("NpcDialogue");
             go.transform.SetParent(parent, false);

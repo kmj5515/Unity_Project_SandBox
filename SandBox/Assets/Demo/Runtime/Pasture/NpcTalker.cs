@@ -34,6 +34,8 @@ namespace Demo.Pasture
         };
         [Tooltip("말 걸 때 돌아보는 속도(도/초)")]
         [SerializeField] private float turnSpeed = 360f;
+        [Tooltip("대화가 끝나면 처음 보던 방향으로 돌아간다. 돌아다니는 NPC는 끈다(방향은 VillagerWander가 정한다).")]
+        [SerializeField] private bool returnToHomeYaw = true;
         [SerializeField] private NpcDialogueView dialogue;
 
         private NpcConversation conversation;
@@ -51,6 +53,14 @@ namespace Demo.Pasture
         {
             if (!string.IsNullOrEmpty(newName)) displayName = newName;
             dialogue = view;
+        }
+
+        /// <summary>이름·대화창과 함께 대사도 바꾼다(배치 도구용). 빈 배열이면 그 대사는 그대로 둔다.</summary>
+        public void Configure(string newName, NpcDialogueView view, string[] newGreeting, string[] newChatter)
+        {
+            Configure(newName, view);
+            if (newGreeting != null && newGreeting.Length > 0) greeting = newGreeting;
+            if (newChatter != null && newChatter.Length > 0) chatter = newChatter;
         }
 
         private void Awake()
@@ -113,8 +123,16 @@ namespace Demo.Pasture
             closedFrame = Time.frameCount;
         }
 
+        /// <summary>대화가 끝나면 처음 방향으로 돌아갈지. 끄면 대화 중에만 돌아본다.</summary>
+        public bool ReturnToHomeYaw
+        {
+            get => returnToHomeYaw;
+            set => returnToHomeYaw = value;
+        }
+
         private void Update()
         {
+            if (!talking && !returnToHomeYaw) return;
             float want = homeYaw;
             if (talking && listener != null)
             {
