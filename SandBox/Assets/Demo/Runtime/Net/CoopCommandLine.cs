@@ -82,6 +82,27 @@ namespace Demo
             var command = Parse(Environment.GetCommandLineArgs());
             if (consumed) return new Command(StartAction.None, null, command.GameScene, command.QuitAfterSeconds);
             consumed = true;
+            if (command.Kind == StartAction.None) command = EditorAutoStart(command);
+            return command;
+        }
+
+        /// <summary>에디터 자동 시작 설정 키(EditorPrefs라 메인 에디터와 MPPM 클론이 같이 본다).</summary>
+        public const string EditorAutoStartKey = "Demo.Coop.EditorAutoStart";
+
+        /// <summary>MPPM 클론(Library/VP 아래 가상 프로젝트)에서 도는지.</summary>
+        public static bool IsPlayModeClone(string dataPath) =>
+            dataPath != null && dataPath.Replace('\\', '/').Contains("/Library/VP/");
+
+        // 에디터에서 자동 시작을 켜 두면 메인 에디터는 방을 열고, 클론은 기본 주소로 참가한다.
+        private static Command EditorAutoStart(Command command)
+        {
+#if UNITY_EDITOR
+            if (UnityEditor.EditorPrefs.GetBool(EditorAutoStartKey, false))
+            {
+                var action = IsPlayModeClone(Application.dataPath) ? StartAction.Join : StartAction.Host;
+                return new Command(action, action == StartAction.Join ? NetSession.DefaultAddress : null, command.GameScene, command.QuitAfterSeconds);
+            }
+#endif
             return command;
         }
 

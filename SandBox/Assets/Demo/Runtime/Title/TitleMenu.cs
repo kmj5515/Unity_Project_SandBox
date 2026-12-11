@@ -152,9 +152,15 @@ namespace Demo
             {
                 Debug.Log($"[Coop] 명령줄: {command.Address}에 참가합니다.");
                 view.CoopAddress = command.Address;
-                Join(command.Address);
+                // 창 여럿이 같이 켜지면 호스트가 늦을 수 있어 잠시 다시 시도한다.
+                Join(command.Address, Time.realtimeSinceStartup + AutoJoinRetrySeconds);
             }
         }
+
+        /// <summary>자동 참가가 실패해도 다시 시도하는 시간(초).</summary>
+        private const float AutoJoinRetrySeconds = 30f;
+
+        private const float AutoJoinRetryInterval = 2f;
 
         private void OnDestroy()
         {
@@ -282,7 +288,8 @@ namespace Demo
             StartGame(scene);
         }
 
-        private void Join(string address)
+        // retryUntil(실제 시간)까지는 실패해도 다시 시도한다. 0이면 한 번만.
+        private void Join(string address, float retryUntil = 0f)
         {
             if (view.CoopBusy) return;
             hostNewArmed = false;
@@ -291,13 +298,19 @@ namespace Demo
                 view.SetCoopStatus(error, error: true);
                 return;
             }
-            JoinAsync(host, port).Forget();
+            JoinAsync(host, port, retryUntil).Forget();
         }
 
-        private async UniTaskVoid JoinAsync(string host, ushort port)
+        private async UniTaskVoid JoinAsync(string host, ushort port, float retryUntil)
         {
             var token = BeginCoop($"{host}:{port}에 연결하는 중…");
             var result = await NetSession.Launcher.JoinAsync(host, port, token);
+            while (!result.Ok && !token.IsCancellationRequested && this != null && Time.realtimeSinceStartup < retryUntil)
+            {
+                view.SetCoopStatus($"{host}:{port}에 다시 연결하는 중… ({result.Error})");
+                if (await UniTask.Delay(TimeSpan.FromSeconds(AutoJoinRetryInterval), DelayType.Realtime, cancellationToken: token).SuppressCancellationThrow()) return;
+                result = await NetSession.Launcher.JoinAsync(host, port, token);
+            }
             if (token.IsCancellationRequested || this == null) return;
             if (!EndCoop(result)) return;
 
@@ -442,7 +455,7 @@ namespace Demo
             view.CoopClicked += ShowCoop;
             view.HostContinueClicked += HostContinue;
             view.HostNewClicked += HostNew;
-            view.JoinClicked += Join;
+            view.JoinClicked += address => Join(address);
             view.QuitClicked += Quit;
             view.BackClicked += ShowMain;
             if (view.Slots != null)

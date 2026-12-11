@@ -430,6 +430,15 @@ namespace Demo.Tests
         }
 
         [Test]
+        public void CoopCommandLine_IsPlayModeClone_OnlyForVirtualProjects()
+        {
+            Assert.IsTrue(CoopCommandLine.IsPlayModeClone("C:/Proj/SandBox/Library/VP/mppm0d73cc34/Assets"));
+            Assert.IsTrue(CoopCommandLine.IsPlayModeClone(@"C:\Proj\SandBox\Library\VP\mppm0d73cc34\Assets"));
+            Assert.IsFalse(CoopCommandLine.IsPlayModeClone("C:/Proj/SandBox/Assets"));
+            Assert.IsFalse(CoopCommandLine.IsPlayModeClone(null));
+        }
+
+        [Test]
         public void SingleMode_CanSave_LeaveIsNoOp()
         {
             Assert.AreEqual(SessionMode.Single, NetSession.Mode);
