@@ -10,6 +10,7 @@ namespace Demo
     ///   시작: GameSession에 불러올 저장이 있으면 플레이어 위치·방향(Awake), 옷차림(PlayerOutfit.Start 전), 날씨(Start)를 되돌린다.
     ///   진행: 플레이 시간을 세고(일시 정지 중 제외), autosaveMinutes마다 자동 저장 칸에 저장한다.
     ///   끝: 게임을 끄거나 타이틀로 나갈 때 자동 저장한다.
+    ///   같이 하기: 호스트만 저장한다. 참가자는 저장하지 않는다(<see cref="NetSession.CanSaveWorld"/>).
     /// 씬에 직접 두지 않아도 된다. 플레이어(PlayerMover)가 있는 씬이 열리면 없을 때 자동으로 만든다.
     /// </summary>
     [DefaultExecutionOrder(-900)] // PlayerSpawner(-1000)가 스폰에 세운 뒤, 카메라가 위치를 읽기 전
@@ -124,6 +125,8 @@ namespace Demo
 
         private bool Save(string slot, bool auto)
         {
+            // 같이 하기의 참가자는 남의 세계를 자기 저장 칸에 덮어쓰지 않는다(자동 저장·종료 저장 포함).
+            if (!NetSession.CanSaveWorld) return false;
             bool ok = Store.TrySave(slot, Capture());
             if (ok && auto) Debug.Log($"[Save] 자동 저장 ({SaveFormat.PlayTime(GameSession.PlaySeconds)})");
             if (!quitting) Saved?.Invoke(slot, ok, auto);

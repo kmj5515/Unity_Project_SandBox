@@ -201,6 +201,41 @@ namespace Demo.Tests
         }
 
         [Test]
+        public void TitleView_CoopPanel_HostJoinBusyAndBack()
+        {
+            var root = Instantiate("Assets/Demo/UI/Title.uxml");
+            var view = new TitleMenuView(root);
+            string joined = null;
+            view.JoinClicked += a => joined = a;
+
+            view.ShowCoop(null);
+            Assert.AreEqual(TitleMenuView.Panel.Coop, view.Current);
+            Assert.AreEqual(DisplayStyle.None, root.Q<Button>("coop-host-continue").style.display.value, "저장이 없으면 이어서 열기를 숨긴다");
+            Assert.AreEqual("127.0.0.1", view.CoopAddress, "같은 PC 시험이 기본");
+            Assert.IsTrue(root.Q<Button>("coop-back-button").ClassListContains(UiSoundHooks.BackClass));
+
+            view.ShowCoop("자동 저장 · 1분");
+            Assert.AreEqual(DisplayStyle.Flex, root.Q<Button>("coop-host-continue").style.display.value);
+            Assert.AreEqual("자동 저장 · 1분", root.Q<Label>("coop-host-continue-detail").text);
+
+            view.CoopAddress = " 10.0.0.2:8000 ";
+            Assert.AreEqual("10.0.0.2:8000", view.CoopAddress);
+
+            view.SetCoopBusy(true);
+            Assert.IsFalse(root.Q<Button>("coop-join").enabledSelf);
+            Assert.IsFalse(root.Q<Button>("coop-host-new").enabledSelf);
+            Assert.IsTrue(root.Q<Button>("coop-back-button").enabledSelf, "돌아가기(취소)는 늘 된다");
+            view.SetCoopStatus("연결하지 못했습니다.", error: true);
+            var status = root.Q<Label>("coop-status");
+            Assert.AreEqual(DisplayStyle.Flex, status.style.display.value);
+            Assert.IsTrue(status.ClassListContains("coop-status--error"));
+
+            view.SetCoopAvailable(false);
+            Assert.AreEqual(DisplayStyle.None, root.Q<Button>("coop-button").style.display.value);
+            Assert.IsNull(joined);
+        }
+
+        [Test]
         public void TitleView_ContinueHiddenWithoutSave_MessageInfoStyle()
         {
             var root = Instantiate("Assets/Demo/UI/Title.uxml");
@@ -341,6 +376,110 @@ namespace Demo.Tests
             Assert.AreEqual(1, heard);
             Assert.IsTrue(hints.All(h => h.text.StartsWith("B  ")));
             Assert.AreEqual("B  계속하기", hints[0].text);
+        }
+    }
+
+    public sealed class NetSessionTests
+    {
+        [TestCase("", "127.0.0.1", NetSession.DefaultPort)]
+        [TestCase("  192.168.0.5  ", "192.168.0.5", NetSession.DefaultPort)]
+        [TestCase("192.168.0.5:8000", "192.168.0.5", 8000)]
+        [TestCase("localhost:7000", "localhost", 7000)]
+        [TestCase("[::1]:7001", "::1", 7001)]
+        [TestCase("[::1]", "::1", NetSession.DefaultPort)]
+        [TestCase("fe80::1", "fe80::1", NetSession.DefaultPort)]
+        public void TryParseAddress_Valid(string text, string host, int port)
+        {
+            Assert.IsTrue(NetSession.TryParseAddress(text, out var h, out var p, out var error), error);
+            Assert.AreEqual(host, h);
+            Assert.AreEqual(port, p);
+        }
+
+        [TestCase("1.2.3.4:0")]
+        [TestCase("1.2.3.4:70000")]
+        [TestCase("1.2.3.4:abc")]
+        [TestCase(":7777")]
+        [TestCase("[::1")]
+        [TestCase("[::1]x")]
+        [TestCase("my host")]
+        public void TryParseAddress_Invalid(string text)
+        {
+            Assert.IsFalse(NetSession.TryParseAddress(text, out _, out _, out var error));
+            Assert.IsNotEmpty(error);
+        }
+
+        [Test]
+        public void CommandLine_ParsesCoopArgsAmongUnityArgs()
+        {
+            var host = CoopCommandLine.Parse(new[] { "SandBox.exe", "-batchmode", "-coopHost", "-gameScene", "CoopTest", "-coopQuitAfter", "12.5", "-logFile", "x.log" });
+            Assert.AreEqual(CoopCommandLine.StartAction.Host, host.Kind);
+            Assert.AreEqual("CoopTest", host.GameScene);
+            Assert.AreEqual(12.5f, host.QuitAfterSeconds);
+
+            var join = CoopCommandLine.Parse(new[] { "SandBox.exe", "-coopJoin", "10.0.0.2:8000" });
+            Assert.AreEqual(CoopCommandLine.StartAction.Join, join.Kind);
+            Assert.AreEqual("10.0.0.2:8000", join.Address);
+
+            var joinDefault = CoopCommandLine.Parse(new[] { "SandBox.exe", "-coopJoin", "-logFile", "y.log" });
+            Assert.AreEqual(NetSession.DefaultAddress, joinDefault.Address, "주소가 없으면 이 PC");
+
+            var none = CoopCommandLine.Parse(new[] { "SandBox.exe" });
+            Assert.AreEqual(CoopCommandLine.StartAction.None, none.Kind);
+            Assert.IsNull(none.GameScene);
+            Assert.AreEqual(0f, none.QuitAfterSeconds);
+        }
+
+        [Test]
+        public void SingleMode_CanSave_LeaveIsNoOp()
+        {
+            Assert.AreEqual(SessionMode.Single, NetSession.Mode);
+            Assert.IsTrue(NetSession.CanSaveWorld);
+            NetSession.Leave();
+            Assert.AreEqual(SessionMode.Single, NetSession.Mode);
+        }
+
+        [Test]
+        public void ClientMode_CannotSave_DisconnectReportsAndResets()
+        {
+            string heard = null;
+            void OnDisconnected(string r) => heard = r;
+            NetSession.Disconnected += OnDisconnected;
+            try
+            {
+                NetSession.SetMode(SessionMode.Client);
+                Assert.IsFalse(NetSession.CanSaveWorld);
+                Assert.IsTrue(NetSession.IsMultiplayer);
+                NetSession.ReportDisconnected("방이 닫혔습니다.");
+                Assert.AreEqual(SessionMode.Single, NetSession.Mode);
+                Assert.AreEqual("방이 닫혔습니다.", heard);
+                Assert.AreEqual("방이 닫혔습니다.", NetSession.LastDisconnectReason);
+            }
+            finally
+            {
+                NetSession.Disconnected -= OnDisconnected;
+                NetSession.SetMode(SessionMode.Single);
+                NetSession.LastDisconnectReason = null;
+            }
+        }
+
+        [Test]
+        public void GamePause_InMultiplayer_DoesNotStopTime()
+        {
+            var owner = new object();
+            float before = UnityEngine.Time.timeScale;
+            NetSession.SetMode(SessionMode.Host);
+            try
+            {
+                GamePause.Pause(owner);
+                Assert.IsTrue(GamePause.IsPaused, "입력은 막힌다");
+                Assert.AreEqual(before, UnityEngine.Time.timeScale, "세계 시간은 그대로");
+            }
+            finally
+            {
+                GamePause.Resume(owner);
+                NetSession.SetMode(SessionMode.Single);
+            }
+            Assert.AreEqual(before, UnityEngine.Time.timeScale);
         }
     }
 

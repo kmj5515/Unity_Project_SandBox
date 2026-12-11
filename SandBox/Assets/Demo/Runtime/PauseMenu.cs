@@ -23,6 +23,7 @@ namespace Demo
     /// Wwise가 환경음을 낮춘다. 메뉴 효과음은 일시정지를 무시하고(UiSounds → PostEventIgnoringPause) UI 버스로 들린다.
     /// 볼륨은 설정 화면에서 바로 Wwise RTPC로 보내 소리로 확인할 수 있다. 값은 PlayerPrefs에 남는다.
     ///
+    /// 같이 하기 중에는 시간을 멈추지 않고(소리도 둔다), 포커스를 잃어도 열지 않으며, 참가자는 저장할 수 없다. '타이틀로'는 방을 나간다.
     /// '저장'은 수동 슬롯 3칸 중 하나에 저장한다(차 있는 칸은 한 번 더 눌러야 덮어쓴다). '타이틀로'는 자동 저장 후 페이드하며 타이틀 씬을 연다.
     /// 저장 알림은 메뉴가 닫혀 있어도(자동 저장) 화면 구석에 잠깐 뜬다. 그래서 스택이 숨기는 요소는 루트가 아니라 "overlay"다.
     /// 화면은 UI Toolkit(PauseMenu.uxml/uss + Settings.uxml)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(데모 생성기가 넣어 준다).
@@ -71,6 +72,9 @@ namespace Demo
         protected override string RootElementName => "overlay";
         protected override string FirstFocusedName => "resume-button";
 
+        // 같이 하기의 참가자는 세계를 저장하지 않는다(호스트가 저장한다).
+        private bool CanSave => saves != null && NetSession.CanSaveWorld;
+
         private bool CanGoToTitle => !string.IsNullOrEmpty(titleScene) && Application.CanStreamedLevelBeLoaded(titleScene);
 
         private void Awake()
@@ -88,7 +92,7 @@ namespace Demo
         {
             saves = GameSaveController.Current;
             if (saves != null) saves.Saved += OnSaved;
-            view?.SetAvailable(saves != null, CanGoToTitle);
+            view?.SetAvailable(CanSave, CanGoToTitle);
         }
 
         public void Initialize(IAudioService audioService, SoundBankManager bankManager)
@@ -128,7 +132,7 @@ namespace Demo
         private void OnGamePauseChanged(bool paused)
         {
             if (audioService == null) return;
-            audioService.SetPaused(paused);
+            if (!NetSession.IsMultiplayer) audioService.SetPaused(paused); // 같이 할 때는 세계가 멈추지 않으므로 소리도 둔다
             if (!string.IsNullOrEmpty(pausedRtpc)) audioService.SetRtpc(pausedRtpc, paused ? 1f : 0f);
         }
 
@@ -157,6 +161,7 @@ namespace Demo
         private void OnApplicationFocus(bool hasFocus)
         {
             if (hasFocus || !pauseOnFocusLoss || (Application.isEditor && !pauseOnFocusLossInEditor)) return;
+            if (NetSession.IsMultiplayer) return; // 같이 할 때는 멈추지 않는다(한 PC에서 창 여러 개로 시험할 때 계속 열리지 않게)
             // 메뉴·확인창·꾸미기 화면이 이미 떠 있거나(그 화면이 게임을 막고 있다) 씬 전환 중이면 그대로 둔다.
             if (leaving || IsOpen || SceneTransition.IsBusy) return;
             if (uiRouter == null || uiRouter.GameplayInputAllowed) Open();
@@ -209,14 +214,20 @@ namespace Demo
         private void GoToTitle()
         {
             if (leaving || !CanGoToTitle) return;
-            saves?.Autosave();
+            if (CanSave) saves.Autosave();
             // 화면이 다 덮인 뒤 메뉴를 닫아(→ 스택 일시정지 해제 → 시간·RTPC 복구) 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
-            leaving = SceneTransition.Load(titleScene, beforeLoad: () => Close());
+            // 같이 하던 중이면 방을 나간다(호스트면 방이 닫히고 참가자들은 타이틀로 돌아간다).
+            leaving = SceneTransition.Load(titleScene, beforeLoad: () =>
+            {
+                Close();
+                NetSession.Leave();
+            });
         }
 
         private static void Quit()
         {
             // 자동 저장은 GameSaveController.OnApplicationQuit가 한다.
+            NetSession.Leave();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else
@@ -250,7 +261,7 @@ namespace Demo
             sounds?.Attach(root, () => IsOpen && !leaving);
             UiFonts.Apply(root, font, osFontFamilies);
             InputPrompts.BindHints(root);
-            view.SetAvailable(saves != null, CanGoToTitle);
+            view.SetAvailable(CanSave, CanGoToTitle);
             view.SetOpen(IsVisible);
         }
     }

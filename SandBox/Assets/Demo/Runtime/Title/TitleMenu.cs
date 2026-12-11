@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Audio;
 using Audio.Validation;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
@@ -11,7 +13,9 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// 타이틀 화면. 이어하기(가장 최근 저장) / 새 게임 / 불러오기(자동 저장 + 슬롯 3칸, 삭제 가능) / 설정(소리·화면) / 크레딧 / 종료.
+    /// 타이틀 화면. 이어하기(가장 최근 저장) / 새 게임 / 불러오기(자동 저장 + 슬롯 3칸, 삭제 가능) / 같이 하기 / 설정(소리·화면) / 크레딧 / 종료.
+    /// 같이 하기: 방 열기(이어서 또는 새 게임, 내 세계에 최대 4명) / 참가(주소 입력). 네트워크 구현(<see cref="NetSession.Launcher"/>)이 없으면 숨긴다.
+    /// 같이 하다 끊겨 돌아오면 이유를 한 번 보여 준다.
     /// 고른 저장은 GameSession에 맡기고 페이드하며 게임 씬을 연다. 실제 되돌리기는 게임 씬의 GameSaveController가 한다.
     /// 자동 저장이 있는데 새 게임을 누르면 한 번 더 눌러야 시작한다(진행하면 자동 저장 칸이 새 진행으로 덮이므로).
     /// 씬에 Wwise가 있으면(타이틀 씬 생성기가 둔다) 배경 환경음을 틀고 볼륨을 바로 들려준다. 없으면 값만 저장한다.
@@ -25,6 +29,9 @@ namespace Demo
     {
         public const string DefaultSceneName = "Title";
         public const string DefaultGameScene = "VillageDemo";
+
+        /// <summary>마을 씬이 없는 PC(에셋 없이 받은 저장소)에서 대신 여는 같이 하기 시험 씬.</summary>
+        public const string FallbackGameScene = "CoopTest";
         public const string DefaultAmbienceBank = "Amb_Forest";
         public const string DefaultAmbienceEvent = "Play_Amb_Forest";
         private const int AmbienceFadeOutMs = 300;
@@ -51,6 +58,8 @@ namespace Demo
         private SaveStore store;
         private bool leaving;
         private bool newGameArmed;
+        private bool hostNewArmed;
+        private CancellationTokenSource coopCts;
 
         private IAudioService audioService;
         private ISoundBankHandle ambienceHandle;
@@ -65,6 +74,22 @@ namespace Demo
         public VolumeSettings Volume => volume ??= new VolumeSettings(new PlayerPrefsVolumeStore());
 
         public TitleMenuView View => view;
+
+        /// <summary>
+        /// 새 게임·방 열기가 여는 씬. 명령줄 -gameScene → 설정한 씬 → (없으면) 같이 하기 시험 씬 순으로, 열 수 있는 첫 씬.
+        /// 다 없으면 설정한 씬 이름(열 때 안내 문구가 뜬다).
+        /// </summary>
+        public string GameScene
+        {
+            get
+            {
+                string over = CoopCommandLine.GameSceneOverride;
+                if (!string.IsNullOrEmpty(over) && Application.CanStreamedLevelBeLoaded(over)) return over;
+                if (!string.IsNullOrEmpty(gameScene) && Application.CanStreamedLevelBeLoaded(gameScene)) return gameScene;
+                if (Application.CanStreamedLevelBeLoaded(FallbackGameScene)) return FallbackGameScene;
+                return gameScene;
+            }
+        }
 
         private void Awake()
         {
@@ -112,8 +137,28 @@ namespace Demo
             view = null;
         }
 
+        // 명령줄(-coopHost, -coopJoin)로 켜졌으면 한 번 바로 방을 열거나 들어간다.
+        private void Start()
+        {
+            var command = CoopCommandLine.TakeStartup();
+            if (command.Kind == CoopCommandLine.StartAction.None || view == null || NetSession.Launcher == null) return;
+            ShowCoop();
+            if (command.Kind == CoopCommandLine.StartAction.Host)
+            {
+                Debug.Log("[Coop] 명령줄: 새 게임으로 방을 엽니다.");
+                HostAsync(GameScene, null).Forget();
+            }
+            else
+            {
+                Debug.Log($"[Coop] 명령줄: {command.Address}에 참가합니다.");
+                view.CoopAddress = command.Address;
+                Join(command.Address);
+            }
+        }
+
         private void OnDestroy()
         {
+            CancelCoop();
             back.Dispose();
             ambienceHandle?.Dispose();
         }
@@ -139,14 +184,23 @@ namespace Demo
 
         private void ShowMain()
         {
+            CancelCoop();
             newGameArmed = false;
+            hostNewArmed = false;
             Volume.Flush();
             string latest = Store.LatestSlot();
             SaveData data = null;
             bool hasLatest = latest != null && Store.TryLoad(latest, out data);
             view.SetContinue(hasLatest ? $"{SaveFormat.SlotName(latest)} · {SaveFormat.Summary(data)}" : null);
             view.SetLoadEnabled(SaveStore.AllSlots.Any(Store.Exists));
+            view.SetCoopAvailable(NetSession.Launcher != null);
             view.Show(TitleMenuView.Panel.Main);
+            // 같이 하다 끊겨 돌아왔으면 한 번 알린다.
+            if (NetSession.LastDisconnectReason != null)
+            {
+                view.SetMessage(NetSession.LastDisconnectReason);
+                NetSession.LastDisconnectReason = null;
+            }
         }
 
         private void ShowLoad()
@@ -171,6 +225,126 @@ namespace Demo
             view.ShowCredits();
         }
 
+        // ───── 같이 하기 ─────
+
+        private void ShowCoop()
+        {
+            if (NetSession.Launcher == null) return;
+            newGameArmed = false;
+            hostNewArmed = false;
+            view.ShowCoop(LatestSummary(out _));
+        }
+
+        private string LatestSummary(out SaveData data)
+        {
+            data = null;
+            string slot = Store.LatestSlot();
+            return slot != null && Store.TryLoad(slot, out data) ? $"{SaveFormat.SlotName(slot)} · {SaveFormat.Summary(data)}" : null;
+        }
+
+        private void HostContinue()
+        {
+            if (view.CoopBusy || LatestSummary(out var data) == null) return;
+            string scene = !string.IsNullOrEmpty(data.Scene) && Application.CanStreamedLevelBeLoaded(data.Scene) ? data.Scene : GameScene;
+            HostAsync(scene, data).Forget();
+        }
+
+        private void HostNew()
+        {
+            if (view.CoopBusy) return;
+            if (!hostNewArmed && Store.Exists(SaveStore.AutoSlot))
+            {
+                hostNewArmed = true;
+                view.SetCoopStatus("새 게임으로 열면 자동 저장 칸이 새 진행으로 바뀝니다(슬롯 1~3은 그대로). 한 번 더 누르면 엽니다.");
+                return;
+            }
+            HostAsync(GameScene, null).Forget();
+        }
+
+        private async UniTaskVoid HostAsync(string scene, SaveData data)
+        {
+            hostNewArmed = false;
+            if (!CanLoad(scene)) return;
+            // 방을 열 때는 주소 칸의 포트만 쓴다(비었거나 IP만 있으면 기본 포트).
+            if (!NetSession.TryParseAddress(view.CoopAddress, out _, out ushort port, out string error))
+            {
+                view.SetCoopStatus(error, error: true);
+                return;
+            }
+
+            var token = BeginCoop($"방을 여는 중… (포트 {port})");
+            var result = await NetSession.Launcher.HostAsync(scene, port, token);
+            if (token.IsCancellationRequested || this == null) return;
+            if (!EndCoop(result)) return;
+
+            if (data != null) GameSession.StartFrom(data);
+            else GameSession.StartNew();
+            StartGame(scene);
+        }
+
+        private void Join(string address)
+        {
+            if (view.CoopBusy) return;
+            hostNewArmed = false;
+            if (!NetSession.TryParseAddress(address, out string host, out ushort port, out string error))
+            {
+                view.SetCoopStatus(error, error: true);
+                return;
+            }
+            JoinAsync(host, port).Forget();
+        }
+
+        private async UniTaskVoid JoinAsync(string host, ushort port)
+        {
+            var token = BeginCoop($"{host}:{port}에 연결하는 중…");
+            var result = await NetSession.Launcher.JoinAsync(host, port, token);
+            if (token.IsCancellationRequested || this == null) return;
+            if (!EndCoop(result)) return;
+
+            if (!Application.CanStreamedLevelBeLoaded(result.Scene))
+            {
+                NetSession.Leave();
+                view.SetCoopBusy(false);
+                view.SetCoopStatus($"호스트의 씬 '{result.Scene}'이(가) 이 빌드에 없습니다.", error: true);
+                return;
+            }
+            // 참가자는 호스트의 세계에 들어가므로 내 저장은 쓰지 않는다(옷차림은 내 모습 파일을 입는다).
+            GameSession.StartNew();
+            StartGame(result.Scene);
+        }
+
+        private CancellationToken BeginCoop(string status)
+        {
+            CancelCoop();
+            coopCts = new CancellationTokenSource();
+            view.SetCoopBusy(true);
+            view.SetCoopStatus(status);
+            return coopCts.Token;
+        }
+
+        // 실패면 문구를 띄우고 false. 성공하면 true(버튼은 막아 둔 채 씬으로 넘어간다).
+        private bool EndCoop(CoopResult result)
+        {
+            coopCts?.Dispose();
+            coopCts = null;
+            if (result.Ok) return true;
+            view.SetCoopBusy(false);
+            view.SetCoopStatus(result.Error ?? "연결하지 못했습니다.", error: true);
+            return false;
+        }
+
+        // 여는·들어가는 중에 돌아가면 기다리기를 멈추고 연결을 닫는다. 이미 연결돼 씬으로 넘어가는 중이면 두지 않는다.
+        private void CancelCoop()
+        {
+            if (coopCts == null) return;
+            coopCts.Cancel();
+            coopCts.Dispose();
+            coopCts = null;
+            if (leaving) return;
+            NetSession.Leave();
+            NetSession.Launcher?.Leave();
+        }
+
         // ───── 시작 ─────
 
         private void Continue()
@@ -183,7 +357,8 @@ namespace Demo
 
         private void NewGame()
         {
-            if (!CanLoad(gameScene)) return;
+            string scene = GameScene;
+            if (!CanLoad(scene)) return;
             if (!newGameArmed && Store.Exists(SaveStore.AutoSlot))
             {
                 newGameArmed = true;
@@ -191,7 +366,7 @@ namespace Demo
                 return;
             }
             GameSession.StartNew();
-            StartGame(gameScene);
+            StartGame(scene);
         }
 
         private void LoadSlot(string slot)
@@ -201,7 +376,7 @@ namespace Demo
                 view.SetMessage($"{SaveFormat.SlotName(slot)}을(를) 읽지 못했습니다");
                 return;
             }
-            string scene = !string.IsNullOrEmpty(data.Scene) && Application.CanStreamedLevelBeLoaded(data.Scene) ? data.Scene : gameScene;
+            string scene = !string.IsNullOrEmpty(data.Scene) && Application.CanStreamedLevelBeLoaded(data.Scene) ? data.Scene : GameScene;
             if (!CanLoad(scene)) return;
             GameSession.StartFrom(data);
             StartGame(scene);
@@ -264,6 +439,10 @@ namespace Demo
             view.LoadClicked += ShowLoad;
             view.SettingsClicked += ShowSettings;
             view.CreditsClicked += ShowCredits;
+            view.CoopClicked += ShowCoop;
+            view.HostContinueClicked += HostContinue;
+            view.HostNewClicked += HostNew;
+            view.JoinClicked += Join;
             view.QuitClicked += Quit;
             view.BackClicked += ShowMain;
             if (view.Slots != null)

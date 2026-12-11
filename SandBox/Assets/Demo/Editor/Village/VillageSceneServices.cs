@@ -76,7 +76,7 @@ namespace Demo.Editor
         /// 일시정지 메뉴와 꾸미기 화면은 플레이할 때 열리면서 레이어 아래로 옮겨진다.
         /// 라우터 오브젝트에는 UIDocument를 두지 않는다(옮겨진 화면이 그 문서의 자식 문서가 된다). 새로 두었으면 true.
         /// </summary>
-        private static bool EnsureUIStack(Scene scene)
+        internal static bool EnsureUIStack(Scene scene)
         {
             var go = scene.GetRootGameObjects().FirstOrDefault(r => r.TryGetComponent<UIStack.UIRouter>(out _));
             bool created = go == null;
@@ -104,7 +104,7 @@ namespace Demo.Editor
         /// (컴포넌트 스크립트의 GUID를 유지해서 F3 시절 컴포넌트가 GameDiagnosticsPanel로 이어진다).
         /// 뱅크 관리자는 부트스트랩이 IAudioClient로 넘겨주므로 연결할 것은 없다. 새로 두었으면 true.
         /// </summary>
-        private static bool EnsureDiagnostics(Scene scene)
+        internal static bool EnsureDiagnostics(Scene scene)
         {
             var go = scene.GetRootGameObjects().FirstOrDefault(r =>
                 r.TryGetComponent<PerfHud.PerfHudController>(out _) || r.TryGetComponent<Diagnostics.GameDiagnosticsPanel>(out _));
@@ -151,7 +151,7 @@ namespace Demo.Editor
         /// Esc 일시 정지 메뉴(볼륨 조절 포함)를 둔다. 오디오 서비스는 부트스트랩이 IAudioClient로 넘겨주므로 연결할 것은 없다.
         /// 이미 있으면 빠진 컴포넌트와 UXML·패널 설정만 채운다. 새로 두었으면 true.
         /// </summary>
-        private static bool EnsurePauseMenu(Scene scene)
+        internal static bool EnsurePauseMenu(Scene scene)
         {
             var go = scene.GetRootGameObjects().FirstOrDefault(r => r.TryGetComponent<PauseMenu>(out _));
             bool created = go == null;
@@ -202,7 +202,7 @@ namespace Demo.Editor
         /// 날씨 진행자·화면 연출·관리자 모드(F2)를 한 오브젝트에 둔다. 이미 있으면 빠진 컴포넌트만 채운다.
         /// 해는 씬의 Directional Light, 비·눈은 메인 카메라를 따라간다. 새로 두었으면 true.
         /// </summary>
-        private static bool EnsureWeather(Scene scene, Camera camera)
+        internal static bool EnsureWeather(Scene scene, Camera camera)
         {
             var roots = scene.GetRootGameObjects();
             var go = roots.FirstOrDefault(r => r.TryGetComponent<Weather.WeatherDirector>(out _));

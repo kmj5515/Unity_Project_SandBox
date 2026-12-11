@@ -34,6 +34,22 @@ namespace Weather
         /// <summary>번개가 쳤을 때(화면 번쩍임용). State.Lightning과 같지만 State가 다시 만들어져도 유지된다.</summary>
         public event Action<LightningStrike> Lightning;
 
+        /// <summary>
+        /// 다른 곳(같이 하기의 호스트)이 정한 날씨를 따라가는지(<see cref="WeatherSystem.IsFollower"/>).
+        /// 켜면 번개를 스스로 치지 않고 관리자 화면은 읽기 전용이 된다. State가 아직 없으면 false.
+        /// </summary>
+        public bool IsFollower
+        {
+            get => State != null && State.IsFollower;
+            set
+            {
+                if (State != null) State.IsFollower = value;
+            }
+        }
+
+        /// <summary>정해진 번개를 그대로 친다(소리·번쩍임 포함, 예약 없음). 따라가기에서 받은 번개를 보여 줄 때.</summary>
+        public void PlayLightning(LightningStrike strike) => State?.PlayLightning(strike);
+
         private void Awake()
         {
             State = new WeatherSystem(settings, initialSeason, initialWeather, initialTimeOfDay, Environment.TickCount)

@@ -1,0 +1,27 @@
+{
+    "name": "Demo.Net",
+    "rootNamespace": "Demo.Net",
+    "references": [
+        "Demo",
+        "Weather",
+        "Audio",
+        "AvatarDress",
+        "AvatarDress.Demo",
+        "AssetLoader",
+        "UniTask",
+        "UIStack",
+        "UIStack.Unity",
+        "Unity.Netcode.Runtime",
+        "Unity.Networking.Transport",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
