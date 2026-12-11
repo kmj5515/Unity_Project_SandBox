@@ -37,7 +37,13 @@ namespace AvatarDress.Editor
                 sources[i] = FindProperty($"_DressSource{i + 1}", properties, false);
                 colors[i] = FindProperty(DressColors.PropertyName(i), properties, false);
             }
+            patternPos = FindProperty(DressPatterns.PositionMapName, properties, false);
+            patternNormal = FindProperty(DressPatterns.NormalMapName, properties, false);
+            pattern = FindProperty("_DressPattern", properties, false);
+            patternColor = FindProperty("_DressPatternColor", properties, false);
         }
+
+        private MaterialProperty patternPos, patternNormal, pattern, patternColor;
 
         public override void FillAdditionalFoldouts(MaterialHeaderScopeList materialScopesList)
         {
@@ -100,6 +106,23 @@ namespace AvatarDress.Editor
                             colors[i].colorValue = sources[i].colorValue;
                     }
                 }
+            }
+
+            if (patternPos == null) return;
+            EditorGUILayout.Space(4f);
+            EditorGUILayout.LabelField("무늬 (채널 1 영역)", EditorStyles.boldLabel);
+            using (new EditorGUI.IndentLevelScope())
+            {
+                materialEditor.TexturePropertySingleLine(new GUIContent("위치 맵", "DressPatternMapBuilder 가 굽는다"), patternPos);
+                if (patternNormal != null) materialEditor.TexturePropertySingleLine(new GUIContent("법선 맵"), patternNormal);
+                if (patternPos.textureValue == null)
+                {
+                    EditorGUILayout.HelpBox("위치 맵이 없으면 무늬를 쓸 수 없습니다.", MessageType.Info);
+                    return;
+                }
+                if (pattern != null)
+                    materialEditor.VectorProperty(pattern, "모양·밀도·크기 (미리보기)");
+                if (patternColor != null) materialEditor.ColorProperty(patternColor, "무늬 색 (미리보기)");
             }
         }
     }

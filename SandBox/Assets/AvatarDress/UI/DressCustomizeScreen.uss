@@ -348,3 +348,100 @@
 .dc-options .unity-scroll-view__content-container {
     background-color: rgba(0, 0, 0, 0);
 }
+
+/* ── 무늬 ── */
+.dc-pattern-tile {
+    width: 76px;
+    margin: 3px;
+    padding: 4px 2px;
+    align-items: center;
+    border-radius: 10px;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.dc-pattern-tile:hover { background-color: var(--dc-surface-hover); }
+.dc-pattern-tile.dc-selected { border-color: rgb(255, 255, 255); }
+
+.dc-pattern-swatch {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.15);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.dc-pattern-name {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--dc-text-dim);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+/* ── 코디 카드 ── */
+.dc-outfit-card {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    border-radius: var(--dc-radius);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: var(--dc-surface);
+}
+
+.dc-outfit-card.dc-clickable:hover {
+    background-color: var(--dc-surface-hover);
+    border-color: var(--dc-accent);
+}
+
+.dc-outfit-info {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.dc-outfit-title {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.dc-outfit-desc {
+    font-size: 17px;
+    color: var(--dc-text-dim);
+    margin-top: 2px;
+}
+
+.dc-outfit-pieces {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.dc-outfit-piece {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 14px;
+    margin-bottom: 4px;
+}
+
+.dc-outfit-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.2);
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.dc-outfit-piece-name {
+    font-size: 16px;
+    color: var(--dc-text-dim);
+}
+
+.dc-outfit-buttons {
+    flex-direction: row;
+    flex-shrink: 0;
+}

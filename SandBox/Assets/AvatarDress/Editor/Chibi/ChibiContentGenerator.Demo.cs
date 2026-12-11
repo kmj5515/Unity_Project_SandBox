@@ -77,6 +77,7 @@ namespace AvatarDress.Editor.Chibi
             if (paletteProp.objectReferenceValue == null) paletteProp.objectReferenceValue = palette;
             var rulesProp = sso.FindProperty("randomRules");
             if (rulesProp.objectReferenceValue == null) rulesProp.objectReferenceValue = randomRules;
+            sso.FindProperty("outfits").objectReferenceValue = GenerateOutfits(definitions);
             sso.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
@@ -216,6 +217,7 @@ namespace AvatarDress.Editor.Chibi
                     parts.GetArrayElementAtIndex(0).objectReferenceValue = head;
                 }
             }
+            EnsureStageRule(so.FindProperty("rules"), GlassesSlotName, HeadBasePartSlot);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
@@ -245,8 +247,10 @@ namespace AvatarDress.Editor.Chibi
         {
             ("Slot_Hair", 1f), ("Slot_Top", 1f), ("Slot_Bottom", 1f), ("Slot_Shoes", 1f),
             ("Slot_Eyes", 1f), ("Slot_Eyebrows", 1f), ("Slot_Mouth", 1f),
-            ("Slot_Hat", 0.5f), ("Slot_Accessory", 0.5f), ("Slot_Socks", 0.5f),
+            ("Slot_Hat", 0.5f), ("Slot_Accessory", 0.5f), ("Slot_Socks", 0.5f), (GlassesSlotName, 0.25f),
         };
+
+        private const float DefaultPatternChance = 0.3f;
 
         /// <summary>색 팔레트. 아티스트가 고친 색을 지키려고 처음 만들 때만 채운다.</summary>
         private static DressColorPalette GeneratePalette()
@@ -261,11 +265,15 @@ namespace AvatarDress.Editor.Chibi
             return palette;
         }
 
-        /// <summary>랜덤 규칙. 처음 만들 때만 채운다.</summary>
+        /// <summary>랜덤 규칙. 처음 만들 때만 채운다. 안경 슬롯이 생기기 전 규칙이면 안경·무늬 확률만 더한다.</summary>
         private static DressRandomRules GenerateRandomRules()
         {
             var rules = LoadOrCreate<DressRandomRules>(RandomRulesPath, out bool created);
-            if (!created) return rules;
+            if (!created)
+            {
+                UpgradeRandomRules(rules);
+                return rules;
+            }
             var slots = LoadSlots(DefaultRandomSlots.Select(s => s.Slot)) ?? new Dictionary<string, SlotDefinition>();
             var so = new SerializedObject(rules);
             var list = so.FindProperty("slots");
@@ -283,10 +291,31 @@ namespace AvatarDress.Editor.Chibi
                 element.FindPropertyRelative("Chance").floatValue = chance;
             }
             so.FindProperty("randomItemColors").boolValue = false;
+            so.FindProperty("patternChance").floatValue = DefaultPatternChance;
             so.FindProperty("scaleRange").vector2Value = new Vector2(0.2f, 0.8f);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(rules);
             return rules;
+        }
+
+        private static void UpgradeRandomRules(DressRandomRules rules)
+        {
+            var glasses = AssetDatabase.LoadAssetAtPath<SlotDefinition>($"{SlotFolder}/{GlassesSlotName}.asset");
+            if (glasses == null) return;
+            var so = new SerializedObject(rules);
+            var list = so.FindProperty("slots");
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                if (list.GetArrayElementAtIndex(i).FindPropertyRelative("Slot").objectReferenceValue == glasses) return;
+            }
+            list.arraySize++;
+            var element = list.GetArrayElementAtIndex(list.arraySize - 1);
+            element.FindPropertyRelative("Slot").objectReferenceValue = glasses;
+            element.FindPropertyRelative("Chance").floatValue = DefaultRandomSlots.First(s => s.Slot == GlassesSlotName).Chance;
+            so.FindProperty("patternChance").floatValue = DefaultPatternChance;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(rules);
+            Debug.Log($"[Chibi] 랜덤 규칙에 안경·무늬 확률을 더했습니다: {RandomRulesPath}");
         }
 
         private static void SetColorList(SerializedProperty list, Color32[] colors)
@@ -295,13 +324,14 @@ namespace AvatarDress.Editor.Chibi
             for (int i = 0; i < colors.Length; i++) list.GetArrayElementAtIndex(i).colorValue = colors[i];
         }
 
-        /// <summary>ItemSpecs 순서대로, 존재하는 아이템 정의만.</summary>
+        /// <summary>ItemSpecs → AccessorySpecs 순서대로, 존재하는 아이템 정의만.</summary>
         private static List<DressItemDefinition> LoadDefinitions()
         {
             var result = new List<DressItemDefinition>();
-            foreach (var spec in ItemSpecs)
+            var paths = ItemSpecs.Select(s => s.DefinitionPath).Concat(AccessorySpecs.Select(s => s.DefinitionPath));
+            foreach (var path in paths)
             {
-                var def = AssetDatabase.LoadAssetAtPath<DressItemDefinition>(spec.DefinitionPath);
+                var def = AssetDatabase.LoadAssetAtPath<DressItemDefinition>(path);
                 if (def != null) result.Add(def);
             }
             return result;

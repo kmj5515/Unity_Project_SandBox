@@ -47,6 +47,12 @@ namespace AvatarDress
         public IReadOnlyList<Color> Colors => colors;
         internal readonly Color[] colors;
 
+        /// <summary>메인 색 영역의 무늬. null 이면 무늬 없음. 바꾸려면 DressController.SetPattern.</summary>
+        public DressPattern Pattern => pattern;
+        public Color PatternColor => patternColor;
+        internal DressPattern pattern;
+        internal Color patternColor = DressPatterns.DefaultColor;
+
         /// <summary>색을 넣을 렌더러(스킨 메시 + 부착 메시). 부착 메시가 본 아래로 옮겨지기 전에 모은다.</summary>
         internal readonly List<Renderer> renderers = new();
     }

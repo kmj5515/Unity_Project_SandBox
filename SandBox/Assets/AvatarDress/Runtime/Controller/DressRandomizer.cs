@@ -34,6 +34,14 @@ namespace AvatarDress
                     int count = Mathf.Min(def.ColorChannels.Count, DressColors.MaxChannels);
                     for (int c = 0; c < count; c++) item.colors.Add(DressPreset.ToHex(Pick(palette.ItemColors, rng)));
                 }
+                // 확률이 0 이거나 무늬를 못 쓰는 아이템이면 난수를 뽑지 않는다(같은 시드의 기존 결과가 바뀌지 않게).
+                if (rules.PatternChance > 0f && def.SupportsPattern && rng.NextDouble() < rules.PatternChance)
+                {
+                    item.pattern = DressPatterns.All[rng.Next(DressPatterns.All.Count)].Id;
+                    item.patternColor = DressPreset.ToHex(palette != null && palette.ItemColors.Count > 0
+                        ? Pick(palette.ItemColors, rng)
+                        : DressPatterns.DefaultColor);
+                }
                 preset.items.Add(item);
             }
             return preset;

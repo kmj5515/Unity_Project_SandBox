@@ -25,7 +25,11 @@ namespace AvatarDress.Demo
         [Tooltip("랜덤 코디·랜덤 캐릭터 규칙. 비워 두면 랜덤 버튼이 꺼진다")]
         [SerializeField] private DressRandomRules randomRules;
 
+        [Tooltip("코디 탭의 추천 코디. 비워 두면 코디 탭이 꺼진다")]
+        [SerializeField] private DressOutfitCollection outfits;
+
         public DressCatalog Catalog => catalog;
+        public DressOutfitCollection Outfits => outfits;
         public SlotRuleSet SlotRules => slotRules;
         public DressTabLayout TabLayout => tabLayout;
         public IReadOnlyList<DressItemDefinition> DefaultLoadout => defaultLoadout;

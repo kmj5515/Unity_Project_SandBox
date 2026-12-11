@@ -1,7 +1,7 @@
 // AvatarDress 재색칠 Lit 입력.
 // URP 17 의 Shaders/LitInput.hlsl 을 복사해 아래 세 군데만 바꿨다(검색: "AvatarDress").
-//   1) UnityPerMaterial 에 _DressSource1..3 / _DressColor1..3 추가
-//   2) _DressMask 텍스처 + DressRecolor()
+//   1) UnityPerMaterial 에 _DressSource1..3 / _DressColor1..3 / _DressPattern / _DressPatternColor 추가
+//   2) _DressMask · 무늬 텍스처 + DressRecolor()
 //   3) InitializeStandardLitSurfaceData 의 albedo 에 DressRecolor 적용
 // URP 를 올리면 새 LitInput.hlsl 과 비교해 이 세 군데를 다시 옮긴다.
 // 가드 이름을 원본과 같게 둬서, URP 패스 파일이 LitInput 을 다시 include 해도 중복 정의되지 않는다.
@@ -45,6 +45,9 @@ half4 _DressSource3;
 half4 _DressColor1;
 half4 _DressColor2;
 half4 _DressColor3;
+// AvatarDress: 무늬(x = 모양 DressPatternShape, y = 1m 당 반복, z = 크기) 와 무늬 색. 메인(채널 1) 영역에만 그린다.
+float4 _DressPattern;
+half4 _DressPatternColor;
 UNITY_TEXTURE_STREAMING_DEBUG_VARS;
 CBUFFER_END
 
@@ -163,12 +166,127 @@ half3 DressRecolorRegion(half3 albedo, half lum, half4 source, half4 target)
     return saturate(target.rgb * ratio + detail);
 }
 
+// ── 무늬 ──
+// 텍셀마다 구워 둔 기본 자세 위치(_DressPatternPos, 아바타 루트 기준 미터)와 법선(_DressPatternNormal)으로
+// 삼면 투영해 무늬를 계산한다. 옷이 움직여도 무늬가 천에 붙어 따라간다.
+// 식은 C# DressPatterns.Coverage 와 같다 — 한쪽을 바꾸면 다른 쪽도 바꾼다.
+// 샘플러는 마스크 것을 같이 써서 샘플러 수를 늘리지 않는다.
+TEXTURE2D(_DressPatternPos);
+TEXTURE2D(_DressPatternNormal);
+
+float DressStripeDistance(float x, float size)
+{
+    return abs(frac(x) - 0.5) - size * 0.5;
+}
+
+// 한 줄 걸러 반 칸 민 격자의 칸 안 좌표(-0.5~0.5).
+float2 DressStaggered(float2 p)
+{
+    float shift = frac(floor(p.y) * 0.5);
+    return float2(frac(p.x + shift) - 0.5, frac(p.y) - 0.5);
+}
+
+// 꽃잎 5장. cos(5θ) 를 각도 없이 계산해 atan2 이음매가 생기지 않는다.
+float DressFlowerDistance(float2 c, float size)
+{
+    float r = length(c);
+    float cs = r > 1e-5 ? c.y / r : 0.0;
+    float cs5 = ((16.0 * cs * cs - 20.0) * cs * cs + 5.0) * cs;
+    return r - size * (0.62 + 0.38 * cs5);
+}
+
+// 하트(뾰족한 쪽이 아래). 원 두 개 + 원에 접하는 V.
+float DressHeartDistance(float2 c, float size)
+{
+    float2 p = c / size;
+    p.x = abs(p.x);
+    p.y -= 0.07;
+    float circle = length(p - float2(0.24, 0.18)) - 0.27;
+    float v = max(p.x * 0.8 - p.y * 0.6 - 0.354, p.y - 0.06);
+    return min(circle, v) * size;
+}
+
+// 거리(칸 단위, 음수 = 안)를 화소 폭 w 로 부드럽게 0~1 로.
+half DressEdge(float d, float w)
+{
+    return saturate(0.5 - d / w);
+}
+
+// 평면 좌표 q(미터, x = 가로, y = 높이) 한 장의 무늬.
+half DressPatternPlane(float2 q, float4 pattern)
+{
+    float2 p = q * pattern.y;
+    float s = pattern.z;
+    // 연속 좌표에서 화소 폭을 잰다(frac 경계의 점프를 피함).
+    float w = max(max(fwidth(p.x), fwidth(p.y)), 1e-4);
+    int shape = (int)(pattern.x + 0.5);
+
+    half cover;
+    half average;
+    if (shape == 1)
+    {
+        cover = DressEdge(DressStripeDistance(p.y, s), w);
+        average = s;
+    }
+    else if (shape == 2)
+    {
+        cover = DressEdge(DressStripeDistance((p.x + p.y) * 0.70710678, s), w);
+        average = s;
+    }
+    else if (shape == 3)
+    {
+        cover = 0.5 * (DressEdge(DressStripeDistance(p.x, s), w) + DressEdge(DressStripeDistance(p.y, s), w));
+        average = s;
+    }
+    else if (shape == 4)
+    {
+        cover = max(DressEdge(DressStripeDistance(p.x, s), w), DressEdge(DressStripeDistance(p.y, s), w));
+        average = s * (2.0 - s);
+    }
+    else
+    {
+        float2 c = DressStaggered(p);
+        if (shape == 5)
+        {
+            cover = DressEdge(length(c) - s, w);
+            average = 3.14159 * s * s;
+        }
+        else if (shape == 6)
+        {
+            cover = DressEdge(DressHeartDistance(c, s), w);
+            average = 0.75 * s * s;
+        }
+        else
+        {
+            cover = DressEdge(DressFlowerDistance(c, s), w) * (1.0 - DressEdge(length(c) - s * 0.22, w));
+            average = 1.1 * s * s;
+        }
+    }
+    // 멀리서 한 칸이 화소 몇 개로 줄면 깜빡이지 않게 평균 덮임으로 바꾼다.
+    return lerp(cover, average, saturate(w * 2.0 - 0.5));
+}
+
+half DressPatternCoverage(float2 uv)
+{
+    float3 pos = SAMPLE_TEXTURE2D(_DressPatternPos, sampler_DressMask, uv).xyz;
+    float3 n = SAMPLE_TEXTURE2D(_DressPatternNormal, sampler_DressMask, uv).xyz * 2.0 - 1.0;
+    float3 weight = pow(abs(n), 6.0);
+    weight /= max(weight.x + weight.y + weight.z, 1e-4);
+    // 옆면(z, y) · 위아래(x, z) · 앞뒤(x, y). 두 번째 값이 "높이" 축.
+    return weight.x * DressPatternPlane(pos.zy, _DressPattern)
+         + weight.y * DressPatternPlane(pos.xz, _DressPattern)
+         + weight.z * DressPatternPlane(pos.xy, _DressPattern);
+}
+
 half3 DressRecolor(float2 uv, half3 albedo)
 {
     half3 mask = SAMPLE_TEXTURE2D(_DressMask, sampler_DressMask, uv).rgb;
     half lum = DressLuminance(albedo);
     half3 result = albedo;
-    result = lerp(result, DressRecolorRegion(albedo, lum, _DressSource1, _DressColor1), mask.r);
+    half3 main = DressRecolorRegion(albedo, lum, _DressSource1, _DressColor1);
+    if (_DressPattern.x > 0.5)
+        main = lerp(main, DressRecolorRegion(albedo, lum, _DressSource1, _DressPatternColor), DressPatternCoverage(uv));
+    result = lerp(result, main, mask.r);
     result = lerp(result, DressRecolorRegion(albedo, lum, _DressSource2, _DressColor2), mask.g);
     result = lerp(result, DressRecolorRegion(albedo, lum, _DressSource3, _DressColor3), mask.b);
     return result;

@@ -56,6 +56,35 @@ namespace AvatarDress.Tests
         }
 
         [Test]
+        public void PatternChance_One_PatternsOnlySupportedItems_ZeroNever()
+        {
+            Rules(0f);
+            catalog.Find("tee").SetSupportsPatternForTest(true);
+            rules.SetPatternChanceForTest(1f);
+            int patterned = 0;
+            for (int seed = 0; seed < 40; seed++)
+            {
+                var item = Find(DressRandomizer.CreateOutfit(catalog, rules, palette, new Random(seed)), top);
+                if (item.itemId == "tee")
+                {
+                    Assert.IsNotNull(DressPatterns.Find(item.pattern), "아는 무늬여야 한다: " + item.pattern);
+                    Assert.IsTrue(DressPreset.TryParseHex(item.patternColor, out var c));
+                    Assert.Contains(c, itemColors);
+                    patterned++;
+                }
+                else Assert.IsTrue(string.IsNullOrEmpty(item.pattern), "무늬를 못 쓰는 아이템");
+            }
+            Assert.Greater(patterned, 0);
+
+            rules.SetPatternChanceForTest(0f);
+            for (int seed = 0; seed < 40; seed++)
+            {
+                var item = Find(DressRandomizer.CreateOutfit(catalog, rules, palette, new Random(seed)), top);
+                Assert.IsTrue(string.IsNullOrEmpty(item.pattern));
+            }
+        }
+
+        [Test]
         public void SameSeed_GivesSameOutfit()
         {
             Rules(0.5f, randomColors: true);

@@ -24,7 +24,11 @@ namespace AvatarDress
         [Tooltip("바꿀 수 있는 색(최대 3개). 순서가 곧 마스크 채널 R·G·B. 비워 두면 색 변경 없음.")]
         [SerializeField] private List<DressColorChannel> colorChannels = new();
 
+        [Tooltip("메인 색 영역에 무늬를 넣을 수 있는지. 머티리얼에 무늬 위치·법선 맵이 구워져 있어야 한다.")]
+        [SerializeField] private bool supportsPattern;
+
         public string ItemId => itemId;
+        public bool SupportsPattern => supportsPattern && colorChannels.Count > 0;
         public SlotDefinition Slot => slot;
         public object AssetKey => prefab != null ? prefab.RuntimeKey : null;
         /// <summary>썸네일 로드 키. 아이콘이 없으면 null.</summary>
@@ -56,6 +60,8 @@ namespace AvatarDress
         }
 
         internal void SetColorChannelsForTest(params DressColorChannel[] channels) => colorChannels = new List<DressColorChannel>(channels);
+
+        internal void SetSupportsPatternForTest(bool value) => supportsPattern = value;
 
         internal void SetHidesBasePartsForTest(params SlotDefinition[] parts) => hidesBaseParts = new List<SlotDefinition>(parts);
     }

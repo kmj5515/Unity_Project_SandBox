@@ -71,7 +71,8 @@ namespace AvatarDress.Demo
             }
 
             // 다 입은 뒤에 열어야 '돌아가기'가 되돌릴 기준 모습이 완성된 상태로 잡힌다.
-            var setup = new DressCustomizeSetup(settings.Catalog, settings.TabLayout, settings.Palette, settings.RandomRules);
+            var setup = new DressCustomizeSetup(settings.Catalog, settings.TabLayout, settings.Palette, settings.RandomRules,
+                settings.Outfits, new DressOutfitFile(DressOutfitFile.DefaultPath));
             if (!screen.SetTarget(avatar, provider, setup)) return;
             if (openOnStart) screen.Open();
         }

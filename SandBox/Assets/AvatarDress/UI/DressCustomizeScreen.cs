@@ -12,13 +12,21 @@ namespace AvatarDress.UI
     public sealed class DressCustomizeSetup
     {
         public DressCustomizeSetup(DressCatalog catalog, DressTabLayout tabLayout,
-            DressColorPalette palette = null, DressRandomRules randomRules = null)
+            DressColorPalette palette = null, DressRandomRules randomRules = null,
+            DressOutfitCollection outfits = null, IDressOutfitStore outfitStore = null)
         {
             Catalog = catalog;
             TabLayout = tabLayout;
             Palette = palette;
             RandomRules = randomRules;
+            Outfits = outfits;
+            OutfitStore = outfitStore;
         }
+
+        /// <summary>추천 코디와 코디 슬롯. 비우면 코디 그룹을 숨긴다.</summary>
+        public DressOutfitCollection Outfits { get; }
+        /// <summary>"내 코디" 저장 칸. 비우면 내 코디 탭을 숨긴다(추천 코디만).</summary>
+        public IDressOutfitStore OutfitStore { get; }
 
         public DressCatalog Catalog { get; }
         public DressTabLayout TabLayout { get; }
@@ -52,6 +60,10 @@ namespace AvatarDress.UI
         [SerializeField] private bool showOpenButtonWhenClosed = true;
         [Tooltip("피부색·체형 탭 이름. 아바타에 외형 파라미터가 있을 때 마지막 그룹 끝에 붙는다")]
         [SerializeField] private string bodyTabName = "피부·체형";
+        [Tooltip("코디 그룹·탭 이름. 설정에 추천 코디가 있을 때 마지막 그룹으로 붙는다")]
+        [SerializeField] private string outfitGroupName = "코디";
+        [SerializeField] private string recommendedTabName = "추천 코디";
+        [SerializeField] private string savedTabName = "내 코디";
         [Tooltip("썸네일 칸 높이(px, 기준 해상도 1920x1080)")]
         [SerializeField] private float cellSize = 132f;
         [Tooltip("썸네일 칸 최소 너비. 패널 너비를 이 값으로 나눠 열 수를 정한다")]
@@ -68,9 +80,18 @@ namespace AvatarDress.UI
 
         public bool IsOpen { get; private set; }
 
+        /// <summary>
+        /// 지금 열어도 되는지(선택). false 면 <see cref="Open()"/>·'옷 갈아입기' 버튼이 무시된다.
+        /// 화면 전환·컷신처럼 다른 쪽이 카메라를 쓰는 동안 열리지 않게 게임이 정한다. 비우면 항상 연다.
+        /// </summary>
+        public Func<bool> CanOpen { get; set; }
+
+        private enum TabKind { Slot, Body, Recommended, Saved }
+
         private sealed class TabEntry
         {
-            public SlotDefinition Slot; // null 이면 피부·체형 탭
+            public TabKind Kind;
+            public SlotDefinition Slot; // Kind == Slot 일 때만
             public Sprite Icon;
             public string Name;
             public Button Button;
@@ -149,6 +170,7 @@ namespace AvatarDress.UI
             if (IsOpen) Close();
             icons?.Dispose();
             icons = null;
+            DestroyPatternTextures();
         }
 
         // ───────────────────────── 공개 API ─────────────────────────
@@ -193,6 +215,7 @@ namespace AvatarDress.UI
         public void Open()
         {
             if (IsOpen || dress == null || setup == null) return;
+            if (CanOpen != null && !CanOpen()) return;
 
             snapshot = DressPresets.Capture(dress, appearance);
             snapshotJson = snapshot.ToJson();
@@ -328,7 +351,7 @@ namespace AvatarDress.UI
                 foreach (var t in g.Tabs)
                 {
                     if (t?.Slot == null) continue;
-                    group.Tabs.Add(new TabEntry { Slot = t.Slot, Icon = t.Icon, Name = t.Slot.DisplayName });
+                    group.Tabs.Add(new TabEntry { Kind = TabKind.Slot, Slot = t.Slot, Icon = t.Icon, Name = t.Slot.DisplayName });
                 }
                 if (group.Tabs.Count > 0) groups.Add(group);
             }
@@ -337,7 +360,15 @@ namespace AvatarDress.UI
             if (hasBody)
             {
                 if (groups.Count == 0) groups.Add(new GroupEntry { Name = bodyTabName });
-                groups[^1].Tabs.Add(new TabEntry { Slot = null, Name = bodyTabName });
+                groups[^1].Tabs.Add(new TabEntry { Kind = TabKind.Body, Name = bodyTabName });
+            }
+
+            if (setup.Outfits != null)
+            {
+                var outfitGroup = new GroupEntry { Name = outfitGroupName };
+                outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Recommended, Name = recommendedTabName });
+                if (setup.OutfitStore != null) outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Saved, Name = savedTabName });
+                groups.Add(outfitGroup);
             }
 
             foreach (var group in groups)
@@ -401,15 +432,15 @@ namespace AvatarDress.UI
             }
 
             slotTitle.text = tab.Name;
-            if (tab.Slot == null)
+            if (tab.Kind != TabKind.Slot)
             {
-                // 피부·체형: 그리드 대신 옵션만 크게 보여 준다.
+                // 피부·체형·코디: 그리드 대신 옵션 영역만 크게 보여 준다.
                 gridHost.style.display = DisplayStyle.None;
                 optionsView.style.maxHeight = new StyleLength(StyleKeyword.None);
                 optionsView.style.flexGrow = 1;
                 icons?.Clear();
                 grid.SetItems(entries);
-                BuildBodyOptions();
+                BuildNonSlotOptions(tab);
                 return;
             }
 
@@ -481,9 +512,9 @@ namespace AvatarDress.UI
         private void RefreshCurrent()
         {
             if (!IsOpen || currentTab == null) return;
-            if (currentTab.Slot == null)
+            if (currentTab.Kind != TabKind.Slot)
             {
-                BuildBodyOptions();
+                BuildNonSlotOptions(currentTab);
                 return;
             }
             grid.RefreshAll();
@@ -525,6 +556,257 @@ namespace AvatarDress.UI
                     c => dress.SetColor(slot, channel, c),
                     def != null ? def.DefaultColor : Color.white);
             }
+
+            if (eq.Definition.SupportsPattern) AddPatternRows(slot, palette);
+        }
+
+        private void BuildNonSlotOptions(TabEntry tab)
+        {
+            switch (tab.Kind)
+            {
+                case TabKind.Body: BuildBodyOptions(); break;
+                case TabKind.Recommended: BuildRecommendedOutfits(); break;
+                case TabKind.Saved: BuildSavedOutfits(); break;
+            }
+        }
+
+        // ───────────────────────── 무늬 ─────────────────────────
+
+        private const int PatternTextureSize = 64;
+        private readonly Dictionary<DressPattern, Texture2D> patternTextures = new();
+
+        /// <summary>무늬 미리보기: 흰색 + 알파 = 덮임. 배경색(옷 색) 위에 틴트(무늬 색)로 그린다.</summary>
+        private Texture2D PatternTexture(DressPattern pattern)
+        {
+            if (patternTextures.TryGetValue(pattern, out var tex) && tex != null) return tex;
+            const int size = PatternTextureSize;
+            const int samples = 3;
+            // 미리보기 한 칸이 보여 줄 실제 크기(m). 무늬 밀도가 달라도 같은 넓이를 보여 줘서 크고 작음이 드러난다.
+            const float meters = 0.32f;
+            tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.DontSave, wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float sum = 0f;
+                for (int sy = 0; sy < samples; sy++)
+                for (int sx = 0; sx < samples; sx++)
+                {
+                    var q = new Vector2((x + (sx + 0.5f) / samples) / size, (y + (sy + 0.5f) / samples) / size) * meters;
+                    sum += DressPatterns.Coverage(pattern, q);
+                }
+                pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(sum / (samples * samples) * 255f));
+            }
+            tex.SetPixels32(pixels);
+            tex.Apply(false, true);
+            patternTextures[pattern] = tex;
+            return tex;
+        }
+
+        private void DestroyPatternTextures()
+        {
+            foreach (var tex in patternTextures.Values)
+            {
+                if (tex != null) Destroy(tex);
+            }
+            patternTextures.Clear();
+        }
+
+        /// <summary>옷 색 위에 무늬를 그린 작은 견본. pattern 이 null 이면 옷 색만.</summary>
+        private VisualElement PatternSwatch(DressPattern pattern, Color baseColor, Color patternColor, string className)
+        {
+            var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
+            swatch.AddToClassList(className);
+            swatch.style.backgroundColor = baseColor;
+            if (pattern != null)
+            {
+                swatch.style.backgroundImage = new StyleBackground(PatternTexture(pattern));
+                swatch.style.unityBackgroundImageTintColor = patternColor;
+            }
+            return swatch;
+        }
+
+        private void AddPatternRows(SlotDefinition slot, IReadOnlyList<Color> palette)
+        {
+            dress.TryGetColor(slot, 0, out var baseColor);
+            dress.TryGetPattern(slot, out var current, out var patternColor);
+
+            var row = NewRow("무늬");
+            var tiles = new VisualElement();
+            tiles.AddToClassList("dc-swatches");
+            AddPatternTile(tiles, null, "없음", current == null, baseColor, patternColor, slot);
+            foreach (var p in DressPatterns.All)
+                AddPatternTile(tiles, p, p.DisplayName, p == current, baseColor, patternColor, slot);
+            row.Add(tiles);
+            optionsView.Add(row);
+
+            if (current == null) return;
+            var pattern = current;
+            AddColorRow("무늬 색", palette, patternColor,
+                c => dress.SetPattern(slot, pattern, c),
+                DressPatterns.DefaultColor);
+        }
+
+        private void AddPatternTile(VisualElement parent, DressPattern pattern, string label, bool selected,
+            Color baseColor, Color patternColor, SlotDefinition slot)
+        {
+            var tile = new VisualElement();
+            tile.AddToClassList("dc-pattern-tile");
+            tile.EnableInClassList("dc-selected", selected);
+            tile.Add(PatternSwatch(pattern, baseColor, patternColor, "dc-pattern-swatch"));
+            var name = new Label(label) { pickingMode = PickingMode.Ignore };
+            name.AddToClassList("dc-pattern-name");
+            tile.Add(name);
+            tile.RegisterCallback<ClickEvent>(_ =>
+            {
+                if (busy) return;
+                // 무늬를 처음 고르면 옷 색과 겹치지 않는 색에서 시작하고, 무늬만 바꿀 땐 색을 유지한다.
+                dress.TryGetPattern(slot, out var had, out var hadColor);
+                dress.SetPattern(slot, pattern, had != null ? hadColor : ContrastColor(baseColor));
+                RefreshCurrent();
+            });
+            parent.Add(tile);
+        }
+
+        /// <summary>밝은 옷엔 진한 남색, 어두운 옷엔 흰색.</summary>
+        private static Color ContrastColor(Color baseColor)
+        {
+            float lum = 0.2126f * baseColor.r + 0.7152f * baseColor.g + 0.0722f * baseColor.b;
+            return lum > 0.55f ? new Color32(0x2B, 0x3F, 0x7A, 0xFF) : Color.white;
+        }
+
+        // ───────────────────────── 코디 ─────────────────────────
+
+        private IReadOnlyCollection<SlotDefinition> OutfitSlots
+        {
+            get
+            {
+                var list = new List<SlotDefinition>();
+                foreach (var s in setup.Outfits.OutfitSlots)
+                {
+                    if (s != null) list.Add(s);
+                }
+                return list;
+            }
+        }
+
+        private void BuildRecommendedOutfits()
+        {
+            optionsView.Clear();
+            var outfits = setup.Outfits.Outfits;
+            if (outfits.Count == 0)
+            {
+                AddHint("추천 코디가 없어요");
+                return;
+            }
+            AddHint("카드를 누르면 머리·얼굴은 그대로 두고 옷만 바꿔 입어요");
+            foreach (var outfit in outfits)
+            {
+                if (outfit?.Preset == null) continue;
+                var o = outfit;
+                var card = OutfitCard(o.Name, o.Description, o.Preset);
+                card.AddToClassList("dc-clickable");
+                card.RegisterCallback<ClickEvent>(_ => WearOutfit(o.Preset, o.Name));
+                optionsView.Add(card);
+            }
+        }
+
+        private void BuildSavedOutfits()
+        {
+            optionsView.Clear();
+            var store = setup.OutfitStore;
+            AddHint("지금 입은 옷(머리·얼굴 빼고)을 칸에 저장해 두고 언제든 다시 입을 수 있어요");
+            for (int i = 0; i < store.Capacity; i++)
+            {
+                int index = i;
+                string defaultName = $"{savedTabName} {i + 1}";
+                bool used = store.TryGet(i, out var name, out var preset);
+                var card = used
+                    ? OutfitCard(string.IsNullOrEmpty(name) ? defaultName : name, null, preset)
+                    : OutfitCard(defaultName, "빈 칸", null);
+
+                var buttons = new VisualElement();
+                buttons.AddToClassList("dc-outfit-buttons");
+                if (used) buttons.Add(SmallButton("입기", () => WearOutfit(preset, defaultName), primary: true));
+                buttons.Add(SmallButton(used ? "덮어쓰기" : "저장", () =>
+                {
+                    var current = DressOutfits.Extract(DressPresets.Capture(dress), OutfitSlots, setup.Catalog);
+                    SetStatus(store.Set(index, defaultName, current) ? $"{defaultName}에 저장했어요" : "저장하지 못했습니다");
+                    RefreshCurrent();
+                }));
+                if (used) buttons.Add(SmallButton("지우기", () =>
+                {
+                    store.Clear(index);
+                    SetStatus("");
+                    RefreshCurrent();
+                }));
+                card.Add(buttons);
+                optionsView.Add(card);
+            }
+        }
+
+        private Button SmallButton(string text, Action onClick, bool primary = false)
+        {
+            var button = new Button(() =>
+            {
+                if (!busy) onClick();
+            }) { text = text };
+            button.AddToClassList("dc-button");
+            button.AddToClassList("dc-small-button");
+            if (primary) button.AddToClassList("dc-primary");
+            return button;
+        }
+
+        /// <summary>이름·설명 + 아이템별 색 견본과 이름. preset 이 null 이면 빈 칸.</summary>
+        private VisualElement OutfitCard(string title, string description, DressPreset preset)
+        {
+            var card = new VisualElement();
+            card.AddToClassList("dc-outfit-card");
+
+            var info = new VisualElement();
+            info.AddToClassList("dc-outfit-info");
+            var titleLabel = new Label(title);
+            titleLabel.AddToClassList("dc-outfit-title");
+            info.Add(titleLabel);
+            if (!string.IsNullOrEmpty(description))
+            {
+                var desc = new Label(description);
+                desc.AddToClassList("dc-outfit-desc");
+                info.Add(desc);
+            }
+
+            if (preset != null)
+            {
+                var pieces = new VisualElement();
+                pieces.AddToClassList("dc-outfit-pieces");
+                foreach (var item in preset.items)
+                {
+                    var def = item != null ? setup.Catalog.Find(item.itemId) : null;
+                    if (def == null) continue;
+                    var piece = new VisualElement();
+                    piece.AddToClassList("dc-outfit-piece");
+                    var baseColor = def.ColorChannels.Count > 0 ? def.ColorChannels[0].DefaultColor : Color.gray;
+                    if (item.colors is { Count: > 0 }) DressPreset.TryParseHex(item.colors[0], out baseColor);
+                    var pattern = DressPatterns.Find(item.pattern);
+                    var patternColor = DressPatterns.DefaultColor;
+                    if (pattern != null && !string.IsNullOrEmpty(item.patternColor)) DressPreset.TryParseHex(item.patternColor, out patternColor);
+                    piece.Add(PatternSwatch(pattern, baseColor, patternColor, "dc-outfit-chip"));
+                    var name = new Label(DressItemGrid.ShortName(def)) { pickingMode = PickingMode.Ignore };
+                    name.AddToClassList("dc-outfit-piece-name");
+                    piece.Add(name);
+                    pieces.Add(piece);
+                }
+                info.Add(pieces);
+            }
+            card.Add(info);
+            return card;
+        }
+
+        private void WearOutfit(DressPreset outfit, string label)
+        {
+            if (busy || outfit == null) return;
+            var merged = DressOutfits.Merge(DressPresets.Capture(dress), outfit, OutfitSlots, setup.Catalog);
+            ApplyPresetAsync(merged, withAppearance: false, label).Forget();
         }
 
         private void BuildBodyOptions()

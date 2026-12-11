@@ -66,6 +66,12 @@ namespace AvatarDress.Editor.Chibi
 
         private const string AttachBone = "DEF_Head";
 
+        /// <summary>메인 색 영역에 무늬를 넣을 수 있게 위치·법선 맵을 굽는 아이템.</summary>
+        private static readonly HashSet<string> PatternItemIds = new()
+        {
+            "chibi.top.hoodie", "chibi.top.tshirt", "chibi.bottom.shorts", "chibi.bottom.skirt", "chibi.socks.socks", "chibi.hat.cap",
+        };
+
         /// <summary>머리카락 기본색(짙은 갈색). 팩 원래색은 거의 검정이라 단조롭다. 원래색(마스크 기준)은 그대로 둔다.</summary>
         private static readonly Color HairDefaultColor = new Color32(0x4A, 0x32, 0x24, 0xFF);
 
@@ -79,6 +85,8 @@ namespace AvatarDress.Editor.Chibi
                 slotNames.Add(spec.Slot);
                 slotNames.AddRange(spec.Hides);
             }
+            EnsureAccessorySlots();
+            slotNames.AddRange(AccessorySlotNames());
             var slots = LoadSlots(slotNames);
             if (slots == null) return created;
 
@@ -93,13 +101,16 @@ namespace AvatarDress.Editor.Chibi
                     var root = spec.Kind == ItemKind.Skinned ? BuildSkinned(scene, spec) : BuildAttached(scene, spec);
                     if (root == null) continue;
 
-                    var channels = spec.Recolor ? ApplyColorMask(root, spec) : System.Array.Empty<DressColorChannel>();
+                    bool patterned = false;
+                    var channels = spec.Recolor ? ApplyColorMask(root, spec, out patterned) : System.Array.Empty<DressColorChannel>();
 
                     var prefab = SavePrefab(root, spec.PrefabPath);
                     Object.DestroyImmediate(root);
                     if (prefab == null) continue;
 
-                    WriteDefinition(spec, prefab, slots, channels);
+                    var hides = new SlotDefinition[spec.Hides.Length];
+                    for (int h = 0; h < hides.Length; h++) hides[h] = slots[spec.Hides[h]];
+                    WriteDefinition(spec.DefinitionPath, spec.ItemId, slots[spec.Slot], prefab, hides, channels, patterned);
                     created.Add((spec.ItemId, prefab));
                 }
             }
@@ -109,8 +120,9 @@ namespace AvatarDress.Editor.Chibi
                 EditorSceneManager.ClosePreviewScene(scene);
             }
 
+            GenerateAccessories(slots, created);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Chibi] 아이템 {created.Count}/{ItemSpecs.Length}개 생성: {ItemFolder}");
+            Debug.Log($"[Chibi] 아이템 {created.Count}/{ItemSpecs.Length + AccessorySpecs.Length}개 생성: {ItemFolder}");
             return created;
         }
 
@@ -200,8 +212,9 @@ namespace AvatarDress.Editor.Chibi
         /// <summary>
         /// 아이템 렌더러에 색 마스크·전용 머티리얼을 만들어 끼운다. 반환: 정의에 쓸 색 채널(실패하면 빈 배열 → 원본 머티리얼 유지).
         /// </summary>
-        private static DressColorChannel[] ApplyColorMask(GameObject root, ItemSpec spec)
+        private static DressColorChannel[] ApplyColorMask(GameObject root, ItemSpec spec, out bool patterned)
         {
+            patterned = false;
             var renderer = root.GetComponentInChildren<Renderer>(true);
             if (renderer == null) return System.Array.Empty<DressColorChannel>();
 
@@ -211,29 +224,42 @@ namespace AvatarDress.Editor.Chibi
 
             renderer.sharedMaterial = result.Material;
             if (spec.Category == "Hair") result.Channels[0].DefaultColor = HairDefaultColor;
+
+            if (PatternItemIds.Contains(spec.ItemId))
+            {
+                var mask = result.Material.GetTexture("_DressMask");
+                int size = mask != null ? mask.width : 512;
+                string folder = Path.GetDirectoryName(spec.MaterialPath).Replace('\\', '/');
+                string stem = $"TEX_Chibi_{spec.Category}_{spec.Key}";
+                patterned = DressPatternMapBuilder.Build(renderer, root.transform, result.Material, size,
+                    $"{folder}/{stem}_PatternPos.asset", $"{folder}/{stem}_PatternNormal.asset");
+            }
             return result.Channels;
         }
 
         /// <summary>아이템 정의를 만들거나 기존 에셋을 덮어쓴다(GUID 유지).</summary>
-        private static void WriteDefinition(ItemSpec spec, GameObject prefab, Dictionary<string, SlotDefinition> slots,
-            DressColorChannel[] channels)
+        private static void WriteDefinition(string path, string itemId, SlotDefinition slot, GameObject prefab,
+            SlotDefinition[] hidesBaseParts, DressColorChannel[] channels, bool patterned, params string[] tags)
         {
-            var def = AssetDatabase.LoadAssetAtPath<DressItemDefinition>(spec.DefinitionPath);
+            var def = AssetDatabase.LoadAssetAtPath<DressItemDefinition>(path);
             if (def == null)
             {
                 def = ScriptableObject.CreateInstance<DressItemDefinition>();
-                AssetDatabase.CreateAsset(def, spec.DefinitionPath);
+                AssetDatabase.CreateAsset(def, path);
             }
 
             var so = new SerializedObject(def);
-            so.FindProperty("itemId").stringValue = spec.ItemId;
-            so.FindProperty("slot").objectReferenceValue = slots[spec.Slot];
+            so.FindProperty("itemId").stringValue = itemId;
+            so.FindProperty("slot").objectReferenceValue = slot;
             so.FindProperty("prefab.m_AssetGUID").stringValue = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab));
             so.FindProperty("loadPriority").intValue = 0;
-            so.FindProperty("tags").arraySize = 0;
+            so.FindProperty("supportsPattern").boolValue = patterned;
+            var tagList = so.FindProperty("tags");
+            tagList.arraySize = tags.Length;
+            for (int i = 0; i < tags.Length; i++) tagList.GetArrayElementAtIndex(i).stringValue = tags[i];
             var hides = so.FindProperty("hidesBaseParts");
-            hides.arraySize = spec.Hides.Length;
-            for (int i = 0; i < spec.Hides.Length; i++) hides.GetArrayElementAtIndex(i).objectReferenceValue = slots[spec.Hides[i]];
+            hides.arraySize = hidesBaseParts.Length;
+            for (int i = 0; i < hidesBaseParts.Length; i++) hides.GetArrayElementAtIndex(i).objectReferenceValue = hidesBaseParts[i];
             var colorList = so.FindProperty("colorChannels");
             colorList.arraySize = channels.Length;
             for (int i = 0; i < channels.Length; i++)

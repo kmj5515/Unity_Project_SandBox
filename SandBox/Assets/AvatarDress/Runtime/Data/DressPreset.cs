@@ -9,7 +9,7 @@ namespace AvatarDress
     /// 필드 이름이 곧 JSON 키라서 소문자 public 필드로 둔다.
     /// <code>
     /// { "version":1,
-    ///   "items":[{"itemId":"chibi.top.hoodie","colors":["#D94141","#F4F4F4"]}],
+    ///   "items":[{"itemId":"chibi.top.hoodie","colors":["#D94141","#F4F4F4"],"pattern":"dot_big","patternColor":"#FFFFFF"}],
     ///   "appearance":{"colors":[{"id":"skin","color":"#FFE3D8"}],"scales":[{"id":"height","value":0.5}]} }
     /// </code>
     /// </summary>
@@ -28,6 +28,10 @@ namespace AvatarDress
             public string itemId;
             /// <summary>채널 순서대로 "#RRGGBB". 비거나 모자라면 그 채널은 아이템 기본색.</summary>
             public List<string> colors = new();
+            /// <summary>무늬 id(DressPatterns). 비면 무늬 없음.</summary>
+            public string pattern;
+            /// <summary>무늬 색 "#RRGGBB". 비면 DressPatterns.DefaultColor.</summary>
+            public string patternColor;
         }
 
         [Serializable]

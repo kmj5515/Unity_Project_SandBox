@@ -279,5 +279,88 @@ namespace AvatarDress.Tests
             appearance.TryGetValue("head", out var value);
             Assert.AreEqual(0.2f, value, 0.0001f);
         });
+
+        // ───────────────────────── 무늬 ─────────────────────────
+
+        [UnityTest]
+        public IEnumerator SetPattern_RejectsEmptySlotAndUnsupportedItem() => UniTask.ToCoroutine(async () =>
+        {
+            var dots = DressPatterns.Find("dot_big");
+            Assert.IsFalse(controller.SetPattern(top, dots, Color.red), "빈 슬롯");
+
+            await Equip(hoodie);
+            Assert.IsFalse(controller.SetPattern(top, dots, Color.red), "무늬를 못 쓰는 아이템");
+            Assert.IsTrue(controller.SetPattern(top, null, Color.white), "지우기는 항상 된다");
+
+            shirt.SetSupportsPatternForTest(true);
+            await Equip(shirt);
+            Assert.IsTrue(controller.SetPattern(top, dots, Color.red));
+            Assert.IsTrue(controller.TryGetPattern(top, out var pattern, out var color));
+            Assert.AreSame(dots, pattern);
+            Assert.AreEqual(Color.red, color);
+        });
+
+        [UnityTest]
+        public IEnumerator Pattern_CaptureJsonApply_RoundTrips() => UniTask.ToCoroutine(async () =>
+        {
+            shirt.SetSupportsPatternForTest(true);
+            await Equip(shirt);
+            controller.SetPattern(top, DressPatterns.Find("heart"), Color.red);
+
+            var json = DressPresets.Capture(controller, appearance).ToJson();
+            StringAssert.Contains("\"pattern\":\"heart\"", json);
+            StringAssert.Contains("\"patternColor\":\"#FF0000\"", json);
+
+            controller.SetPattern(top, null, Color.white);
+            Assert.IsTrue(DressPreset.TryParse(json, out var preset));
+            await DressPresets.ApplyAsync(preset, catalog, controller);
+
+            controller.TryGetPattern(top, out var pattern, out var color);
+            Assert.AreEqual("heart", pattern?.Id);
+            Assert.AreEqual(Color.red, color);
+        });
+
+        [UnityTest]
+        public IEnumerator Apply_WithoutPattern_ClearsPatternOfWornItem() => UniTask.ToCoroutine(async () =>
+        {
+            shirt.SetSupportsPatternForTest(true);
+            await Equip(shirt);
+            controller.SetPattern(top, DressPatterns.Find("gingham"), Color.blue);
+            var preset = new DressPreset();
+            preset.items.Add(PresetItem("shirt"));
+
+            await DressPresets.ApplyAsync(preset, catalog, controller);
+
+            controller.TryGetPattern(top, out var pattern, out _);
+            Assert.IsNull(pattern);
+        });
+
+        [UnityTest]
+        public IEnumerator Apply_UnknownPattern_WarnsAndLeavesNoPattern() => UniTask.ToCoroutine(async () =>
+        {
+            shirt.SetSupportsPatternForTest(true);
+            var preset = new DressPreset();
+            var item = PresetItem("shirt");
+            item.pattern = "plaid";
+            preset.items.Add(item);
+
+            LogAssert.Expect(LogType.Warning, new Regex("plaid"));
+            var task = DressPresets.ApplyAsync(preset, catalog, controller);
+            CompleteAll();
+            await task;
+
+            controller.TryGetPattern(top, out var pattern, out _);
+            Assert.IsNull(pattern);
+        });
+
+        [Test]
+        public void SupportsPattern_RequiresColorChannels()
+        {
+            var plain = world.Item("plain", top);
+            plain.SetSupportsPatternForTest(true);
+            Assert.IsFalse(plain.SupportsPattern, "색 채널이 없으면 무늬도 못 쓴다");
+            shirt.SetSupportsPatternForTest(true);
+            Assert.IsTrue(shirt.SupportsPattern);
+        }
     }
 }

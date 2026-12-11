@@ -75,9 +75,18 @@ namespace Demo
         {
             if (customizeScreen == null)
                 customizeScreen = FindAnyObjectByType<DressCustomizeScreen>(FindObjectsInactive.Include);
+            // 꾸미기 화면이 UI 스택에 안 올라가면 입력 모드가 Game 으로 남아 쿼터뷰 카메라가 미리보기 카메라와 싸운다.
+            // 씬 설정(마을 데모 고치기)에서 빠졌어도 동작하게 여기서 채운다.
+            if (customizeScreen != null && !customizeScreen.TryGetComponent<DressScreenView>(out _))
+            {
+                Debug.LogWarning("[PlayerOutfit] 꾸미기 화면에 DressScreenView 가 없어 실행 중에 붙입니다. 씬에도 붙여 두세요.", customizeScreen);
+                customizeScreen.gameObject.AddComponent<DressScreenView>();
+            }
             if (openScreen.bindings.Count == 0) AddDefaultOpenBindings(openScreen);
             else InputDefaults.EnsureGamepadBinding(openScreen, GamepadOpen);
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
+            // '옷 갈아입기' 버튼도 C 키와 같은 조건으로 막는다(문 드나드는 중에 열리면 문 연출과 미리보기가 카메라를 다툰다).
+            if (customizeScreen != null) customizeScreen.CanOpen = () => !GameplayInput.IsBlocked(uiRouter);
         }
 
         private void Reset() => AddDefaultOpenBindings(openScreen);
@@ -142,7 +151,8 @@ namespace Demo
             // 다 입은 뒤에 대상을 정해야 '돌아가기'가 되돌릴 기준 모습이 완성된 상태로 잡힌다.
             // 그 전까지는 버튼도 숨어 있고 단축키도 무시된다.
             if (customizeScreen == null) return;
-            var setup = new DressCustomizeSetup(settings.Catalog, settings.TabLayout, settings.Palette, settings.RandomRules);
+            var setup = new DressCustomizeSetup(settings.Catalog, settings.TabLayout, settings.Palette, settings.RandomRules,
+                settings.Outfits, new DressOutfitFile(DressOutfitFile.DefaultPath));
             screenReady = customizeScreen.SetTarget(avatar, provider, setup);
         }
 

@@ -14,6 +14,11 @@ Shader "AvatarDress/Dress Lit"
         _DressColor1("Color 1", Color) = (1,1,1,1)
         _DressColor2("Color 2", Color) = (1,1,1,1)
         _DressColor3("Color 3", Color) = (1,1,1,1)
+        // AvatarDress: 무늬. 위치·법선 맵은 에디터가 구워 넣는다(DressPatternMapBuilder). 없으면 무늬를 쓸 수 없다.
+        [NoScaleOffset] _DressPatternPos("Pattern Position", 2D) = "black" {}
+        [NoScaleOffset] _DressPatternNormal("Pattern Normal", 2D) = "gray" {}
+        _DressPattern("Pattern (shape, density, size)", Vector) = (0,0,0,0)
+        _DressPatternColor("Pattern Color", Color) = (1,1,1,1)
 
         // Specular vs Metallic workflow
         _WorkflowMode("WorkflowMode", Float) = 1.0

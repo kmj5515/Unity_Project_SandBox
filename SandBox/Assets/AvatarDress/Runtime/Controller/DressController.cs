@@ -214,6 +214,30 @@ namespace AvatarDress
             return true;
         }
 
+        /// <summary>
+        /// 장착 중인 아이템의 메인 색 영역에 무늬를 넣는다. pattern 이 null 이면 무늬를 지운다.
+        /// 아이템을 바꾸면 무늬도 사라진다. 반환: 슬롯이 비었거나 무늬를 못 쓰는 아이템에 무늬를 넣으려 하면 false.
+        /// </summary>
+        public bool SetPattern(SlotDefinition slot, DressPattern pattern, Color color)
+        {
+            if (slot == null || !equipped.TryGetValue(slot, out var item)) return false;
+            if (pattern != null && !item.Definition.SupportsPattern) return false;
+            item.pattern = pattern;
+            item.patternColor = color;
+            ApplyColors(item);
+            return true;
+        }
+
+        public bool TryGetPattern(SlotDefinition slot, out DressPattern pattern, out Color color)
+        {
+            pattern = null;
+            color = DressPatterns.DefaultColor;
+            if (slot == null || !equipped.TryGetValue(slot, out var item)) return false;
+            pattern = item.pattern;
+            color = item.patternColor;
+            return true;
+        }
+
         private MaterialPropertyBlock colorBlock;
 
         /// <summary>색 채널이 없는 아이템은 건드리지 않는다(PropertyBlock 을 쓰면 SRP Batcher 에서 빠진다).</summary>
@@ -221,11 +245,17 @@ namespace AvatarDress
         {
             if (item.colors.Length == 0) return;
             colorBlock ??= new MaterialPropertyBlock();
+            bool patterned = item.Definition.SupportsPattern;
             foreach (var r in item.renderers)
             {
                 if (r == null) continue;
                 r.GetPropertyBlock(colorBlock);
                 for (int i = 0; i < item.colors.Length; i++) colorBlock.SetColor(DressColors.PropertyId(i), item.colors[i]);
+                if (patterned)
+                {
+                    colorBlock.SetVector(DressPatterns.PatternId, item.pattern != null ? item.pattern.ShaderValue : Vector4.zero);
+                    colorBlock.SetColor(DressPatterns.ColorId, item.patternColor);
+                }
                 r.SetPropertyBlock(colorBlock);
             }
         }

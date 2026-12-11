@@ -44,12 +44,41 @@ namespace AvatarDress.Editor.Chibi
         {
             if (!CheckPackage()) return;
 
-            var avatar = GenerateAvatar();
+            var summary = Generate(out var avatar);
             if (avatar == null)
             {
                 EditorUtility.DisplayDialog(MenuTitle, "아바타 생성에 실패했습니다. Console 의 [Chibi] 로그를 확인하세요.", "확인");
                 return;
             }
+
+            Selection.activeObject = avatar;
+            EditorGUIUtility.PingObject(avatar);
+            bool openScene = EditorUtility.DisplayDialog(MenuTitle,
+                summary + "\n\n오류나 경고가 있었다면 Console 의 [Chibi] 로그를 확인하세요.", "데모 씬 열기", "닫기");
+
+            if (openScene && File.Exists(DemoScenePath) && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                EditorSceneManager.OpenScene(DemoScenePath);
+        }
+
+        /// <summary>대화상자 없이 생성하고 결과는 Console 에만 남긴다(자동화·스크립트 실행용).</summary>
+        [MenuItem("Tools/AvatarDress/" + MenuTitle + " (대화상자 없이)", priority = 101)]
+        public static void GenerateQuietly()
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(BasePrefabPath) == null)
+            {
+                Debug.LogError($"[Chibi] 패키지가 없습니다: {BasePrefabPath}");
+                return;
+            }
+            var summary = Generate(out var avatar);
+            if (avatar == null) Debug.LogError("[Chibi] 아바타 생성에 실패했습니다.");
+            else Debug.Log("[Chibi] " + summary.Replace('\n', ' '));
+        }
+
+        /// <summary>아바타 → 아이템 → Addressables → 썸네일 → 데모. 반환: 요약 문장. 아바타 실패 시 avatar == null.</summary>
+        private static string Generate(out GameObject avatar)
+        {
+            avatar = GenerateAvatar();
+            if (avatar == null) return null;
 
             var items = GenerateItems();
             int registered = RegisterAddressables(items);
@@ -58,15 +87,8 @@ namespace AvatarDress.Editor.Chibi
             int icons = DressItemIcons.Generate(LoadDefinitions());
             bool sceneCreated = GenerateDemo(avatar);
 
-            Selection.activeObject = avatar;
-            EditorGUIUtility.PingObject(avatar);
-            bool openScene = EditorUtility.DisplayDialog(MenuTitle,
-                $"생성 완료\n\n아바타: {AvatarPrefabPath}\n아이템: {items.Count}개 (Addressables 등록 {registered}개, 썸네일 {icons}개)\n위치: {ItemFolder}\n" +
-                $"데모 씬: {DemoScenePath}{(sceneCreated ? " (새로 만듦)" : " (이미 있어 유지)")}\n\n" +
-                "오류나 경고가 있었다면 Console 의 [Chibi] 로그를 확인하세요.", "데모 씬 열기", "닫기");
-
-            if (openScene && File.Exists(DemoScenePath) && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
-                EditorSceneManager.OpenScene(DemoScenePath);
+            return $"생성 완료\n\n아바타: {AvatarPrefabPath}\n아이템: {items.Count}개 (Addressables 등록 {registered}개, 썸네일 {icons}개)\n위치: {ItemFolder}\n" +
+                   $"데모 씬: {DemoScenePath}{(sceneCreated ? " (새로 만듦)" : " (이미 있어 유지)")}";
         }
 
         private static bool CheckPackage()

@@ -37,6 +37,11 @@ namespace AvatarDress
                     if (!dress.TryGetEquipped(slot, out var equipped)) continue;
                     var item = new DressPreset.Item { itemId = equipped.Definition.ItemId };
                     foreach (var color in equipped.Colors) item.colors.Add(DressPreset.ToHex(color));
+                    if (equipped.Pattern != null)
+                    {
+                        item.pattern = equipped.Pattern.Id;
+                        item.patternColor = DressPreset.ToHex(equipped.PatternColor);
+                    }
                     preset.items.Add(item);
                 }
                 // 딕셔너리 순서에 기대지 않도록 정렬해 같은 상태면 같은 JSON 이 나오게 한다.
@@ -134,6 +139,26 @@ namespace AvatarDress
                 }
                 dress.SetColor(def.Slot, c, color);
             }
+            ApplyItemPattern(dress, def, data);
+        }
+
+        /// <summary>무늬가 없거나 모르는 무늬·무늬를 못 쓰는 아이템이면 무늬를 지운다(이미 입고 있던 아이템의 무늬가 남지 않게).</summary>
+        private static void ApplyItemPattern(DressController dress, DressItemDefinition def, DressPreset.Item data)
+        {
+            DressPattern pattern = null;
+            if (!string.IsNullOrEmpty(data.pattern))
+            {
+                pattern = DressPatterns.Find(data.pattern);
+                if (pattern == null)
+                    Debug.LogWarning($"[DressPresets] 모르는 무늬 '{data.pattern}' 은 건너뜁니다.");
+                else if (!def.SupportsPattern)
+                    pattern = null;
+            }
+
+            var color = DressPatterns.DefaultColor;
+            if (pattern != null && !string.IsNullOrEmpty(data.patternColor) && !DressPreset.TryParseHex(data.patternColor, out color))
+                color = DressPatterns.DefaultColor;
+            dress.SetPattern(def.Slot, pattern, color);
         }
 
         private static void ApplyAppearance(DressPreset.AppearanceValues values, AvatarAppearance appearance)
