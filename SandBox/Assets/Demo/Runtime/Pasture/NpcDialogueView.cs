@@ -9,6 +9,7 @@ namespace Demo.Pasture
 {
     /// <summary>
     /// 화면 아래 대화창. UI 스택의 GameMenu 레이어 화면이다(열린 동안 캐릭터 이동·카메라를 막고, 게임은 계속 흐른다).
+    /// 대사는 한 글자씩 나온다(charsPerSecond). 나오는 중에 누르면 그 줄을 한 번에 다 보여 준다.
     /// E·Space·Enter(패드 A·X)나 클릭으로 다음 줄, 마지막 줄에서 누르면 닫힌다. Esc(패드 B)는 바로 닫는다.
     /// 요소는 코드로 만든다(DoorPrompt와 같은 방식).
     /// </summary>
@@ -19,6 +20,8 @@ namespace Demo.Pasture
 
         [Tooltip("한글 폰트 에셋. 비우면 OS 글꼴")]
         [SerializeField] private FontAsset font;
+        [Tooltip("1초에 나오는 글자 수. 0이면 한 번에 다 보여 준다.")]
+        [SerializeField, Min(0f)] private float charsPerSecond = 40f;
 
         private VisualElement screen;
         private Label nameLabel;
@@ -28,12 +31,21 @@ namespace Demo.Pasture
         private NpcConversation conversation;
         private NpcTalker speaker;
         private int openedFrame = -1;
+        private string fullText = "";
+        private float revealed;      // 지금까지 보여 준 글자 수(소수)
+        private int shownChars = -1; // 라벨에 마지막으로 그린 글자 수
+        private bool finishedByAdvance;
 
         protected override string DefaultLayerName => "GameMenu";
         protected override string RootElementName => RootName;
 
-        /// <summary>지금 보이는 대사(테스트·확인용).</summary>
-        public string CurrentText => textLabel?.text;
+        /// <summary>지금 줄의 대사 전체(아직 다 안 나왔어도. 테스트·확인용).</summary>
+        public string CurrentText => textLabel == null ? null : fullText;
+
+        /// <summary>지금 줄이 아직 나오는 중인지.</summary>
+        public bool IsTyping => IsOpen && Visible(fullText) < fullText.Length;
+
+        private int Visible(string text) => charsPerSecond <= 0f ? text.Length : Mathf.Min(text.Length, Mathf.FloorToInt(revealed));
         public NpcTalker Speaker => speaker;
 
         private void Awake()
@@ -69,13 +81,18 @@ namespace Demo.Pasture
         }
 
         /// <summary>대화를 연다. speaker가 이미 말하는 중이면 아무것도 하지 않는다.</summary>
-        public bool Show(NpcTalker who, NpcConversation lines)
+        public bool Show(NpcTalker who, NpcConversation lines) => Show(who, lines, null, null);
+
+        /// <summary>앞말(날씨 인사)·끝말(옷장 권유)을 붙여 대화를 연다.</summary>
+        public bool Show(NpcTalker who, NpcConversation lines, string lead, string tail)
         {
             if (who == null || lines == null || IsOpen) return false;
-            if (!lines.Begin()) return false;
+            if (!lines.Begin(lead, tail)) return false;
+            finishedByAdvance = false;
             speaker = who;
             conversation = lines;
             openedFrame = Time.frameCount;
+            revealed = 0f;
             Refresh();
             if (!Open())
             {
@@ -86,12 +103,27 @@ namespace Demo.Pasture
             return true;
         }
 
-        /// <summary>다음 줄. 마지막 줄이었으면 닫는다.</summary>
+        /// <summary>다음 줄. 글자가 아직 나오는 중이면 그 줄을 다 보여 주기만 한다. 마지막 줄이었으면 닫는다.</summary>
         public void Next()
         {
             if (conversation == null) return;
-            if (conversation.Advance()) Refresh();
-            else Close();
+            if (IsTyping)
+            {
+                revealed = fullText.Length;
+                DrawText();
+                return;
+            }
+            bool last = conversation.IsLastPage;
+            if (conversation.Advance())
+            {
+                revealed = 0f;
+                Refresh();
+            }
+            else
+            {
+                finishedByAdvance = last;
+                Close();
+            }
         }
 
         protected override void Update()
@@ -99,6 +131,23 @@ namespace Demo.Pasture
             base.Update();
             // 연 프레임의 E는 대화를 여는 데 썼다.
             if (IsOpen && HasInputFocus && Time.frameCount != openedFrame && advance.WasPressedThisFrame()) Next();
+            if (IsOpen && charsPerSecond > 0f && revealed < fullText.Length)
+            {
+                revealed += charsPerSecond * Time.unscaledDeltaTime;
+                DrawText();
+            }
+        }
+
+        // 아직 안 나온 글자는 투명하게 그려 둔다(줄바꿈 자리가 처음부터 정해져 글자가 튀지 않는다).
+        private void DrawText()
+        {
+            if (textLabel == null) return;
+            int n = Visible(fullText);
+            if (n == shownChars) return;
+            shownChars = n;
+            textLabel.text = n >= fullText.Length
+                ? fullText
+                : fullText.Substring(0, n) + "<alpha=#00>" + fullText.Substring(n);
         }
 
         protected override bool HandleBack()
@@ -113,14 +162,18 @@ namespace Demo.Pasture
             conversation = null;
             var who = speaker;
             speaker = null;
-            if (who != null) who.OnDialogueClosed();
+            bool finished = finishedByAdvance;
+            finishedByAdvance = false;
+            if (who != null) who.OnDialogueClosed(finished);
         }
 
         private void Refresh()
         {
             if (textLabel == null || conversation == null || speaker == null) return;
             nameLabel.text = speaker.DisplayName;
-            textLabel.text = conversation.Current;
+            fullText = conversation.Current ?? "";
+            shownChars = -1;
+            DrawText();
             UpdateHint(InputPrompts.Current);
         }
 
@@ -130,7 +183,8 @@ namespace Demo.Pasture
         {
             if (hintLabel == null) return;
             bool last = conversation == null || conversation.IsLastPage;
-            hintLabel.text = $"{InputPrompts.Interact(scheme)}  {(last ? "닫기" : "다음")}";
+            string action = !last ? "다음" : speaker != null ? speaker.LastPageAction : "닫기";
+            hintLabel.text = $"{InputPrompts.Interact(scheme)}  {action}";
         }
 
         private void Build()

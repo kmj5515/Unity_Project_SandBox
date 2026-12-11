@@ -7,6 +7,8 @@ namespace Demo.Pasture
     /// NPC 대화 순서(씬 없이 테스트할 수 있는 부분).
     /// 처음 말을 걸면 인사(greeting)를 차례로 보여 주고, 그다음부터는 잡담(chatter) 한 줄을 고른다.
     /// 잡담은 바로 앞에 한 말을 되풀이하지 않는다.
+    /// 앞말(lead, 예: 날씨 인사)이 있으면 인사 앞에 붙이고, 잡담 차례면 잡담 대신 그 말만 한다.
+    /// 끝말(tail, 예: 로즈의 "옷 골라 볼래?")이 있으면 언제나 마지막 줄로 붙인다.
     /// </summary>
     public sealed class NpcConversation
     {
@@ -31,14 +33,23 @@ namespace Demo.Pasture
         public int PageCount => pages.Count;
 
         /// <summary>대화를 시작한다. 할 말이 없으면 false.</summary>
-        public bool Begin()
+        public bool Begin() => Begin(null, null);
+
+        /// <summary>앞말·끝말을 붙여 대화를 시작한다(빈 문자열·null이면 안 붙인다). 할 말이 없으면 false.</summary>
+        public bool Begin(string lead, string tail)
         {
             pages.Clear();
             page = -1;
+            bool hasLead = !string.IsNullOrEmpty(lead);
             if (!greeted && greeting.Count > 0)
             {
+                if (hasLead) pages.Add(lead);
                 pages.AddRange(greeting);
                 greeted = true;
+            }
+            else if (hasLead)
+            {
+                pages.Add(lead);
             }
             else if (chatter.Count > 0)
             {
@@ -56,6 +67,7 @@ namespace Demo.Pasture
             {
                 pages.AddRange(greeting);
             }
+            if (!string.IsNullOrEmpty(tail)) pages.Add(tail);
             if (pages.Count == 0) return false;
             page = 0;
             return true;

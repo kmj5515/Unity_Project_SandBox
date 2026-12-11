@@ -42,6 +42,10 @@ namespace Demo.Editor
             public string[] Greeting;
             public string[] Chatter;
             public Vector2 WanderHalf; // 0이면 제자리
+            public string[] Rain;      // 비 올 때 먼저 하는 말(폭풍이 비면 이것)
+            public string[] Storm;
+            public string[] Snow;
+            public string WardrobeOffer; // 비우지 않으면 마지막 줄로 붙이고 넘기면 옷장을 연다
         }
 
         private static (string, string[]) I(string id, params string[] colors) => (id, colors);
@@ -77,6 +81,17 @@ namespace Demo.Editor
                     "바람이 차다. 감기 들지 않게 따뜻하게 입고 다니렴.",
                     "양들이 울타리 밖으로 나오면 뭉게한테 꼭 알려 주렴.",
                 },
+                Rain = new[]
+                {
+                    "아이고, 비 오는데 우산은 챙겼니? 감기 들라, 얼른 처마 밑으로 오렴.",
+                    "거봐라, 할미 무릎이 어제부터 쑤시더라니. 비 맞지 말고 다니렴.",
+                },
+                Storm = new[] { "어이쿠, 천둥 치는 것 좀 봐라. 이런 날은 집에 꼭 붙어 있어야 한다." },
+                Snow = new[]
+                {
+                    "눈이 소복이 오는구나. 손 시리지? 할미가 호호 불어 줄까.",
+                    "눈길 미끄러우니 천천히 다니렴. 넘어지면 할미 마음이 아프단다.",
+                },
             },
             new()
             {
@@ -108,6 +123,13 @@ namespace Demo.Editor
                     "눈 오는 겨울엔 밭도 쉬어야 내년에 또 잘 자라는 법이여.",
                     "배고프면 말해. 갓 캔 고구마 구워 줄게!",
                 },
+                Rain = new[]
+                {
+                    "단비가 오는구먼! 밭이 아주 좋아하겄어.",
+                    "비 오는 날엔 밭일 쉬는 날이여. 허허, 오늘은 나도 놀아야겄다.",
+                },
+                Storm = new[] { "이크, 바람 한번 사납네! 비닐하우스 날아갈까 걱정이여." },
+                Snow = new[] { "눈 덮인 밭은 쉬는 중이여. 이불 덮고 내년 봄을 기다리는 거지." },
             },
             new()
             {
@@ -139,6 +161,14 @@ namespace Demo.Editor
                     "콩이 고양이 귀 머리띠, 그거 내가 만들어 준 거예요. 귀엽죠?",
                     "비 오는 날엔 일부러 밝은 옷을 입어요. 기분까지 젖으면 안 되니까요.",
                 },
+                Rain = new[]
+                {
+                    "비 오는 날엔 노란 옷 어때요? 우중충한 날일수록 밝게!",
+                    "어머, 옷 젖었어요? 마침 잘 왔어요. 새 옷으로 갈아입으면 되죠!",
+                },
+                Storm = new[] { "이런 날씨엔 멋보다 따뜻한 게 먼저예요. 후드 모자 꼭 써요!" },
+                Snow = new[] { "눈 오는 날엔 빨간 색이 제일 예뻐 보여요. 하얀 배경이잖아요." },
+                WardrobeOffer = "옷 한번 골라 볼래요? 내가 옆에서 봐 줄게요!",
             },
             new()
             {
@@ -170,6 +200,13 @@ namespace Demo.Editor
                     "Esc를 누르면 소리 크기도 바꿀 수 있어. 내 추천은 음악 조금 크게.",
                     "급할 거 없어. 천천히 걸어 다녀야 마을이 잘 들려.",
                 },
+                Rain = new[]
+                {
+                    "들려? 빗소리. 지붕마다 소리가 달라. 오늘은 헤드폰 벗었어.",
+                    "비 오는 날 벤치는 좀 축축하지만… 이 소리 때문에 못 일어나겠어.",
+                },
+                Storm = new[] { "천둥 소리, 저음이 장난 아니야. 녹음해 두고 싶다." },
+                Snow = new[] { "눈 오는 날은 조용해. 소리가 눈에 다 먹히거든. 이것도 좋아." },
             },
             new()
             {
@@ -200,6 +237,17 @@ namespace Demo.Editor
                     "비 오는 날엔 웅덩이 밟는 게 제일 재밌어!",
                     "준 오빠 헤드폰 몰래 써 봤는데 아무 소리도 안 났어. 이상해.",
                     "술래잡기 하자! …아, 지금은 바쁘구나. 다음에!",
+                },
+                Rain = new[]
+                {
+                    "비다 비! 웅덩이 첨벙첨벙 하러 가자!",
+                    "엄마가 비 오면 들어오랬는데… 조금만 더 놀래!",
+                },
+                Storm = new[] { "천둥 무서워… 아, 아니야! 안 무서워! 하나도!" },
+                Snow = new[]
+                {
+                    "눈이다! 눈사람 만들자, 눈사람! 코는 당근으로!",
+                    "혀 내밀면 눈 받아먹을 수 있어. 해 봐, 해 봐!",
                 },
                 WanderHalf = new Vector2(9f, 1.5f),
             },
@@ -286,6 +334,7 @@ namespace Demo.Editor
             go.AddComponent<NpcOutfit>().Configure(settings, visual.GetComponentInChildren<DressController>(), OutfitJson(v.Outfit));
             var talker = go.AddComponent<NpcTalker>();
             talker.Configure(v.Name, dialogue, v.Greeting, v.Chatter);
+            talker.ConfigureExtras(v.Rain ?? new string[0], v.Storm ?? new string[0], v.Snow ?? new string[0], v.WardrobeOffer ?? "");
 
             if (v.WanderHalf != Vector2.zero)
             {

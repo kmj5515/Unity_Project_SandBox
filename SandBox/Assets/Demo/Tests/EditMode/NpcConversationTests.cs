@@ -1,5 +1,6 @@
 using Demo.Pasture;
 using NUnit.Framework;
+using Weather;
 
 namespace Demo.Tests
 {
@@ -58,6 +59,60 @@ namespace Demo.Tests
             c.Begin(); c.Advance();
             Assert.IsTrue(c.Begin());
             Assert.AreEqual("안녕", c.Current);
+        }
+
+        [Test]
+        public void Lead_GoesBeforeGreeting_ThenReplacesChatter()
+        {
+            var c = new NpcConversation(new[] { "안녕" }, new[] { "잡담" });
+            Assert.IsTrue(c.Begin("비 오네", null));
+            Assert.AreEqual("비 오네", c.Current);
+            Assert.IsTrue(c.Advance());
+            Assert.AreEqual("안녕", c.Current);
+            Assert.IsFalse(c.Advance());
+
+            Assert.IsTrue(c.Begin("또 비", null));
+            Assert.AreEqual(1, c.PageCount);
+            Assert.AreEqual("또 비", c.Current);
+        }
+
+        [Test]
+        public void Tail_IsAlwaysLastPage()
+        {
+            var c = new NpcConversation(new[] { "안녕", "반가워" }, new[] { "잡담" });
+            c.Begin(null, "옷 볼래?");
+            Assert.AreEqual(3, c.PageCount);
+            c.Advance(); c.Advance();
+            Assert.IsTrue(c.IsLastPage);
+            Assert.AreEqual("옷 볼래?", c.Current);
+            c.End();
+
+            c.Begin("비 오네", "옷 볼래?");
+            Assert.AreEqual(2, c.PageCount);
+        }
+
+        [Test]
+        public void WeatherLine_OncePerWeatherChange()
+        {
+            var rng = new System.Random(1);
+            string[] rain = { "비" }, storm = { }, snow = { "눈" };
+            var said = WeatherKind.Clear;
+
+            Assert.IsNull(NpcTalker.PickWeatherLine(WeatherKind.Clear, ref said, rain, storm, snow, rng));
+            Assert.AreEqual("비", NpcTalker.PickWeatherLine(WeatherKind.Rain, ref said, rain, storm, snow, rng));
+            Assert.IsNull(NpcTalker.PickWeatherLine(WeatherKind.Rain, ref said, rain, storm, snow, rng), "같은 비에 두 번 말하지 않는다");
+            Assert.AreEqual("비", NpcTalker.PickWeatherLine(WeatherKind.Storm, ref said, rain, storm, snow, rng), "폭풍 대사가 없으면 비 대사");
+            Assert.AreEqual("눈", NpcTalker.PickWeatherLine(WeatherKind.Snow, ref said, rain, storm, snow, rng));
+            Assert.IsNull(NpcTalker.PickWeatherLine(WeatherKind.Clear, ref said, rain, storm, snow, rng));
+            Assert.AreEqual("눈", NpcTalker.PickWeatherLine(WeatherKind.Snow, ref said, rain, storm, snow, rng), "맑았다가 다시 오면 또 말한다");
+        }
+
+        [Test]
+        public void WeatherLine_NoLines_SaysNothingAndKeepsWaiting()
+        {
+            var said = WeatherKind.Clear;
+            Assert.IsNull(NpcTalker.PickWeatherLine(WeatherKind.Snow, ref said, new string[0], new string[0], new string[0], new System.Random(1)));
+            Assert.AreEqual(WeatherKind.Clear, said);
         }
 
         [TestCase("뭉게", "와")]

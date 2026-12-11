@@ -1,5 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
+using AvatarDress.UI;
 using UnityEngine;
+using Weather;
 
 namespace Demo.Pasture
 {
@@ -7,6 +10,8 @@ namespace Demo.Pasture
     /// 말을 걸 수 있는 NPC. 플레이어가 radius 안에 들어오면 문과 같은 안내("[E] 뭉게와 이야기하기")가 뜨고,
     /// E를 누르면 <see cref="NpcDialogueView"/>에 대사를 띄운다. 이야기하는 동안은 말 건 사람 쪽으로 돌아본다.
     /// 안내·키 처리는 플레이어의 <see cref="DoorInteractor"/>가 문과 함께 맡는다(같은 E, 같은 안내).
+    /// 비·폭풍·눈이면 날씨 대사 한 줄을 먼저 한다(날씨가 바뀐 뒤 처음 말 걸 때 한 번).
+    /// 옷장 권유(wardrobeOffer)가 있으면 늘 마지막 줄로 붙이고, 그 줄에서 넘기면 꾸미기 화면을 연다.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class NpcTalker : MonoBehaviour
@@ -32,6 +37,22 @@ namespace Demo.Pasture
             "비 오는 날엔 털이 무거워져서 다들 꼼짝도 안 해.",
             "마을 큰길을 따라 쭉 오면 바로 여기야. 또 놀러 와!",
         };
+        [Header("날씨 대사(비우면 날씨 이야기를 안 한다. 폭풍이 비어 있으면 비 대사). 기본값은 뭉게 것")]
+        [SerializeField, TextArea] private string[] rainLines =
+        {
+            "비가 오네. 양들 털이 젖으면 무거워서 다들 꼼짝을 안 해.",
+            "우비 입고 나왔어? 목장 흙길은 비 오면 미끄러우니까 조심해.",
+        };
+        [SerializeField, TextArea] private string[] stormLines =
+        {
+            "천둥 치면 양들이 한데 모여서 덜덜 떨어. 나도 사실 좀 무서워.",
+        };
+        [SerializeField, TextArea] private string[] snowLines =
+        {
+            "눈이다! 양들은 털옷이 있어서 끄떡없어. 나도 스웨터 있고!",
+        };
+        [Tooltip("비우지 않으면 대화 마지막 줄로 붙이고, 그 줄을 넘기면 꾸미기 화면(옷장)을 연다.")]
+        [SerializeField, TextArea] private string wardrobeOffer = "";
         [Tooltip("말 걸 때 돌아보는 속도(도/초)")]
         [SerializeField] private float turnSpeed = 360f;
         [Tooltip("대화가 끝나면 처음 보던 방향으로 돌아간다. 돌아다니는 NPC는 끈다(방향은 VillagerWander가 정한다).")]
@@ -43,11 +64,17 @@ namespace Demo.Pasture
         private float homeYaw;
         private bool talking;
         private int closedFrame = -1;
+        private WeatherKind lastWeatherSaid = WeatherKind.Clear;
+        private bool offeredWardrobe;
+        private static WeatherDirector weather;
 
         public string DisplayName => displayName;
         public float Radius => radius;
         public bool IsTalking => talking;
         public string Prompt => $"{displayName}{Josa.WaGwa(displayName)} 이야기하기";
+
+        /// <summary>마지막 줄 안내 문구("닫기" 또는 "옷장 열기").</summary>
+        public string LastPageAction => string.IsNullOrEmpty(wardrobeOffer) ? "닫기" : "옷장 열기";
 
         public void Configure(string newName, NpcDialogueView view)
         {
@@ -61,6 +88,48 @@ namespace Demo.Pasture
             Configure(newName, view);
             if (newGreeting != null && newGreeting.Length > 0) greeting = newGreeting;
             if (newChatter != null && newChatter.Length > 0) chatter = newChatter;
+        }
+
+        /// <summary>날씨 대사·옷장 권유를 바꾼다(배치 도구용). null은 그대로 둔다.</summary>
+        public void ConfigureExtras(string[] rain, string[] storm, string[] snow, string offer)
+        {
+            if (rain != null) rainLines = rain;
+            if (storm != null) stormLines = storm;
+            if (snow != null) snowLines = snow;
+            if (offer != null) wardrobeOffer = offer;
+        }
+
+        /// <summary>
+        /// 지금 날씨에 맞는 앞말. 맑음이거나, 이 날씨 이야기를 이미 했거나, 대사가 없으면 null.
+        /// said는 마지막으로 이야기한 날씨(맑음이면 다음 궂은 날씨에 다시 말한다).
+        /// </summary>
+        public static string PickWeatherLine(WeatherKind now, ref WeatherKind said,
+            string[] rain, string[] storm, string[] snow, System.Random rng)
+        {
+            if (now == WeatherKind.Clear)
+            {
+                said = WeatherKind.Clear;
+                return null;
+            }
+            if (now == said) return null;
+            var lines = now switch
+            {
+                WeatherKind.Snow => snow,
+                WeatherKind.Storm => storm != null && storm.Length > 0 ? storm : rain,
+                _ => rain,
+            };
+            if (lines == null || lines.Length == 0) return null;
+            said = now;
+            return lines[rng.Next(lines.Length)];
+        }
+
+        private static readonly System.Random weatherRng = new();
+
+        private string WeatherLead()
+        {
+            if (weather == null) weather = FindAnyObjectByType<WeatherDirector>();
+            if (weather == null || weather.State == null) return null;
+            return PickWeatherLine(weather.State.Weather, ref lastWeatherSaid, rainLines, stormLines, snowLines, weatherRng);
         }
 
         private void Awake()
@@ -110,17 +179,32 @@ namespace Demo.Pasture
             }
             listener = who;
             talking = true;
-            if (dialogue.Show(this, conversation)) return true;
+            var saidBefore = lastWeatherSaid;
+            string lead = WeatherLead();
+            offeredWardrobe = !string.IsNullOrEmpty(wardrobeOffer);
+            if (dialogue.Show(this, conversation, lead, wardrobeOffer)) return true;
+            lastWeatherSaid = saidBefore; // 못 열었으면 날씨 이야기는 다음에
             talking = false;
             listener = null;
             return false;
         }
 
-        internal void OnDialogueClosed()
+        /// <param name="finished">마지막 줄을 넘겨 닫혔는지(Esc·강제로 닫으면 false).</param>
+        internal void OnDialogueClosed(bool finished = false)
         {
             talking = false;
             listener = null;
             closedFrame = Time.frameCount;
+            if (finished && offeredWardrobe && isActiveAndEnabled) StartCoroutine(OpenWardrobeNextFrame());
+            offeredWardrobe = false;
+        }
+
+        // 대화창이 UI 스택에서 빠진 다음 프레임에 연다(그 프레임엔 아직 입력이 막혀 있다).
+        private IEnumerator OpenWardrobeNextFrame()
+        {
+            yield return null;
+            var screen = FindAnyObjectByType<DressCustomizeScreen>();
+            if (screen != null && !screen.IsOpen) screen.Open();
         }
 
         /// <summary>대화가 끝나면 처음 방향으로 돌아갈지. 끄면 대화 중에만 돌아본다.</summary>
@@ -145,7 +229,11 @@ namespace Demo.Pasture
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => active.Clear();
+        private static void ResetStatics()
+        {
+            active.Clear();
+            weather = null;
+        }
     }
 
     /// <summary>한국어 조사.</summary>
