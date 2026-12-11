@@ -9,6 +9,7 @@ namespace Demo
 {
     /// <summary>
     /// 씬 전환 페이드. 검게 덮고(아래쪽에 얇은 진행 바) → 씬을 불러오고 → 새 씬의 준비(<see cref="LoadingGate"/>)가 끝나면 걷어 낸다.
+    /// 씬을 바꿀 때는 마을 그림 한 장(<see cref="LoadingArt"/>)을 깔고 아래쪽을 어둡게 덮는다. 짧은 CoverAsync는 검은 화면만.
     /// 씬을 바꾸지 않고 덮었다 걷기만 하는 <see cref="CoverAsync"/>(집 문 드나들기 등)도 같은 오버레이를 쓴다.
     /// 시간은 실제 시간(unscaled)이라 일시정지 중에도 돈다. 오버레이는 씬을 넘어 살아 있는 Canvas 하나다.
     /// 전환 중에는 IsBusy가 true이고 다른 전환 요청은 무시한다.
@@ -24,6 +25,9 @@ namespace Demo
 
         private CanvasGroup group;
         private RectTransform bar;
+        private RawImage art;
+        private AspectRatioFitter artFit;
+        private GameObject artShade;
         private bool busy;
 
         public static bool IsBusy => instance != null && instance.busy;
@@ -75,6 +79,7 @@ namespace Demo
             {
                 group.blocksRaycasts = true;
                 SetProgress(0f);
+                ShowArt(LoadingArt.Next());
                 await FadeAsync(0f, 1f, fade, null, token);
 
                 Invoke(beforeLoad);
@@ -127,6 +132,7 @@ namespace Demo
             {
                 group.blocksRaycasts = true;
                 bar.gameObject.SetActive(false);
+                ShowArt(null);
                 await FadeAsync(0f, 1f, fade, fadingOut, token);
 
                 Invoke(whileCovered);
@@ -183,6 +189,16 @@ namespace Demo
             progress?.Invoke(1f);
         }
 
+        private void ShowArt(Texture2D texture)
+        {
+            if (art == null) return;
+            bool on = texture != null;
+            art.texture = texture;
+            art.gameObject.SetActive(on);
+            artShade.SetActive(on);
+            if (on) artFit.aspectRatio = (float)texture.width / Mathf.Max(1, texture.height);
+        }
+
         private void SetProgress(float value)
         {
             if (bar != null) bar.anchorMax = new Vector2(Mathf.Clamp01(value), bar.anchorMax.y);
@@ -201,9 +217,43 @@ namespace Demo
             var cover = Child("Cover", Vector2.zero, Vector2.one);
             cover.gameObject.AddComponent<Image>().color = new Color32(8, 9, 13, 255);
 
+            // 화면을 꽉 채우는 그림(비율 유지, 넘치는 쪽은 잘린다)
+            var artRect = Child("Art", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+            art = artRect.gameObject.AddComponent<RawImage>();
+            art.raycastTarget = false;
+            artFit = artRect.gameObject.AddComponent<AspectRatioFitter>();
+            artFit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            artFit.aspectRatio = 16f / 9f;
+
+            // 아래쪽 40%를 어둡게(진행 바가 잘 보이게)
+            var shade = Child("Shade", Vector2.zero, new Vector2(1f, 0.4f));
+            var shadeImage = shade.gameObject.AddComponent<RawImage>();
+            shadeImage.texture = BottomShade();
+            shadeImage.raycastTarget = false;
+            artShade = shade.gameObject;
+            ShowArt(null);
+
             bar = Child("Progress", new Vector2(0f, 0f), new Vector2(0f, 0f));
             bar.offsetMax = new Vector2(0f, 4f); // 높이 4px
             bar.gameObject.AddComponent<Image>().color = new Color32(110, 190, 255, 200);
+        }
+
+        // 아래(불투명 0.75)에서 위(투명)로 옅어지는 세로 그라데이션
+        private static Texture2D BottomShade()
+        {
+            const int h = 64;
+            var tex = new Texture2D(1, h, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.DontSave,
+            };
+            for (int y = 0; y < h; y++)
+            {
+                float t = 1f - y / (h - 1f);
+                tex.SetPixel(0, y, new Color(0.03f, 0.035f, 0.05f, 0.75f * t * t));
+            }
+            tex.Apply(false, true);
+            return tex;
         }
 
         private RectTransform Child(string name, Vector2 anchorMin, Vector2 anchorMax)
