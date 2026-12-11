@@ -68,6 +68,15 @@ namespace Demo
             }
         }
 
+        /// <summary>
+        /// 모습이 정해졌을 때(처음 다 입었을 때, 꾸미기 화면에서 완료했을 때). 같이 하기에서 다른 사람에게 모습을 알리는 데 쓴다.
+        /// 지금 모습은 <see cref="CurrentPresetJson"/>으로 읽는다.
+        /// </summary>
+        public event System.Action OutfitChanged;
+
+        /// <summary>처음 옷 입히기가 끝났는지.</summary>
+        public bool IsDressed => dressed;
+
         private bool dressed;
         private string startedFromJson;
 
@@ -149,6 +158,7 @@ namespace Demo
                 LoadingGate.Release(this); // 실패하거나 취소돼도 화면은 걷는다
             }
             dressed = true;
+            OutfitChanged?.Invoke();
 
             // 다 입은 뒤에 대상을 정해야 '돌아가기'가 되돌릴 기준 모습이 완성된 상태로 잡힌다.
             // 그 전까지는 버튼도 숨어 있고 단축키도 무시된다.
@@ -175,10 +185,11 @@ namespace Demo
             if (screenReady && !GameplayInput.IsBlocked(uiRouter)) customizeScreen.Open(); // 이미 열려 있으면 입력 모드가 Menu라 여기 오지 않는다
         }
 
-        private static void OnFinished(DressPreset preset)
+        private void OnFinished(DressPreset preset)
         {
             if (DressPresetFile.TrySave(DressDemo.PresetPath, preset))
                 Debug.Log($"[PlayerOutfit] 모습 저장 → {DressDemo.PresetPath}");
+            OutfitChanged?.Invoke();
         }
     }
 }

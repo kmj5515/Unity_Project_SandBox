@@ -9,9 +9,14 @@ namespace Weather.UI
     /// 관리자 화면의 UI Toolkit 부분. WeatherAdminScreen.uxml 트리를 받아 카드·막대를 채우고,
     /// 누르면 WeatherSystem을 바꾸고, Refresh 때 지금 값과 Wwise로 보낸 값을 그린다.
     /// MonoBehaviour와 떨어져 있어 테스트에서 UXML만 불러 바로 확인할 수 있다.
+    /// 묶인 날씨가 따라가기(<see cref="WeatherSystem.IsFollower"/>, 같이 하기의 참가자)면 읽기 전용이다:
+    /// 계절·날씨·시간·속도·번개 조작을 끄고 안내 문구를 띄운다(값 보기와 사운드 존 표시는 그대로).
     /// </summary>
     public sealed class WeatherAdminView
     {
+        /// <summary>읽기 전용일 때 띄우는 안내.</summary>
+        public const string ReadOnlyText = "날씨는 방을 연 사람만 바꿀 수 있습니다";
+
         public static readonly string[] SpeedLabels = { "정지", "1분/초", "10분/초", "1시간/초" };
         public static readonly float[] SpeedValues = { 0f, 1f / 60f, 10f / 60f, 1f };
 
@@ -40,8 +45,11 @@ namespace Weather.UI
         private readonly Label seasonChip;
         private readonly Label weatherChip;
         private readonly Button zonesButton;
+        private readonly Button lightningButton;
+        private readonly Label readOnlyNote;
 
         private WeatherSystem state;
+        private bool readOnly;
         private bool open;
         private float now;
         private LightningStrike? lastStrike;
@@ -72,7 +80,8 @@ namespace Weather.UI
 
             openButton.clicked += () => SetOpen(true);
             Q<Button>("close-button").clicked += () => SetOpen(false);
-            Q<Button>("lightning-button").clicked += Strike;
+            lightningButton = Q<Button>("lightning-button");
+            lightningButton.clicked += Strike;
             zonesButton = Q<Button>("zones-button");
             zonesButton.clicked += ToggleZones;
 
@@ -98,7 +107,7 @@ namespace Weather.UI
             }
 
             timeBar = new SkyTimeBar { name = "time-bar" };
-            timeBar.HoursChanged += h => state?.SetTimeOfDay(h);
+            timeBar.HoursChanged += SetTime;
             Q<VisualElement>("time-bar-host").Add(timeBar);
 
             var speedHost = Q<VisualElement>("speed-buttons");
@@ -123,13 +132,43 @@ namespace Weather.UI
             seasonChip = Chip(soundStates);
             weatherChip = Chip(soundStates);
 
+            // 읽기 전용 안내(UXML에 두지 않고 여기서 만든다). 본문 맨 위.
+            readOnlyNote = new Label(ReadOnlyText) { name = "readonly-note" };
+            readOnlyNote.AddToClassList("wa-status");
+            readOnlyNote.AddToClassList("wa-warn");
+            readOnlyNote.style.display = DisplayStyle.None;
+            (root.Q("body") ?? panel).Insert(0, readOnlyNote);
+
             SetOpen(false);
         }
 
         public bool IsOpen => open;
         public VisualElement Root => root;
 
-        public void Bind(WeatherSystem system) => state = system;
+        /// <summary>묶인 날씨가 따라가기라 조작할 수 없는지.</summary>
+        public bool IsReadOnly => readOnly;
+
+        public void Bind(WeatherSystem system)
+        {
+            state = system;
+            UpdateReadOnly();
+        }
+
+        // 따라가기 여부가 바뀔 때만 버튼을 켜고 끈다(매 프레임 불려도 할당 없음).
+        private void UpdateReadOnly()
+        {
+            bool value = state != null && state.IsFollower;
+            if (value == readOnly) return;
+            readOnly = value;
+            foreach (var card in seasonCards) card.SetEnabled(!value);
+            foreach (var card in weatherCards) card.SetEnabled(!value);
+            foreach (var button in speedButtons) button.SetEnabled(!value);
+            timeBar.SetEnabled(!value);
+            lightningButton.SetEnabled(!value);
+            readOnlyNote.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private bool Editable => state != null && !state.IsFollower;
 
         public void SetOpen(bool value)
         {
@@ -145,16 +184,33 @@ namespace Weather.UI
 
         // ───────── 조작(버튼이 부르는 것과 같음, 테스트도 이걸 부른다) ─────────
 
-        public void SelectSeason(Season season) => state?.SetSeason(season);
-        public void SelectWeather(WeatherKind weather) => state?.SetWeather(weather);
+        // 읽기 전용이면 아무것도 바꾸지 않는다(버튼이 꺼져 있어도 키·테스트로 불릴 수 있다).
+
+        public void SelectSeason(Season season)
+        {
+            if (Editable) state.SetSeason(season);
+        }
+
+        public void SelectWeather(WeatherKind weather)
+        {
+            if (Editable) state.SetWeather(weather);
+        }
+
+        public void SetTime(float hours)
+        {
+            if (Editable) state.SetTimeOfDay(hours);
+        }
 
         public void SetSpeed(int index)
         {
-            if (state == null || index < 0 || index >= SpeedValues.Length) return;
+            if (!Editable || index < 0 || index >= SpeedValues.Length) return;
             state.HoursPerSecond = SpeedValues[index];
         }
 
-        public void Strike() => state?.StrikeLightning();
+        public void Strike()
+        {
+            if (Editable) state.StrikeLightning();
+        }
 
         /// <summary>게임 화면의 사운드 존 영역 표시를 켜고 끈다(Audio.AudioZoneDebugDraw).</summary>
         public void ToggleZones()
@@ -191,6 +247,7 @@ namespace Weather.UI
         public void Refresh(WeatherAudio audio, float time)
         {
             now = time;
+            UpdateReadOnly();
             if (state == null) return;
 
             for (int i = 0; i < seasonCards.Length; i++) seasonCards[i].EnableInClassList(Selected, i == (int)state.Season);

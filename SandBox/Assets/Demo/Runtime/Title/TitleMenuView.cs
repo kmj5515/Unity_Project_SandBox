@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// Title.uxml 트리를 감싼다. 패널은 넷: 기본(이어하기·새 게임·불러오기·설정·크레딧·종료), 불러오기, 설정(Settings.uxml, SettingsPanel이 연결), 크레딧.
+    /// Title.uxml 트리를 감싼다. 패널은 다섯: 기본(이어하기·새 게임·불러오기·같이 하기·설정·크레딧·종료), 불러오기,
+    /// 같이 하기(방 열기·참가), 설정(Settings.uxml, SettingsPanel이 연결), 크레딧.
     /// 값은 들고 있지 않고 버튼 입력을 이벤트로 내보낸다.
     /// 크레딧 항목(credits-entry)은 패드·키보드로 옮겨 다닐 수 있고, 포커스가 가면 목록이 그 항목까지 스크롤된다.
     /// </summary>
@@ -18,6 +19,7 @@ namespace Demo
             Load,
             Settings,
             Credits,
+            Coop,
         }
 
         public const string CreditsEntryClass = "credits-entry";
@@ -34,6 +36,12 @@ namespace Demo
         private readonly Label continueDetail;
         private readonly Label message;
         private readonly ScrollView creditsScroll;
+        private readonly Button coopButton;
+        private readonly Button hostContinueButton;
+        private readonly Label hostContinueDetail;
+        private readonly TextField coopAddress;
+        private readonly Label coopStatus;
+        private readonly List<Button> coopActions = new();
 
         public event Action ContinueClicked;
         public event Action NewGameClicked;
@@ -42,6 +50,12 @@ namespace Demo
         public event Action CreditsClicked;
         public event Action QuitClicked;
         public event Action BackClicked;
+        public event Action CoopClicked;
+        public event Action HostContinueClicked;
+        public event Action HostNewClicked;
+
+        /// <summary>참가를 눌렀을 때(주소 칸의 글).</summary>
+        public event Action<string> JoinClicked;
 
         public TitleMenuView(VisualElement root)
         {
@@ -50,6 +64,7 @@ namespace Demo
             panels[Panel.Load] = root.Q("load-panel");
             panels[Panel.Settings] = root.Q("settings-panel");
             panels[Panel.Credits] = root.Q("credits-panel");
+            panels[Panel.Coop] = root.Q("coop-panel");
 
             continueButton = root.Q<Button>("continue-button");
             newButton = root.Q<Button>("new-button");
@@ -66,6 +81,30 @@ namespace Demo
             Bind("load-back-button", () => BackClicked?.Invoke());
             Bind("settings-back-button", () => BackClicked?.Invoke());
             Bind("credits-back-button", () => BackClicked?.Invoke());
+            Bind("coop-button", () => CoopClicked?.Invoke());
+            Bind("coop-host-continue", () => HostContinueClicked?.Invoke());
+            Bind("coop-host-new", () => HostNewClicked?.Invoke());
+            Bind("coop-join", () => JoinClicked?.Invoke(CoopAddress));
+            Bind("coop-back-button", () => BackClicked?.Invoke());
+
+            coopButton = root.Q<Button>("coop-button");
+            hostContinueButton = root.Q<Button>("coop-host-continue");
+            hostContinueDetail = root.Q<Label>("coop-host-continue-detail");
+            coopAddress = root.Q<TextField>("coop-address");
+            coopStatus = root.Q<Label>("coop-status");
+            foreach (var name in new[] { "coop-host-continue", "coop-host-new", "coop-join" })
+            {
+                var button = root.Q<Button>(name);
+                if (button != null) coopActions.Add(button);
+            }
+            // 주소 칸에서 Enter = 참가
+            coopAddress?.RegisterCallback<KeyDownEvent>(e =>
+            {
+                if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
+                if (CoopBusy) return;
+                JoinClicked?.Invoke(CoopAddress);
+                e.StopPropagation();
+            }, TrickleDown.TrickleDown);
 
             var slots = root.Q("load-slots");
             if (slots != null) Slots = new SaveSlotListView(slots, SaveSlotListView.Mode.Load);
@@ -86,6 +125,16 @@ namespace Demo
 
         public bool HasContinue => continueButton != null && continueButton.style.display != DisplayStyle.None;
 
+        /// <summary>같이 하기 주소 칸의 글(앞뒤 공백 제외).</summary>
+        public string CoopAddress
+        {
+            get => coopAddress?.value?.Trim() ?? "";
+            set { if (coopAddress != null) coopAddress.value = value ?? ""; }
+        }
+
+        /// <summary>방을 열거나 들어가는 중(버튼을 막아 둔다).</summary>
+        public bool CoopBusy { get; private set; }
+
         /// <summary>크레딧 목록. UXML에 credits-scroll이 없으면 null.</summary>
         public ScrollView CreditsScroll => creditsScroll;
 
@@ -97,8 +146,9 @@ namespace Demo
                 pair.Value?.EnableInClassList(HiddenClass, pair.Key != panel);
             SetMessage(null);
             if (panel != Panel.Main) return;
-            // 크레딧에서 돌아오면 크레딧 버튼에 포커스(패드로 다시 열기 쉽게)
+            // 크레딧·같이 하기에서 돌아오면 그 버튼에 포커스(패드로 다시 열기 쉽게)
             if (previous == Panel.Credits && creditsButton != null) creditsButton.Focus();
+            else if (previous == Panel.Coop && coopButton != null) coopButton.Focus();
             else FocusMain();
         }
 
@@ -118,6 +168,43 @@ namespace Demo
             if (creditsScroll == null) return;
             creditsScroll.scrollOffset = Vector2.zero;
             creditsScroll.Q(className: CreditsEntryClass)?.Focus();
+        }
+
+        /// <summary>같이 하기 화면. hostContinueSummary가 null이면 '이어서 방 열기'를 숨긴다.</summary>
+        public void ShowCoop(string hostContinueSummary)
+        {
+            if (panels[Panel.Coop] == null) return;
+            if (hostContinueButton != null)
+                hostContinueButton.style.display = hostContinueSummary != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (hostContinueDetail != null) hostContinueDetail.text = hostContinueSummary ?? "";
+            SetCoopBusy(false);
+            SetCoopStatus(null);
+            Show(Panel.Coop);
+            if (hostContinueSummary != null) hostContinueButton.Focus();
+            else root.Q<Button>("coop-host-new")?.Focus();
+        }
+
+        /// <summary>같이 하기 메뉴를 보일지(네트워크 구현이 없으면 숨긴다).</summary>
+        public void SetCoopAvailable(bool available)
+        {
+            if (coopButton != null) coopButton.style.display = available ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>같이 하기 화면의 진행·오류 문구. null이면 숨긴다.</summary>
+        public void SetCoopStatus(string text, bool error = false)
+        {
+            if (coopStatus == null) return;
+            coopStatus.text = text ?? "";
+            coopStatus.EnableInClassList("coop-status--error", error);
+            coopStatus.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        /// <summary>여는·들어가는 동안 방 열기·참가 버튼과 주소 칸을 막는다. 돌아가기(취소)는 둔다.</summary>
+        public void SetCoopBusy(bool busy)
+        {
+            CoopBusy = busy;
+            foreach (var button in coopActions) button.SetEnabled(!busy);
+            coopAddress?.SetEnabled(!busy);
         }
 
         /// <summary>이어하기 버튼. summary가 null이면 숨긴다.</summary>

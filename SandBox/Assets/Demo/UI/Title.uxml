@@ -17,6 +17,7 @@
                 </ui:Button>
                 <ui:Button name="new-button" text="새 게임" class="pm-button pm-button--gap" />
                 <ui:Button name="load-button" text="불러오기" class="pm-button pm-button--gap" />
+                <ui:Button name="coop-button" text="같이 하기" class="pm-button pm-button--gap" />
                 <ui:Button name="settings-button" text="설정" class="pm-button pm-button--gap" />
                 <ui:Button name="credits-button" text="크레딧" class="pm-button pm-button--gap" />
                 <ui:Button name="quit-button" text="종료" class="pm-button pm-button--quit pm-button--gap-large" />
@@ -26,6 +27,26 @@
                 <ui:Label text="불러오기" class="pm-title" />
                 <ui:VisualElement name="load-slots" class="slot-list" />
                 <ui:Button name="load-back-button" text="돌아가기" class="pm-button ui-back" />
+                <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
+            </ui:VisualElement>
+
+            <!-- 같이 하기(최대 4명). 방을 연 사람(호스트)의 세계에 들어간다. 주소는 "IP" 또는 "IP:포트"(기본 7777). -->
+            <ui:VisualElement name="coop-panel" class="pm-panel title-panel pm-panel--hidden">
+                <ui:Label text="같이 하기" class="pm-title" />
+                <ui:Label text="방 열기" class="coop-section coop-section--first" />
+                <ui:Button name="coop-host-continue" class="pm-button pm-button--primary title-continue">
+                    <ui:Label text="이어서 방 열기" class="title-continue__name" />
+                    <ui:Label name="coop-host-continue-detail" text="" class="title-continue__detail" />
+                </ui:Button>
+                <ui:Button name="coop-host-new" text="새 게임으로 방 열기" class="pm-button pm-button--gap" />
+                <ui:Label text="참가하기" class="coop-section" />
+                <ui:VisualElement class="coop-join">
+                    <ui:TextField name="coop-address" value="127.0.0.1" max-length="64" class="coop-address" />
+                    <ui:Button name="coop-join" text="참가" class="pm-button coop-join__button" />
+                </ui:VisualElement>
+                <ui:Label text="같은 PC에서 시험할 때는 127.0.0.1 그대로 두면 됩니다." class="coop-note" />
+                <ui:Label name="coop-status" text="" class="coop-status" />
+                <ui:Button name="coop-back-button" text="돌아가기" class="pm-button pm-button--gap-large ui-back" />
                 <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
             </ui:VisualElement>
 

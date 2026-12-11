@@ -153,6 +153,67 @@
     -unity-text-align: middle-center;
 }
 
+/* ── 같이 하기 ── */
+.coop-section {
+    margin: 18px 0 8px 2px;
+    padding: 0;
+    font-size: 15px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: var(--pm-accent);
+}
+.coop-section--first {
+    margin-top: 0;
+}
+.coop-join {
+    flex-direction: row;
+    align-items: stretch;
+}
+.coop-address {
+    flex-grow: 1;
+    margin: 0 8px 0 0;
+}
+.coop-address > .unity-text-field__input,
+.coop-address #unity-text-input {
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 20px;
+    border-width: 1px;
+    border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: var(--pm-surface);
+    color: rgb(240, 242, 248);
+    -unity-text-align: middle-left;
+}
+.coop-address:focus > .unity-text-field__input,
+.coop-address:focus #unity-text-input {
+    border-color: rgba(110, 190, 255, 0.6);
+    background-color: var(--pm-surface-hover);
+}
+.coop-join__button {
+    width: 110px;
+    margin: 0;
+}
+.coop-note {
+    margin: 6px 2px 0 2px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--pm-text-dim);
+    white-space: normal;
+}
+.coop-status {
+    display: none;
+    margin: 12px 2px 0 2px;
+    padding: 0;
+    font-size: 15px;
+    color: var(--pm-accent);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+.coop-status--error {
+    color: var(--pm-warn);
+}
+
 .title-version {
     position: absolute;
     right: 24px;

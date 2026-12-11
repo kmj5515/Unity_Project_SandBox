@@ -18,8 +18,8 @@ namespace Demo.Editor
     {
         public const string ScenePath = "Assets/Scenes/Title.unity";
         private const string UxmlPath = "Assets/Demo/UI/Title.uxml";
-        private const string AudioFolder = "Assets/Demo/Audio";
-        private const string RegistryPath = AudioFolder + "/WwiseBankRegistry.asset";
+        internal const string AudioFolder = "Assets/Demo/Audio";
+        internal const string RegistryPath = AudioFolder + "/WwiseBankRegistry.asset";
 
         [MenuItem("Tools/Demo/타이틀 씬 만들기")]
         private static void BuildFromMenu()

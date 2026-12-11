@@ -12,6 +12,7 @@ namespace Demo
     /// 멈추게 한 쪽(owner)마다 따로 센다. UI가 멈춘 것과 다른 시스템(컷신 등)이 멈춘 것이 겹쳐도
     /// 한쪽이 풀었다고 다른 쪽의 정지까지 풀리지 않는다. 마지막 owner가 풀 때 재개한다.
     /// timeScale은 내가 0으로 만든 경우에만, 그 사이 다른 시스템이 바꾸지 않았을 때만 되돌린다.
+    /// 같이 하기(<see cref="NetSession.IsMultiplayer"/>) 중에는 시간을 멈추지 않는다. IsPaused·Changed는 그대로 온다.
     /// </summary>
     public static class GamePause
     {
@@ -30,7 +31,8 @@ namespace Demo
             if (owner == null) throw new ArgumentNullException(nameof(owner));
             if (!owners.Add(owner) || owners.Count > 1) return;
 
-            if (Time.timeScale > 0f)
+            // 같이 할 때는 다른 사람의 세계가 멈추면 안 되므로 시간은 그대로 두고 내 입력만 막힌다(IsPaused).
+            if (Time.timeScale > 0f && !NetSession.IsMultiplayer)
             {
                 savedTimeScale = Time.timeScale;
                 Time.timeScale = 0f;
