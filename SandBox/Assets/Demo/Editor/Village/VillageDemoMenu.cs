@@ -158,7 +158,7 @@ namespace Demo.Editor
         /// 데모 씬을 연다. 씬 파일이 없으면 안내하고 false.
         /// 다른 씬이 열려 있으면 저장 여부를 묻고, 사용자가 취소하면 false.
         /// </summary>
-        private static bool TryOpenDemoScene(string title, out Scene scene)
+        internal static bool TryOpenDemoScene(string title, out Scene scene)
         {
             scene = default;
             if (!File.Exists(ScenePath))

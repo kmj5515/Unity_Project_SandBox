@@ -189,6 +189,10 @@ Desktop.ini
 /SandBox/[Aa]ssets/Cookii Studio.meta
 /SandBox/[Aa]ssets/OccaSoftware/
 /SandBox/[Aa]ssets/OccaSoftware.meta
+/SandBox/[Aa]ssets/Cozy_Sheep/
+/SandBox/[Aa]ssets/Cozy_Sheep.meta
+/SandBox/[Aa]ssets/UrsaAnimation/
+/SandBox/[Aa]ssets/UrsaAnimation.meta
 # 위 에셋을 참조하는 파생 콘텐츠(프리팹, 아이템 정의, 데모 설정)
 /SandBox/[Aa]ssets/LocalContent/
 /SandBox/[Aa]ssets/LocalContent.meta

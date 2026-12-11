@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Demo.Pasture;
 using UIStack;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,16 +33,20 @@ namespace Demo
         // 씬에 저장된 InputAction 은 바인딩 문제가 생기기 쉬워 코드에서 만든다.
         private InputAction interact;
         private DoorPortal target;
+        private NpcTalker talker;
         private bool traveling;
         private DoorLantern litLantern;
 
-        /// <summary>안내가 떠 있는 동안 true. 같은 E를 쓰는 카메라 회전이 이때 쉰다.</summary>
+        /// <summary>안내(문 또는 NPC)가 떠 있는 동안 true. 같은 E를 쓰는 카메라 회전이 이때 쉰다.</summary>
         public static bool ClaimsInteractKey { get; private set; }
 
         private bool Blocked => traveling || GameplayInput.IsBlocked(uiRouter);
 
         /// <summary>지금 E로 드나들 수 있는 문. 없거나 막혀 있으면 null.</summary>
         public DoorPortal Target => target;
+
+        /// <summary>지금 E로 말을 걸 수 있는 NPC(가까운 문이 없을 때만). 없으면 null.</summary>
+        public NpcTalker Talker => talker;
 
         private void Awake()
         {
@@ -69,8 +74,20 @@ namespace Demo
         {
             UpdateRoom();
 
-            SetTarget(Blocked ? null : DoorPortal.FindNearest(transform.position));
-            if (interact.WasPressedThisFrame()) TryUseDoor();
+            // 문이 먼저다. 문 앞이 아닐 때만 NPC에게 말을 건다.
+            var door = Blocked ? null : DoorPortal.FindNearest(transform.position);
+            var npc = Blocked || door != null ? null : NpcTalker.FindNearest(transform.position);
+            SetTarget(door, npc);
+            if (interact.WasPressedThisFrame() && !TryUseDoor()) TryTalk();
+        }
+
+        /// <summary>안내가 떠 있는 NPC에게 말을 건다. 없거나 막혀 있으면 false.</summary>
+        public bool TryTalk()
+        {
+            if (talker == null || Blocked) return false;
+            var npc = talker;
+            SetTarget(null);
+            return npc.Talk(transform);
         }
 
         /// <summary>안내가 떠 있는 문으로 드나든다. 문이 없거나 막혀 있으면 false.</summary>
@@ -81,13 +98,15 @@ namespace Demo
             return true;
         }
 
-        private void SetTarget(DoorPortal door)
+        private void SetTarget(DoorPortal door, NpcTalker npc = null)
         {
             target = door;
-            ClaimsInteractKey = door != null;
+            talker = door != null ? null : npc;
+            ClaimsInteractKey = door != null || talker != null;
             SetLantern(door != null ? door.Lantern : null);
             if (prompt == null) return;
             if (door != null) prompt.Show(door.Prompt);
+            else if (talker != null) prompt.Show(talker.Prompt);
             else prompt.Hide();
         }
 
