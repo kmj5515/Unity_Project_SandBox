@@ -12,6 +12,8 @@ namespace Demo.Pasture
     /// 안내·키 처리는 플레이어의 <see cref="DoorInteractor"/>가 문과 함께 맡는다(같은 E, 같은 안내).
     /// 비·폭풍·눈이면 날씨 대사 한 줄을 먼저 한다(날씨가 바뀐 뒤 처음 말 걸 때 한 번).
     /// 옷장 권유(wardrobeOffer)가 있으면 늘 마지막 줄로 붙이고, 그 줄에서 넘기면 꾸미기 화면을 연다.
+    /// 같이 하기: 다른 사람이 이 NPC와 이야기 중이면(<see cref="SetRemoteListener"/>) 내 화면에서도 그 사람을 돌아보고 바쁨(IsBusy)이 된다.
+    /// 대사는 사람마다 따로 본다(여럿이 동시에 같은 NPC와 이야기할 수 있다).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class NpcTalker : MonoBehaviour
@@ -67,10 +69,46 @@ namespace Demo.Pasture
         private WeatherKind lastWeatherSaid = WeatherKind.Clear;
         private bool offeredWardrobe;
         private static WeatherDirector weather;
+        private readonly Dictionary<object, Transform> remoteListeners = new();
+
+        /// <summary>이 PC의 플레이어가 지금 이야기 중인 NPC(없으면 null).</summary>
+        public static NpcTalker LocalTalking { get; private set; }
+
+        /// <summary>LocalTalking이 바뀔 때.</summary>
+        public static event System.Action LocalTalkingChanged;
 
         public string DisplayName => displayName;
         public float Radius => radius;
+        /// <summary>이 PC의 플레이어와 이야기 중.</summary>
         public bool IsTalking => talking;
+
+        /// <summary>누구든(나 또는 같이 하는 다른 사람) 이야기 중.</summary>
+        public bool IsBusy => talking || remoteListeners.Count > 0;
+
+        /// <summary>모든 PC에서 같은 순서인 NPC 목록 안 번호(같이 하기에서 "어느 NPC"를 주고받을 때). 없으면 -1.</summary>
+        public static int IndexOf(NpcTalker npc) => npc == null ? -1 : Ordered().IndexOf(npc);
+
+        public static NpcTalker ByIndex(int index)
+        {
+            var list = Ordered();
+            return index >= 0 && index < list.Count ? list[index] : null;
+        }
+
+        private static List<NpcTalker> Ordered()
+        {
+            var list = new List<NpcTalker>(active);
+            list.RemoveAll(t => t == null);
+            list.Sort((a, b) => string.CompareOrdinal(AmbientSync.StableKey(a.transform), AmbientSync.StableKey(b.transform)));
+            return list;
+        }
+
+        /// <summary>같이 하는 다른 사람(key)이 이 NPC와 이야기를 시작(who) 또는 끝냄(who = null).</summary>
+        public void SetRemoteListener(object key, Transform who)
+        {
+            if (key == null) return;
+            if (who != null) remoteListeners[key] = who;
+            else remoteListeners.Remove(key);
+        }
         public string Prompt => $"{displayName}{Josa.WaGwa(displayName)} 이야기하기";
 
         /// <summary>마지막 줄 안내 문구("닫기" 또는 "옷장 열기").</summary>
@@ -182,7 +220,11 @@ namespace Demo.Pasture
             var saidBefore = lastWeatherSaid;
             string lead = WeatherLead();
             offeredWardrobe = !string.IsNullOrEmpty(wardrobeOffer);
-            if (dialogue.Show(this, conversation, lead, wardrobeOffer)) return true;
+            if (dialogue.Show(this, conversation, lead, wardrobeOffer))
+            {
+                SetLocalTalking(this);
+                return true;
+            }
             lastWeatherSaid = saidBefore; // 못 열었으면 날씨 이야기는 다음에
             talking = false;
             listener = null;
@@ -195,8 +237,16 @@ namespace Demo.Pasture
             talking = false;
             listener = null;
             closedFrame = Time.frameCount;
+            if (LocalTalking == this) SetLocalTalking(null);
             if (finished && offeredWardrobe && isActiveAndEnabled) StartCoroutine(OpenWardrobeNextFrame());
             offeredWardrobe = false;
+        }
+
+        private static void SetLocalTalking(NpcTalker npc)
+        {
+            if (LocalTalking == npc) return;
+            LocalTalking = npc;
+            LocalTalkingChanged?.Invoke();
         }
 
         // 대화창이 UI 스택에서 빠진 다음 프레임에 연다(그 프레임엔 아직 입력이 막혀 있다).
@@ -216,11 +266,16 @@ namespace Demo.Pasture
 
         private void Update()
         {
-            if (!talking && !returnToHomeYaw) return;
+            // 돌아다니는 NPC를 참가자 화면에서 볼 때 방향은 호스트가 정한다(VillagerWander가 따라간다). 내가 말 거는 중만 예외.
+            bool followsHost = AmbientSync.IsFollower && TryGetComponent<VillagerWander>(out _);
+            if (followsHost && !talking) return;
+
+            var face = talking ? listener : NearestRemoteListener();
+            if (face == null && !returnToHomeYaw) return;
             float want = homeYaw;
-            if (talking && listener != null)
+            if (face != null)
             {
-                var d = listener.position - transform.position;
+                var d = face.position - transform.position;
                 d.y = 0f;
                 if (d.sqrMagnitude > 0.01f) want = Quaternion.LookRotation(d).eulerAngles.y;
             }
@@ -228,11 +283,37 @@ namespace Demo.Pasture
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
 
+        private Transform NearestRemoteListener()
+        {
+            if (remoteListeners.Count == 0) return null;
+            Transform best = null;
+            float bestSq = float.PositiveInfinity;
+            List<object> gone = null;
+            foreach (var pair in remoteListeners)
+            {
+                if (pair.Value == null)
+                {
+                    (gone ??= new List<object>()).Add(pair.Key);
+                    continue;
+                }
+                float sq = (pair.Value.position - transform.position).sqrMagnitude;
+                if (sq < bestSq)
+                {
+                    bestSq = sq;
+                    best = pair.Value;
+                }
+            }
+            if (gone != null) foreach (var k in gone) remoteListeners.Remove(k);
+            return best;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             active.Clear();
             weather = null;
+            LocalTalking = null;
+            LocalTalkingChanged = null;
         }
     }
 

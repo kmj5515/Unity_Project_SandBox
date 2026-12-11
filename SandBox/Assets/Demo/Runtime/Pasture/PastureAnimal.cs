@@ -6,9 +6,9 @@ namespace Demo.Pasture
     /// <summary>
     /// 목장 안 양·염소. 쉬기(서 있기/풀 뜯기) ↔ 걷기를 되풀이하고, 플레이어가 다가오면 반대쪽으로 비켜 간다.
     /// 애니메이터 상태 이름: Idle, Graze, Walk, Trot (에디터 메뉴가 만드는 컨트롤러 기준). 없는 상태는 건너뛴다.
-    /// 움직임은 각자 화면에서 따로 돈다(멀티에서 맞추지 않는다).
+    /// 같이 하기: 호스트가 움직이고(누구든 다가오면 비켜 간다) 참가자는 받은 상태를 따라간다(<see cref="AmbientSync"/>).
     /// </summary>
-    public sealed class PastureAnimal : MonoBehaviour
+    public sealed class PastureAnimal : MonoBehaviour, IAmbientActor
     {
         public static readonly int IdleState = Animator.StringToHash("Idle");
         public static readonly int GrazeState = Animator.StringToHash("Graze");
@@ -25,8 +25,8 @@ namespace Demo.Pasture
         private float restLeft;
         private Vector2 target;
         private int playingState;
-        private Transform player;
-        private float nextPlayerLookup;
+        private AmbientState remote;
+        private bool hasRemote;
 
         private static readonly List<Vector2> others = new();
 
@@ -51,17 +51,62 @@ namespace Demo.Pasture
             StartRest(PastureWander.NextRest(rng));
             restLeft *= (float)rng.NextDouble();
             playingState = 0;
+            hasRemote = false;
+            AmbientSync.Register(this);
         }
 
-        private void OnDisable() => area?.Unregister(this);
+        private void OnDisable()
+        {
+            area?.Unregister(this);
+            AmbientSync.Unregister(this);
+        }
+
+        public AmbientState Capture() => new()
+        {
+            Position = transform.position,
+            Yaw = transform.eulerAngles.y,
+            Anim = (byte)activity,
+        };
+
+        public void Follow(in AmbientState state)
+        {
+            if (!hasRemote || (state.Position - transform.position).sqrMagnitude > AmbientSync.SnapDistance * AmbientSync.SnapDistance)
+                transform.SetPositionAndRotation(state.Position, Quaternion.Euler(0f, state.Yaw, 0f));
+            remote = state;
+            hasRemote = true;
+        }
+
+        // 참가자: 받은 자리·방향으로 다가가고, 받은 활동의 동작을 튼다.
+        private void FollowRemote(float dt)
+        {
+            if (!hasRemote) return;
+            float k = AmbientSync.FollowFactor(dt);
+            transform.SetPositionAndRotation(
+                Vector3.Lerp(transform.position, remote.Position, k),
+                Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, remote.Yaw, 0f), k));
+            var a = remote.Anim <= (byte)PastureActivity.Flee ? (PastureActivity)remote.Anim : PastureActivity.Idle;
+            activity = a;
+            Play(a switch
+            {
+                PastureActivity.Graze => GrazeState,
+                PastureActivity.Walk => WalkState,
+                PastureActivity.Flee => TrotState,
+                _ => IdleState,
+            });
+        }
 
         private void Update()
         {
             if (area == null) return;
             float dt = Time.deltaTime;
+            if (AmbientSync.IsFollower)
+            {
+                FollowRemote(dt);
+                return;
+            }
             var here = area.ToLocal(transform.position);
 
-            if (TryGetPlayer(out var playerWorld))
+            if (PlayerPresence.TryNearest(transform.position, out var playerWorld))
             {
                 var p = area.ToLocal(playerWorld);
                 if (PastureWander.ShouldFlee(here, p) && activity != PastureActivity.Flee)
@@ -140,16 +185,5 @@ namespace Demo.Pasture
             return others;
         }
 
-        private bool TryGetPlayer(out Vector3 position)
-        {
-            if (player == null && Time.time >= nextPlayerLookup)
-            {
-                nextPlayerLookup = Time.time + 1f;
-                var mover = FindAnyObjectByType<PlayerMover>();
-                if (mover != null) player = mover.transform;
-            }
-            position = player != null ? player.position : default;
-            return player != null;
-        }
     }
 }

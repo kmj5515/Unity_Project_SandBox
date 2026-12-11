@@ -55,6 +55,8 @@ namespace Demo.Net.Tests
             var coop = AssetDatabase.LoadAssetAtPath<GameObject>(CoopPrefabBuilder.NetworkPath).GetComponent<CoopNetwork>();
             Assert.IsNotNull(coop.WorldPrefab.GetComponent<NetWeather>(),
                 "NetWorld 프리팹에 NetWeather가 없다 → Tools/Demo/같이 하기 프리팹 만들기 를 다시 실행");
+            Assert.IsNotNull(coop.WorldPrefab.GetComponent<NetAmbient>(),
+                "NetWorld 프리팹에 NetAmbient가 없다 → Tools/Demo/같이 하기 프리팹 만들기 를 다시 실행");
         }
     }
 }

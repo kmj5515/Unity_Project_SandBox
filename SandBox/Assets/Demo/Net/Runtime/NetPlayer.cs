@@ -36,6 +36,11 @@ namespace Demo.Net
         private readonly NetworkVariable<FixedString4096Bytes> outfit = new(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
+        // 지금 이야기 중인 NPC 번호(NpcTalker.IndexOf, 없으면 -1). 다른 사람 화면에서 그 NPC가 이 사람을 돌아보고 멈춘다.
+        private readonly NetworkVariable<short> talkingTo = new(
+            -1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+        private Demo.Pasture.NpcTalker shownTalkTarget;
+
         // 주인 쪽
         private PlayerPose lastSent;
         private float lastSentTime;
@@ -68,12 +73,14 @@ namespace Demo.Net
             CoopScene.Changed += OnSceneChanged;
             if (IsOwner)
             {
+                Demo.Pasture.NpcTalker.LocalTalkingChanged += SendTalking;
                 OnSceneChanged();
             }
             else
             {
                 pose.OnValueChanged += OnPoseChanged;
                 outfit.OnValueChanged += OnOutfitChanged;
+                talkingTo.OnValueChanged += OnTalkingChanged;
                 // 이미 게임 씬에 있는 사람에게만 알린다(막 들어온 사람에게 먼저 있던 사람들이 "들어왔다"고 뜨지 않게).
                 if (CoopScene.IsActive) NameTagOverlay.Toast(PlayerSync.JoinedText(slot.Value));
                 RefreshAvatar();
@@ -86,6 +93,8 @@ namespace Demo.Net
             CoopScene.Changed -= OnSceneChanged;
             pose.OnValueChanged -= OnPoseChanged;
             outfit.OnValueChanged -= OnOutfitChanged;
+            talkingTo.OnValueChanged -= OnTalkingChanged;
+            Demo.Pasture.NpcTalker.LocalTalkingChanged -= SendTalking;
             WatchOutfit(null);
             bool leaving = NetworkManager == null || NetworkManager.ShutdownInProgress;
             if (!IsOwner && !leaving && CoopScene.IsActive) NameTagOverlay.Toast(PlayerSync.LeftText(slot.Value));
@@ -177,6 +186,13 @@ namespace Demo.Net
             }
         }
 
+        private void SendTalking()
+        {
+            if (!IsOwner || !IsSpawned) return;
+            short index = (short)Demo.Pasture.NpcTalker.IndexOf(Demo.Pasture.NpcTalker.LocalTalking);
+            if (talkingTo.Value != index) talkingTo.Value = index;
+        }
+
         private void WatchOutfit(PlayerOutfit target)
         {
             if (watchedOutfit == target) return;
@@ -206,6 +222,18 @@ namespace Demo.Net
             if (previous.Present != current.Present) RefreshAvatar();
         }
 
+        private void OnTalkingChanged(short previous, short current) => ShowTalking();
+
+        // 아바타가 있을 때(같은 씬)만 그 NPC에 "이 사람이 이야기 중"을 건다. 씬이 바뀌면 NPC도 새로 생기므로 다시 건다.
+        private void ShowTalking()
+        {
+            var want = avatar != null ? Demo.Pasture.NpcTalker.ByIndex(talkingTo.Value) : null;
+            if (want == shownTalkTarget) return;
+            if (shownTalkTarget != null) shownTalkTarget.SetRemoteListener(this, null);
+            shownTalkTarget = want;
+            if (shownTalkTarget != null) shownTalkTarget.SetRemoteListener(this, transform);
+        }
+
         private void OnOutfitChanged(FixedString4096Bytes previous, FixedString4096Bytes current)
         {
             if (avatar != null) avatar.SetOutfit(PlayerSync.UnpackOutfit(current));
@@ -224,6 +252,8 @@ namespace Demo.Net
             SnapToPose();
             avatar = RemoteAvatar.Create(transform, slot.Value, () => shownSpeed);
             avatar.SetOutfit(PlayerSync.UnpackOutfit(outfit.Value));
+            Demo.Pasture.PlayerPresence.AddRemote(transform); // 목장 동물·마을 사람이 이 사람도 보고 비켜 선다(호스트에서)
+            ShowTalking();
         }
 
         private void FollowPose()
@@ -253,6 +283,8 @@ namespace Demo.Net
         {
             if (avatar != null) Destroy(avatar.gameObject);
             avatar = null;
+            Demo.Pasture.PlayerPresence.RemoveRemote(transform);
+            ShowTalking(); // 아바타가 없으면 걸어 둔 NPC에서 뗀다
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

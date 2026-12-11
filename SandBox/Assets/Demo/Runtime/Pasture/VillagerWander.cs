@@ -32,10 +32,11 @@ namespace Demo.Pasture
     /// <summary>
     /// 정해진 구역(길 위) 안을 걷기 ↔ 쉬기로 돌아다니는 마을 사람. 플레이어 걷기 컨트롤러의 Speed 값을 넣어 걷는 동작을 낸다.
     /// 누가 말을 걸면(<see cref="NpcTalker.IsTalking"/>) 그 자리에 서고(돌아보는 건 NpcTalker가 한다), 대화가 끝나면 다시 걷는다.
-    /// 플레이어가 아주 가까우면 잠깐 멈춰 기다린다. 움직임은 각자 화면에서 따로 돈다(멀티에서 맞추지 않는다).
+    /// 플레이어(같이 하기면 누구든)가 아주 가까우면 잠깐 멈춰 기다린다.
+    /// 같이 하기: 호스트가 움직이고 참가자는 받은 상태를 따라간다(<see cref="AmbientSync"/>). 다른 사람과 이야기 중이어도 선다.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VillagerWander : MonoBehaviour
+    public sealed class VillagerWander : MonoBehaviour, IAmbientActor
     {
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
@@ -54,8 +55,8 @@ namespace Demo.Pasture
         private float restLeft;
         private Vector2 target;
         private float shownSpeed;
-        private Transform player;
-        private float nextPlayerLookup;
+        private AmbientState remote;
+        private bool hasRemote;
 
         public bool IsWalking => walking;
         public Vector2 Target => target;
@@ -81,16 +82,55 @@ namespace Demo.Pasture
             rng = new System.Random(seed != 0 ? seed : System.Environment.TickCount ^ GetInstanceID());
             StartRest();
             restLeft *= (float)rng.NextDouble();
+            hasRemote = false;
+            AmbientSync.Register(this);
+        }
+
+        private void OnDisable() => AmbientSync.Unregister(this);
+
+        public AmbientState Capture() => new()
+        {
+            Position = transform.position,
+            Yaw = transform.eulerAngles.y,
+            Anim = (byte)Mathf.RoundToInt(Mathf.Clamp01(shownSpeed) * 255f),
+        };
+
+        public void Follow(in AmbientState state)
+        {
+            if (!hasRemote || (state.Position - transform.position).sqrMagnitude > AmbientSync.SnapDistance * AmbientSync.SnapDistance)
+            {
+                transform.SetPositionAndRotation(state.Position, Quaternion.Euler(0f, state.Yaw, 0f));
+            }
+            remote = state;
+            hasRemote = true;
+        }
+
+        // 참가자: 받은 자리·방향·걷기 정도로 부드럽게 다가간다. 내가 말 거는 중이면 방향은 NpcTalker(나를 돌아보기)에 맡긴다.
+        private void FollowRemote(float dt)
+        {
+            if (!hasRemote) return;
+            float k = AmbientSync.FollowFactor(dt);
+            transform.position = Vector3.Lerp(transform.position, remote.Position, k);
+            if (talker == null || !talker.IsTalking)
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, remote.Yaw, 0f), k);
+            shownSpeed = Mathf.MoveTowards(shownSpeed, remote.Anim / 255f, 2.5f * dt);
+            if (animator != null && animator.runtimeAnimatorController != null) animator.SetFloat(SpeedHash, shownSpeed);
         }
 
         private void Update()
         {
             float dt = Time.deltaTime;
+            if (AmbientSync.IsFollower)
+            {
+                FollowRemote(dt);
+                return;
+            }
+
             float speed = 0f;
             var here = ToLocal(transform.position);
 
-            bool talking = talker != null && talker.IsTalking;
-            bool yielding = !talking && walking && TryGetPlayer(out var p) && VillagerWalk.ShouldYield(here, ToLocal(p));
+            bool talking = talker != null && talker.IsBusy;
+            bool yielding = !talking && walking && PlayerPresence.TryNearest(transform.position, out var p) && VillagerWalk.ShouldYield(here, ToLocal(p));
 
             if (talking || yielding)
             {
@@ -138,18 +178,6 @@ namespace Demo.Pasture
 
         private Vector2 ToLocal(Vector3 world) => new(world.x - areaCenter.x, world.z - areaCenter.z);
         private Vector3 ToWorld(Vector2 local, float y) => new(areaCenter.x + local.x, y, areaCenter.z + local.y);
-
-        private bool TryGetPlayer(out Vector3 position)
-        {
-            if (player == null && Time.time >= nextPlayerLookup)
-            {
-                nextPlayerLookup = Time.time + 1f;
-                var mover = FindAnyObjectByType<PlayerMover>();
-                if (mover != null) player = mover.transform;
-            }
-            position = player != null ? player.position : default;
-            return player != null;
-        }
 
         private void OnDrawGizmosSelected()
         {
