@@ -65,6 +65,7 @@ namespace Demo.Pasture
     /// <summary>
     /// 목장 소리. 울타리(<see cref="PastureArea"/>) 하나에 하나 붙어서 안의 양·염소가 가끔 따로따로 울게 한다.
     /// 소리는 동물 위치에서 나는 3D 이벤트(Wwise Pasture 뱅크의 Play_Sheep_Baa, 25 m 감쇠)다.
+    /// 울기 직전에 그 동물 기준 RTPC Bleat_Pitch(반음)를 보낸다: 염소(이름에 "Goat")는 더 높게, 양은 0.
     /// PastureArea가 Awake에서 스스로 붙이고, Wwise 부트스트랩이 Start에서 Initialize한다.
     /// 오디오 서비스가 없거나 뱅크가 아직 없으면(Wwise에서 생성 전) 로그 한 줄 뒤 조용히 아무것도 하지 않는다.
     /// </summary>
@@ -73,9 +74,17 @@ namespace Demo.Pasture
     {
         public const string DefaultBank = "Pasture";
         public const string DefaultBleatEvent = "Play_Sheep_Baa";
+        public const string DefaultPitchRtpc = "Bleat_Pitch";
+        public const float DefaultGoatSemitones = 4f;
 
         [SerializeField] private string bank = DefaultBank;
         [SerializeField] private string bleatEvent = DefaultBleatEvent;
+        [Tooltip("울음 높이 RTPC(반음, -12~12). 비우면 보내지 않는다.")]
+        [SerializeField] private string pitchRtpc = DefaultPitchRtpc;
+        [Tooltip("염소(오브젝트 이름에 Goat) 울음 높이(반음)")]
+        [SerializeField, Range(-12f, 12f)] private float goatSemitones = DefaultGoatSemitones;
+        [Tooltip("양 울음 높이(반음)")]
+        [SerializeField, Range(-12f, 12f)] private float sheepSemitones;
         [Tooltip("한 마리가 울고 다시 울 때까지 걸리는 시간(초) 범위")]
         [SerializeField, Min(0.5f)] private float minInterval = 6f;
         [SerializeField, Min(0.5f)] private float maxInterval = 15f;
@@ -95,6 +104,7 @@ namespace Demo.Pasture
         /// <summary>뱅크를 못 올려 소리를 끈 상태.</summary>
         public bool IsSilenced => silenced;
         public string BleatEvent => bleatEvent;
+        public string PitchRtpc => pitchRtpc;
         public BleatSchedule Schedule => schedule ??= new BleatSchedule(minInterval, maxInterval, minGap,
             seed != 0 ? seed : Environment.TickCount ^ GetInstanceID());
 
@@ -147,17 +157,25 @@ namespace Demo.Pasture
             {
                 var animal = animals[i];
                 if (animal == null || !animal.activeInHierarchy) continue;
+                if (!string.IsNullOrEmpty(pitchRtpc)) audioService.SetRtpc(pitchRtpc, SemitonesFor(animal), animal);
                 audioService.PostEvent(bleatEvent, animal);
                 posted++;
             }
             return posted;
         }
 
-        /// <summary>이름 검사용(뱅크, 이벤트).</summary>
+        /// <summary>그 동물의 울음 높이(반음). 이름에 "Goat"가 있으면 염소.</summary>
+        public float SemitonesFor(GameObject animal) => IsGoat(animal) ? goatSemitones : sheepSemitones;
+
+        public static bool IsGoat(GameObject animal) =>
+            animal != null && animal.name.IndexOf("Goat", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        /// <summary>이름 검사용(뱅크, 이벤트, RTPC).</summary>
         public IEnumerable<AudioNameReference> AudioNames(string source)
         {
             if (!string.IsNullOrEmpty(bank)) yield return new AudioNameReference(AudioNameKind.Bank, bank, source);
             if (!string.IsNullOrEmpty(bleatEvent)) yield return new AudioNameReference(AudioNameKind.Event, bleatEvent, source);
+            if (!string.IsNullOrEmpty(pitchRtpc)) yield return new AudioNameReference(AudioNameKind.Rtpc, pitchRtpc, source);
         }
 
         private void OnDestroy()

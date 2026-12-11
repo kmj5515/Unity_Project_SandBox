@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Audio;
+using Audio.Validation;
 using Demo.Pasture;
 using NUnit.Framework;
 using UnityEngine;
@@ -13,16 +14,20 @@ namespace Demo.Tests
         private sealed class RecordingAudio : IAudioService
         {
             public readonly List<(string Event, GameObject Emitter)> Posts = new();
+            /// <summary>보낸 순서대로: RTPC는 "rtpc:이름=값", 이벤트는 "post:이름"(대상 오브젝트와 함께).</summary>
+            public readonly List<(string What, GameObject Target)> Calls = new();
             public AudioPlayback PostEvent(string eventName, GameObject emitter)
             {
                 Posts.Add((eventName, emitter));
+                Calls.Add(("post:" + eventName, emitter));
                 return new AudioPlayback((uint)Posts.Count);
             }
             public void Stop(AudioPlayback playback, int fadeOutMs = 0) { }
             public void StopAll(GameObject emitter) { }
             public void SetSwitch(string group, string value, GameObject emitter) { }
             public void SetState(string group, string value) { }
-            public void SetRtpc(string name, float value, GameObject emitter = null) { }
+            public void SetRtpc(string name, float value, GameObject emitter = null) =>
+                Calls.Add(($"rtpc:{name}={value:0.##}", emitter));
             public void SetAuxSend(string bus, float level, GameObject emitter) { }
         }
 
@@ -120,6 +125,42 @@ namespace Demo.Tests
             Assert.That(audio.Posts, Is.Not.Empty);
             Assert.That(audio.Posts.Select(p => p.Event), Has.All.EqualTo(PastureSounds.DefaultBleatEvent));
             Assert.That(audio.Posts.Select(p => p.Emitter), Has.All.Matches<GameObject>(animals.Contains));
+        }
+
+        [Test]
+        public void Sounds_GoatIsHigher_PitchSentToThatAnimalFirst()
+        {
+            var audio = new RecordingAudio();
+            var sounds = Make("Pasture").AddComponent<PastureSounds>();
+            sounds.Configure(1f, 2f, 0f, 11);
+            sounds.Initialize(audio, null);
+            var sheep = Make("SK_Sheep_white");
+            var goat = Make("SK_Goat_white");
+            var animals = new List<GameObject> { sheep, goat };
+            for (int i = 0; i < 200; i++) sounds.Tick(0.1f, animals);
+
+            Assert.That(audio.Posts.Select(p => p.Emitter), Has.Member(sheep).And.Member(goat));
+            for (int i = 0; i < audio.Calls.Count; i++)
+            {
+                if (!audio.Calls[i].What.StartsWith("post:")) continue;
+                Assert.Greater(i, 0, "울기 전에 높이를 먼저 보낸다");
+                var target = audio.Calls[i].Target;
+                string expected = target == goat ? "rtpc:Bleat_Pitch=4" : "rtpc:Bleat_Pitch=0";
+                Assert.AreEqual((expected, target), audio.Calls[i - 1], "바로 앞에 그 동물 기준 높이");
+            }
+        }
+
+        [TestCase("SK_Goat_white", true)]
+        [TestCase("goat (1)", true)]
+        [TestCase("SK_Sheep_cream", false)]
+        public void IsGoat_ByName(string name, bool expected) => Assert.AreEqual(expected, PastureSounds.IsGoat(Make(name)));
+
+        [Test]
+        public void AudioNames_IncludePitchRtpc()
+        {
+            var sounds = Make("Pasture").AddComponent<PastureSounds>();
+            var names = sounds.AudioNames("test").ToList();
+            Assert.That(names.Select(n => (n.Kind, n.Name)), Has.Member((AudioNameKind.Rtpc, PastureSounds.DefaultPitchRtpc)));
         }
 
         [Test]

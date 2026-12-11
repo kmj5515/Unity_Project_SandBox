@@ -135,6 +135,7 @@ namespace Demo.Editor
                     {
                         refs.Add(new AudioNameReference(AudioNameKind.Bank, Demo.Pasture.PastureSounds.DefaultBank, where));
                         refs.Add(new AudioNameReference(AudioNameKind.Event, Demo.Pasture.PastureSounds.DefaultBleatEvent, where));
+                        refs.Add(new AudioNameReference(AudioNameKind.Rtpc, Demo.Pasture.PastureSounds.DefaultPitchRtpc, where));
                     }
                 }
             }
