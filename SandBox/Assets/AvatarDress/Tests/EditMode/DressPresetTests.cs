@@ -176,6 +176,23 @@ namespace AvatarDress.Tests
         });
 
         [UnityTest]
+        public IEnumerator Apply_RequiredSlotMissingFromPreset_KeepsCurrentItem() => UniTask.ToCoroutine(async () =>
+        {
+            bottom.SetRequiredForTest(true); // 머리카락처럼 비울 수 없는 슬롯 역할
+            await Equip(pants);
+            var preset = new DressPreset();
+            preset.items.Add(PresetItem("shirt"));
+
+            var task = DressPresets.ApplyAsync(preset, catalog, controller);
+            CompleteAll();
+            await task;
+
+            Assert.IsTrue(controller.TryGetEquipped(bottom, out var eq), "비울 수 없는 슬롯은 프리셋에 없어도 벗기지 않는다");
+            Assert.AreSame(pants, eq.Definition);
+            Assert.IsTrue(controller.TryGetEquipped(top, out _));
+        });
+
+        [UnityTest]
         public IEnumerator Apply_AlreadyEquipped_OverwritesChangedColors() => UniTask.ToCoroutine(async () =>
         {
             await Equip(shirt);

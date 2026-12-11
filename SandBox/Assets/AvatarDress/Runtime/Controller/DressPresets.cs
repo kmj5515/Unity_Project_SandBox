@@ -96,11 +96,11 @@ namespace AvatarDress
                 targetSlots.Add(def.Slot);
             }
 
-            // 2. 프리셋에 없는 슬롯은 벗긴다.
+            // 2. 프리셋에 없는 슬롯은 벗긴다. 비울 수 없는 슬롯(머리카락 등)은 지금 것을 둔다.
             var toRemove = new List<SlotDefinition>();
             foreach (var slot in dress.OccupiedSlots)
             {
-                if (!targetSlots.Contains(slot)) toRemove.Add(slot);
+                if (!targetSlots.Contains(slot) && !slot.Required) toRemove.Add(slot);
             }
             foreach (var slot in toRemove) dress.Unequip(slot);
 

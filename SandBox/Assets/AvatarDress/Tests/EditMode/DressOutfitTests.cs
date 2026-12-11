@@ -131,6 +131,23 @@ namespace AvatarDress.Tests
         }
 
         [Test]
+        public void File_Photo_SavedPerSlot_AndClearedWithSlot()
+        {
+            var store = Store();
+            var png = new byte[] { 1, 2, 3, 4 };
+            Assert.IsNull(store.GetPhoto(0));
+            Assert.IsTrue(store.Set(0, "a", Preset("tee")));
+            Assert.IsTrue(store.SetPhoto(0, png));
+            CollectionAssert.AreEqual(png, Store().GetPhoto(0), "다시 열어도 남아 있다");
+            Assert.IsNull(store.GetPhoto(1));
+
+            Assert.IsTrue(store.Clear(0));
+            Assert.IsNull(Store().GetPhoto(0), "칸을 지우면 사진도 지운다");
+            Assert.IsFalse(store.SetPhoto(3, png));
+            Assert.IsFalse(store.SetPhoto(0, null));
+        }
+
+        [Test]
         public void File_OutOfRange_ReturnsFalse()
         {
             var store = Store();

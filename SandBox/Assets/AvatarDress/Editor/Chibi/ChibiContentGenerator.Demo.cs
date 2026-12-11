@@ -77,7 +77,7 @@ namespace AvatarDress.Editor.Chibi
             if (paletteProp.objectReferenceValue == null) paletteProp.objectReferenceValue = palette;
             var rulesProp = sso.FindProperty("randomRules");
             if (rulesProp.objectReferenceValue == null) rulesProp.objectReferenceValue = randomRules;
-            sso.FindProperty("outfits").objectReferenceValue = GenerateOutfits(definitions);
+            sso.FindProperty("outfits").objectReferenceValue = GenerateOutfits(definitions, avatarPrefab, catalog);
             sso.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();

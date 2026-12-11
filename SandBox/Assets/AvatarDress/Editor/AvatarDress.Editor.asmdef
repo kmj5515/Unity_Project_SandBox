@@ -5,6 +5,8 @@
         "AvatarDress",
         "AvatarDress.Demo",
         "AvatarDress.UI",
+        "AssetLoader",
+        "UniTask",
         "Unity.Addressables",
         "Unity.Addressables.Editor",
         "Unity.RenderPipelines.Core.Editor",

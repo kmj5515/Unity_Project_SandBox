@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DressTabLayout
   m_EditorClassIdentifier: AvatarDress::AvatarDress.DressTabLayout
   groups:
-  - Name: Outfits
+  - Name: "\uC637"
     Tabs:
     - Slot: {fileID: 11400000, guid: ac8b9b2affc265941a0676b1e4073e92, type: 2}
       Icon: {fileID: 0}
@@ -29,7 +29,7 @@ MonoBehaviour:
       Icon: {fileID: 0}
     - Slot: {fileID: 11400000, guid: 596d4ca6d0fdcdc46addddfae09fc06d, type: 2}
       Icon: {fileID: 0}
-  - Name: Appearance
+  - Name: "\uC678\uD615"
     Tabs:
     - Slot: {fileID: 11400000, guid: 72ea4cf5a91d05d478ca66d213d62d66, type: 2}
       Icon: {fileID: 0}

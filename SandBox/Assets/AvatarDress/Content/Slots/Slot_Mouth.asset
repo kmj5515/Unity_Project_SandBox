@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Slot_Mouth
   m_EditorClassIdentifier: AvatarDress::AvatarDress.SlotDefinition
   displayName: "\uC785"
+  required: 1

@@ -18,6 +18,8 @@ namespace AvatarDress
             public string Name;
             [Tooltip("한 줄 설명(선택)")]
             public string Description;
+            [Tooltip("입은 모습 사진(선택, 투명 배경 세로). Chibi 콘텐츠 생성이 찍어 넣는다")]
+            public Texture2D Photo;
             public DressPreset Preset = new();
         }
 
@@ -49,6 +51,18 @@ namespace AvatarDress
         bool Set(int index, string name, DressPreset preset);
 
         bool Clear(int index);
+    }
+
+    /// <summary>
+    /// "내 코디" 칸의 입은 모습 사진(PNG). 저장소가 함께 구현하면 꾸미기 화면이 저장할 때 찍어 넣는다(선택).
+    /// <see cref="IDressOutfitStore.Clear"/> 하면 사진도 지운다.
+    /// </summary>
+    public interface IDressOutfitPhotoStore
+    {
+        bool SetPhoto(int index, byte[] png);
+
+        /// <summary>없으면 null.</summary>
+        byte[] GetPhoto(int index);
     }
 
     /// <summary>코디 ↔ 지금 모습 사이의 변환.</summary>

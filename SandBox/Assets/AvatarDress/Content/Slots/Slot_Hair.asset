@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Slot_Hair
   m_EditorClassIdentifier: AvatarDress::AvatarDress.SlotDefinition
   displayName: "\uD5E4\uC5B4"
+  required: 1

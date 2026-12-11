@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Slot_Eyebrows
   m_EditorClassIdentifier: AvatarDress::AvatarDress.SlotDefinition
   displayName: "\uB208\uC379"
+  required: 1

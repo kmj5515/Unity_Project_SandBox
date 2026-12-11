@@ -64,6 +64,8 @@ namespace AvatarDress.UI
         [SerializeField] private string outfitGroupName = "코디";
         [SerializeField] private string recommendedTabName = "추천 코디";
         [SerializeField] private string savedTabName = "내 코디";
+        [Tooltip("내 코디 사진을 찍는 동안 아바타를 잠시 옮겨 둘 레이어. 씬에서 쓰지 않는 빈 레이어여야 한다")]
+        [SerializeField, Range(0, 31)] private int photoLayer = 31;
         [Tooltip("썸네일 칸 높이(px, 기준 해상도 1920x1080)")]
         [SerializeField] private float cellSize = 132f;
         [Tooltip("썸네일 칸 최소 너비. 패널 너비를 이 값으로 나눠 열 수를 정한다")]
@@ -171,6 +173,7 @@ namespace AvatarDress.UI
             icons?.Dispose();
             icons = null;
             DestroyPatternTextures();
+            DestroySavedPhotos();
         }
 
         // ───────────────────────── 공개 API ─────────────────────────
@@ -368,7 +371,7 @@ namespace AvatarDress.UI
                 var outfitGroup = new GroupEntry { Name = outfitGroupName };
                 outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Recommended, Name = recommendedTabName });
                 if (setup.OutfitStore != null) outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Saved, Name = savedTabName });
-                groups.Add(outfitGroup);
+                groups.Insert(0, outfitGroup); // 맨 앞: 화면을 열면 코디부터 보인다
             }
 
             foreach (var group in groups)
@@ -438,6 +441,7 @@ namespace AvatarDress.UI
                 gridHost.style.display = DisplayStyle.None;
                 optionsView.style.maxHeight = new StyleLength(StyleKeyword.None);
                 optionsView.style.flexGrow = 1;
+                optionsView.style.flexShrink = 1; // 내용이 길면 남은 높이에 맞춰 줄고 안에서 스크롤한다(아래 바를 덮지 않게)
                 icons?.Clear();
                 grid.SetItems(entries);
                 BuildNonSlotOptions(tab);
@@ -447,7 +451,7 @@ namespace AvatarDress.UI
             gridHost.style.display = DisplayStyle.Flex;
             optionsView.style.maxHeight = StyleKeyword.Null;
             optionsView.style.flexGrow = StyleKeyword.Null;
-            entries.Add(null); // "없음"
+            optionsView.style.flexShrink = StyleKeyword.Null;
             setup.Catalog.GetItems(tab.Slot, iconItems);
             entries.AddRange(iconItems);
             grid.SetItems(entries);
@@ -476,13 +480,7 @@ namespace AvatarDress.UI
         {
             if (busy || currentTab?.Slot == null) return;
             var slot = currentTab.Slot;
-            if (item == null)
-            {
-                pending.Remove(slot);
-                dress.Unequip(slot);
-                RefreshCurrent();
-                return;
-            }
+            if (item == null) return; // '없음' 칸은 두지 않는다. 다른 아이템으로 바꿀 수만 있다
             if (!pending.ContainsKey(slot) && dress.TryGetEquipped(slot, out var eq) && eq.Definition == item) return;
             EquipAsync(slot, item).Forget();
         }
@@ -506,6 +504,7 @@ namespace AvatarDress.UI
 
         private void OnSlotChanged(SlotDefinition slot, EquippedItem _)
         {
+            rig.Refit(); // 큰 모자를 쓰면 화면 위로 잘리지 않게
             if (currentTab != null && currentTab.Slot == slot) RefreshCurrent();
         }
 
@@ -704,7 +703,7 @@ namespace AvatarDress.UI
             {
                 if (outfit?.Preset == null) continue;
                 var o = outfit;
-                var card = OutfitCard(o.Name, o.Description, o.Preset);
+                var card = OutfitCard(o.Name, o.Description, o.Preset, o.Photo);
                 card.AddToClassList("dc-clickable");
                 card.RegisterCallback<ClickEvent>(_ => WearOutfit(o.Preset, o.Name));
                 optionsView.Add(card);
@@ -722,8 +721,8 @@ namespace AvatarDress.UI
                 string defaultName = $"{savedTabName} {i + 1}";
                 bool used = store.TryGet(i, out var name, out var preset);
                 var card = used
-                    ? OutfitCard(string.IsNullOrEmpty(name) ? defaultName : name, null, preset)
-                    : OutfitCard(defaultName, "빈 칸", null);
+                    ? OutfitCard(string.IsNullOrEmpty(name) ? defaultName : name, null, preset, SavedPhoto(index))
+                    : OutfitCard(defaultName, "빈 칸", null, null);
 
                 var buttons = new VisualElement();
                 buttons.AddToClassList("dc-outfit-buttons");
@@ -731,16 +730,25 @@ namespace AvatarDress.UI
                 buttons.Add(SmallButton(used ? "덮어쓰기" : "저장", () =>
                 {
                     var current = DressOutfits.Extract(DressPresets.Capture(dress), OutfitSlots, setup.Catalog);
-                    SetStatus(store.Set(index, defaultName, current) ? $"{defaultName}에 저장했어요" : "저장하지 못했습니다");
+                    bool saved = store.Set(index, defaultName, current);
+                    if (saved && store is IDressOutfitPhotoStore photos)
+                    {
+                        var png = DressOutfitPhoto.Capture(dress.transform, photoLayer);
+                        if (png != null) photos.SetPhoto(index, png);
+                    }
+                    ForgetSavedPhoto(index);
+                    SetStatus(saved ? $"{defaultName}에 저장했어요" : "저장하지 못했습니다");
                     RefreshCurrent();
                 }));
                 if (used) buttons.Add(SmallButton("지우기", () =>
                 {
                     store.Clear(index);
+                    ForgetSavedPhoto(index);
                     SetStatus("");
                     RefreshCurrent();
                 }));
-                card.Add(buttons);
+                // 사진 옆 한 줄에 버튼까지 넣으면 칩이 찌그러져서, 버튼은 정보 아래 줄에 둔다.
+                (card.Q(className: "dc-outfit-info") ?? card).Add(buttons);
                 optionsView.Add(card);
             }
         }
@@ -757,11 +765,52 @@ namespace AvatarDress.UI
             return button;
         }
 
-        /// <summary>이름·설명 + 아이템별 색 견본과 이름. preset 이 null 이면 빈 칸.</summary>
-        private VisualElement OutfitCard(string title, string description, DressPreset preset)
+        // "내 코디" 사진은 칸마다 한 번 읽어 둔다. 저장·지우기 때 버리고, 화면이 없어질 때 파괴한다.
+        private readonly Dictionary<int, Texture2D> savedPhotos = new();
+
+        private Texture2D SavedPhoto(int index)
+        {
+            if (savedPhotos.TryGetValue(index, out var cached)) return cached;
+            Texture2D texture = null;
+            var bytes = (setup?.OutfitStore as IDressOutfitPhotoStore)?.GetPhoto(index);
+            if (bytes != null)
+            {
+                texture = new Texture2D(2, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+                if (!texture.LoadImage(bytes))
+                {
+                    Destroy(texture);
+                    texture = null;
+                }
+            }
+            savedPhotos[index] = texture;
+            return texture;
+        }
+
+        private void ForgetSavedPhoto(int index)
+        {
+            if (savedPhotos.TryGetValue(index, out var texture) && texture != null) Destroy(texture);
+            savedPhotos.Remove(index);
+        }
+
+        private void DestroySavedPhotos()
+        {
+            foreach (var texture in savedPhotos.Values)
+            {
+                if (texture != null) Destroy(texture);
+            }
+            savedPhotos.Clear();
+        }
+
+        /// <summary>입은 모습 사진 + 이름·설명 + 아이템별 색 견본과 이름. preset 이 null 이면 빈 칸.</summary>
+        private VisualElement OutfitCard(string title, string description, DressPreset preset, Texture2D photo)
         {
             var card = new VisualElement();
             card.AddToClassList("dc-outfit-card");
+
+            var frame = new VisualElement { pickingMode = PickingMode.Ignore };
+            frame.AddToClassList("dc-outfit-photo");
+            if (photo != null) frame.style.backgroundImage = new StyleBackground(photo);
+            card.Add(frame);
 
             var info = new VisualElement();
             info.AddToClassList("dc-outfit-info");
@@ -779,10 +828,27 @@ namespace AvatarDress.UI
             {
                 var pieces = new VisualElement();
                 pieces.AddToClassList("dc-outfit-pieces");
+                // 저장된 순서(아이템 id 순)가 아니라 코디 슬롯 순서(상의 → 하의 → 신발 …)로 보여 준다.
+                var order = setup.Outfits != null ? setup.Outfits.OutfitSlots : null;
+                var ordered = new List<(int rank, DressItemDefinition def, DressPreset.Item item)>();
                 foreach (var item in preset.items)
                 {
                     var def = item != null ? setup.Catalog.Find(item.itemId) : null;
                     if (def == null) continue;
+                    int rank = -1;
+                    if (order != null)
+                    {
+                        for (int i = 0; i < order.Count; i++)
+                        {
+                            if (order[i] == def.Slot) { rank = i; break; }
+                        }
+                    }
+                    ordered.Add((rank < 0 ? int.MaxValue : rank, def, item));
+                }
+                ordered.Sort((a, b) => a.rank.CompareTo(b.rank));
+
+                foreach (var (_, def, item) in ordered)
+                {
                     var piece = new VisualElement();
                     piece.AddToClassList("dc-outfit-piece");
                     var baseColor = def.ColorChannels.Count > 0 ? def.ColorChannels[0].DefaultColor : Color.gray;
@@ -791,7 +857,9 @@ namespace AvatarDress.UI
                     var patternColor = DressPatterns.DefaultColor;
                     if (pattern != null && !string.IsNullOrEmpty(item.patternColor)) DressPreset.TryParseHex(item.patternColor, out patternColor);
                     piece.Add(PatternSwatch(pattern, baseColor, patternColor, "dc-outfit-chip"));
-                    var name = new Label(DressItemGrid.ShortName(def)) { pickingMode = PickingMode.Ignore };
+                    // 아이템에는 보이는 이름이 없어(id 는 영어) 슬롯 이름(상의·모자 …)을 붙인다. 생김새는 칩의 색·무늬로 보인다.
+                    var label = def.Slot != null ? def.Slot.DisplayName : DressItemGrid.ShortName(def);
+                    var name = new Label(label) { pickingMode = PickingMode.Ignore };
                     name.AddToClassList("dc-outfit-piece-name");
                     piece.Add(name);
                     pieces.Add(piece);

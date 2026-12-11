@@ -128,6 +128,13 @@ namespace AvatarDress.UI
             avatar = null;
         }
 
+        /// <summary>입은 옷이 바뀌면 키(모자 포함)를 다시 재서 구도를 맞춘다. 카메라는 Smoothing 대로 옮겨 간다.</summary>
+        public void Refit()
+        {
+            if (!active || avatar == null) return;
+            height = MeasureHeight(avatar);
+        }
+
         public void Rotate(float deltaPixels)
         {
             if (!active) return;

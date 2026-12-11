@@ -163,7 +163,7 @@ namespace AvatarDress.Editor
         /// <summary>
         /// 카메라 방향 기준 실제 정점 범위. 에디터의 스킨드 메시 바운드는 부정확해서 BakeMesh 결과로 잰다.
         /// </summary>
-        private static bool TryGetViewBounds(IEnumerable<GameObject> roots, Quaternion rotation, out Vector3 min, out Vector3 max)
+        internal static bool TryGetViewBounds(IEnumerable<GameObject> roots, Quaternion rotation, out Vector3 min, out Vector3 max)
         {
             min = Vector3.positiveInfinity;
             max = Vector3.negativeInfinity;
@@ -227,7 +227,7 @@ namespace AvatarDress.Editor
             return camera;
         }
 
-        private static void CreateLight(Scene scene, string name, Quaternion rotation, float intensity, Color color)
+        internal static void CreateLight(Scene scene, string name, Quaternion rotation, float intensity, Color color)
         {
             var go = new GameObject(name);
             SceneManager.MoveGameObjectToScene(go, scene);
@@ -264,7 +264,7 @@ namespace AvatarDress.Editor
         }
 
         /// <summary>투명 배경에 안티에일리어싱하면 가장자리가 검게 섞인다. 알파로 나눠 되돌린다.</summary>
-        private static void Unpremultiply(Color32[] pixels)
+        internal static void Unpremultiply(Color32[] pixels)
         {
             for (int i = 0; i < pixels.Length; i++)
             {
@@ -276,7 +276,7 @@ namespace AvatarDress.Editor
             }
         }
 
-        private static bool HasVisiblePixel(Color32[] pixels)
+        internal static bool HasVisiblePixel(Color32[] pixels)
         {
             foreach (var p in pixels) if (p.a > 0) return true;
             return false;

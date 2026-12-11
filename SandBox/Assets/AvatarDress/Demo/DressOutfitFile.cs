@@ -9,7 +9,7 @@ namespace AvatarDress.Demo
     /// "내 코디" 저장 칸을 파일 하나(JSON)에 둔다. 꾸미기 데모와 마을 데모가 같은 파일을 쓴다.
     /// 저장은 DressPresetFile 과 같이 임시 파일에 다 쓴 뒤 교체한다. 입출력 오류는 경고 후 false.
     /// </summary>
-    public sealed class DressOutfitFile : IDressOutfitStore
+    public sealed class DressOutfitFile : IDressOutfitStore, IDressOutfitPhotoStore
     {
         public const int DefaultCapacity = 6;
         private const string TempSuffix = ".tmp";
@@ -64,7 +64,67 @@ namespace AvatarDress.Demo
         public bool Clear(int index)
         {
             if (index < 0 || index >= Capacity) return false;
-            return Write(index, new Entry());
+            if (!Write(index, new Entry())) return false;
+            DeletePhoto(index);
+            return true;
+        }
+
+        // ───────────── 사진: JSON 옆에 칸마다 PNG 하나(avatar_outfits_0.png …) ─────────────
+
+        public bool SetPhoto(int index, byte[] png)
+        {
+            if (png == null || png.Length == 0 || index < 0 || index >= Capacity || string.IsNullOrEmpty(path)) return false;
+            string target = PhotoPath(index);
+            string temp = target + TempSuffix;
+            try
+            {
+                string directory = Path.GetDirectoryName(target);
+                if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+                File.WriteAllBytes(temp, png);
+                if (File.Exists(target)) File.Replace(temp, target, null);
+                else File.Move(temp, target);
+                return true;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[DressOutfitFile] 코디 사진을 저장하지 못했습니다: {target} ({e.Message})");
+                return false;
+            }
+        }
+
+        public byte[] GetPhoto(int index)
+        {
+            if (index < 0 || index >= Capacity || string.IsNullOrEmpty(path)) return null;
+            string target = PhotoPath(index);
+            try
+            {
+                return File.Exists(target) ? File.ReadAllBytes(target) : null;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[DressOutfitFile] 코디 사진을 읽지 못했습니다: {target} ({e.Message})");
+                return null;
+            }
+        }
+
+        private void DeletePhoto(int index)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            try
+            {
+                string target = PhotoPath(index);
+                if (File.Exists(target)) File.Delete(target);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[DressOutfitFile] 코디 사진을 지우지 못했습니다: {path} ({e.Message})");
+            }
+        }
+
+        private string PhotoPath(int index)
+        {
+            string directory = Path.GetDirectoryName(path) ?? "";
+            return Path.Combine(directory, $"{Path.GetFileNameWithoutExtension(path)}_{index}.png");
         }
 
         private Entry EntryAt(int index)
