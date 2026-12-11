@@ -2071,6 +2071,122 @@
 						</ObjectList>
 					</ObjectLists>
 				</BlendContainer>
+				<RandomSequenceContainer Name="Sheep_Baa" ID="{A03996AF-66CD-4DAC-BA13-01FD4AA6A5A1}" ShortID="1048038990">
+					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="1"/>
+						<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+						<Property Name="Pitch" Type="int32">
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{BE524601-E71A-47D6-B984-938AE92F3DE6}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="150"/>
+											<Property Name="Min" Type="Real64" Value="-150"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-4</Value>
+							</ValueList>
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{E929C821-61D3-4D06-AFD4-F5715D9871CE}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="2"/>
+											<Property Name="Min" Type="Real64" Value="-2"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="Sheep_25m" ID="{4A1631D5-1A87-4C85-A5A9-E2D37BC27155}" WorkUnitID="{EB2255AE-EAFC-485C-ADFD-61F43C4AE962}"/>
+						</Reference>
+						<Reference Name="Conversion">
+							<ObjectRef Name="ADPCM As Input" ID="{844B7EC4-A8FF-43AD-821E-25B9459D4413}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="SFX" ID="{34EF0D49-BFF0-416D-9379-9440C102913D}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="Sheep_Baa_01" ID="{C0F0BF98-DC1F-4054-AAF4-5FB8A732FE02}" ShortID="161493893">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Sheep_Baa_01" ID="{EC8D38A7-2498-42C7-9B00-F2E27E9A2C25}">
+									<Language>SFX</Language>
+									<AudioFile>Sheep_Baa_01.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="650430074"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Sheep_Baa_01" ID="{EC8D38A7-2498-42C7-9B00-F2E27E9A2C25}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Sheep_Baa_02" ID="{593DD6C5-0C22-4727-8A9C-F4D2CF088094}" ShortID="558885593">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Sheep_Baa_02" ID="{5AFE4BCD-C98B-41F2-A0AE-F8974390DBB7}">
+									<Language>SFX</Language>
+									<AudioFile>Sheep_Baa_02.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="627537407"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Sheep_Baa_02" ID="{5AFE4BCD-C98B-41F2-A0AE-F8974390DBB7}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Sheep_Baa_03" ID="{9D9DD730-A39C-403B-B4E1-0981244D3CC0}" ShortID="347717457">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Sheep_Baa_03" ID="{B446BC1F-F0F7-455F-AC8F-16C1BA8A3582}">
+									<Language>SFX</Language>
+									<AudioFile>Sheep_Baa_03.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="632798325"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Sheep_Baa_03" ID="{B446BC1F-F0F7-455F-AC8F-16C1BA8A3582}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</RandomSequenceContainer>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

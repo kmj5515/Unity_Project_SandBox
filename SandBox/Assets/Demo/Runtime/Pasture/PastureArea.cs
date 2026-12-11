@@ -26,6 +26,9 @@ namespace Demo.Pasture
             margin = newMargin;
         }
 
+        // 목장 소리(양 울음). 씬을 다시 만들지 않아도 붙는다. Wwise 부트스트랩이 Start에서 초기화한다.
+        private void Awake() => PastureSounds.Ensure(gameObject);
+
         internal void Register(PastureAnimal a) { if (!animals.Contains(a)) animals.Add(a); }
         internal void Unregister(PastureAnimal a) => animals.Remove(a);
 

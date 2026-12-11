@@ -19,6 +19,7 @@ namespace Demo.Editor
     ///   일시정지: PauseMenu의 덕킹 RTPC
     ///   메뉴: UiSounds의 UI 뱅크·이벤트, TitleMenu의 배경 환경음 뱅크·이벤트
     ///   실내: ShelterAudio의 실내 RTPC
+    ///   목장: PastureArea가 붙이는 PastureSounds의 뱅크·양 울음 이벤트(씬에 목장이 있을 때만)
     /// 패키지 검증기는 State를 모르므로 State는 SoundbanksInfo.json을 직접 읽어 본다.
     /// 심각도는 패키지 규칙을 따른다: 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
     /// </summary>
@@ -125,6 +126,17 @@ namespace Demo.Editor
                             $"{scene.path} › {shelter.name} ({nameof(ShelterAudio)})"));
                 foreach (var title in root.GetComponentsInChildren<TitleMenu>(true))
                     refs.AddRange(title.AudioNames($"{scene.path} › {title.name} ({nameof(TitleMenu)})"));
+                // 목장 소리는 PastureArea가 실행 중에 붙이므로, 붙어 있으면 그 값을, 없으면 기본 이름을 검사한다.
+                foreach (var pasture in root.GetComponentsInChildren<Demo.Pasture.PastureArea>(true))
+                {
+                    string where = $"{scene.path} › {pasture.name} ({nameof(Demo.Pasture.PastureSounds)})";
+                    if (pasture.TryGetComponent<Demo.Pasture.PastureSounds>(out var sounds)) refs.AddRange(sounds.AudioNames(where));
+                    else
+                    {
+                        refs.Add(new AudioNameReference(AudioNameKind.Bank, Demo.Pasture.PastureSounds.DefaultBank, where));
+                        refs.Add(new AudioNameReference(AudioNameKind.Event, Demo.Pasture.PastureSounds.DefaultBleatEvent, where));
+                    }
+                }
             }
         }
 

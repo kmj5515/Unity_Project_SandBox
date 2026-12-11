@@ -41,6 +41,13 @@
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>
+				<SoundBank Name="Pasture" ID="{CF862BC5-9A50-47C8-AE7A-58FA365DDF73}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Sheep_Baa" ID="{A47FA7A8-D234-4103-A049-F9E269442194}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
 			</ChildrenList>
 		</WorkUnit>
 	</SoundBanks>

@@ -74,3 +74,17 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
                           https://opengameart.org/content/25-cc0-mud-sfx
 변환: 모노 44.1 kHz 16비트, 앞 무음 제거, 고역 통과(50~80 Hz), 길이 0.3~0.5초 + 끝 페이드 60 ms,
       피크 -1.9 dBFS(기존 발소리와 같은 기준). Wwise에서는 발소리 전체를 ADPCM으로 변환한다.
+
+
+양 울음 원본 출처
+================
+
+"Sheep Baa" by AntumDeluge (https://opengameart.org/content/sheep-baa)
+라이선스: CC0 1.0 - 표기 의무 없음
+
+  Sheep_Baa_01.wav  <- sheep_baa.flac (원래 높이, 0.87초)
+  Sheep_Baa_02.wav  <- sheep_baa.flac 3반음 올림(리샘플, 0.73초, 어린 양 느낌)
+  Sheep_Baa_03.wav  <- sheep_baa.flac 2반음 내림(리샘플, 0.98초)
+
+변환: 모노, -60 dB 아래 앞뒤 자르기, 피크 0.8로 정규화, 5 ms 페이드 인 / 10 ms 페이드 아웃, 16비트 44.1 kHz WAV.
+      원본이 한 마리 한 번뿐이라 높이를 바꾼 변형으로 3개를 만들었다. Wwise에서 높이를 조금 더 무작위로 흔든다.
