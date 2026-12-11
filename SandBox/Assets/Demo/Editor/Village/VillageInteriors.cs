@@ -252,7 +252,8 @@ namespace Demo.Editor
 
         private static void BuildShell(Transform room, float doorX, Palette p)
         {
-            Box(room, "Floor", new Vector3(0f, -0.1f, 0f), new Vector3(RoomWidth, 0.2f, RoomDepth), p.Floor);
+            var floor = Box(room, "Floor", new Vector3(0f, -0.1f, 0f), new Vector3(RoomWidth, 0.2f, RoomDepth), p.Floor);
+            floor.AddComponent<Audio.FootstepSurface>().SetSurface(WoodSurface); // 나무 바닥 발소리
             // 바닥 널: 얇은 줄로 결을 낸다.
             for (float x = -RoomWidth * 0.5f + 1f; x < RoomWidth * 0.5f; x += 1f)
                 Box(room, "Plank", new Vector3(x, 0.002f, 0f), new Vector3(0.04f, 0.004f, RoomDepth), p.DarkWood, collider: false);

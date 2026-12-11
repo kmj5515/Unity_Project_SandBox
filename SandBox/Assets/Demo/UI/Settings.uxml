@@ -48,5 +48,14 @@
             <ui:Label name="display-quality-value" text="—" class="pm-step__value" />
             <ui:Button name="display-quality-next" text="▶" class="pm-step" />
         </ui:VisualElement>
+
+        <!-- 해상도·창 모드를 바꾸면 나타난다. 시간 안에 '유지'를 누르지 않으면 원래대로 돌아간다 -->
+        <ui:VisualElement name="display-confirm" class="pm-confirm" style="display: none;">
+            <ui:Label name="display-confirm-text" text="" class="pm-confirm__text" />
+            <ui:VisualElement class="pm-confirm__buttons">
+                <ui:Button name="display-keep" text="유지" class="pm-button pm-button--primary pm-confirm__button" />
+                <ui:Button name="display-revert" text="되돌리기" class="pm-button pm-confirm__button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

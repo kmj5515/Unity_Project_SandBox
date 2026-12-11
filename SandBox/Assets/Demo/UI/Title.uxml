@@ -4,6 +4,8 @@
     <Style src="SaveSlots.uss" />
     <Style src="Title.uss" />
     <ui:VisualElement name="root" class="pm-root title-root">
+        <!-- 배경(코드로 그림, 입력 받지 않음). 메뉴보다 먼저 와야 뒤에 깔린다. -->
+        <Demo.TitleBackdrop name="backdrop" picking-mode="Ignore" />
         <ui:VisualElement class="title-column">
             <ui:Label text="SandBox" class="title-logo" />
             <ui:Label text="마을 산책 데모" class="title-subtitle" />
@@ -16,6 +18,7 @@
                 <ui:Button name="new-button" text="새 게임" class="pm-button pm-button--gap" />
                 <ui:Button name="load-button" text="불러오기" class="pm-button pm-button--gap" />
                 <ui:Button name="settings-button" text="설정" class="pm-button pm-button--gap" />
+                <ui:Button name="credits-button" text="크레딧" class="pm-button pm-button--gap" />
                 <ui:Button name="quit-button" text="종료" class="pm-button pm-button--quit pm-button--gap-large" />
             </ui:VisualElement>
 
@@ -30,6 +33,82 @@
                 <ui:Label text="설정" class="pm-title" />
                 <ui:Instance template="Settings" name="settings" />
                 <ui:Button name="settings-back-button" text="돌아가기" class="pm-button pm-button--gap-large ui-back" />
+                <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
+            </ui:VisualElement>
+
+            <!-- 크레딧. 글은 여기서 고친다. 항목(credits-entry)은 패드로 옮겨 다니며 스크롤된다.
+                 사운드 출처는 HelloWorld_WwiseProject/Originals/SFX/CREDITS.txt 와 맞춘다. -->
+            <ui:VisualElement name="credits-panel" class="pm-panel title-panel pm-panel--hidden">
+                <ui:Label text="크레딧" class="pm-title" />
+                <ui:ScrollView name="credits-scroll" class="credits-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" touch-scroll-type="Clamped" mouse-wheel-scroll-size="60">
+                    <ui:Label text="제작" class="credits-heading credits-heading--first" />
+                    <ui:VisualElement name="credits-developer" class="credits-entry" focusable="true">
+                        <!-- 개발자 이름을 넣으려면 아래 credits-developer-name 의 text를 고친다. -->
+                        <ui:Label name="credits-developer-name" text="개발" class="credits-entry__name" />
+                    </ui:VisualElement>
+
+                    <ui:Label text="엔진·도구" class="credits-heading" />
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="Unity 6" class="credits-entry__name" />
+                        <ui:Label text="Universal Render Pipeline (URP) · UI Toolkit · Input System · Addressables" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="Wwise 2026.1" class="credits-entry__name" />
+                        <ui:Label text="Audiokinetic Inc." class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="UniTask" class="credits-entry__name" />
+                        <ui:Label text="Cysharp, Inc. · MIT 라이선스" class="credits-entry__detail" />
+                    </ui:VisualElement>
+
+                    <ui:Label text="사운드" class="credits-heading" />
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="발소리 · 잔디, 길" class="credits-entry__name" />
+                        <ui:Label text="Kenney &quot;Impact Sounds&quot; 1.0 · CC0 1.0&#10;www.kenney.nl/assets/impact-sounds" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="발소리 · 나무 바닥" class="credits-entry__name" />
+                        <ui:Label text="&quot;Different steps on wood, stone, leaves, gravel and mud&quot; by TinyWorlds · CC0 1.0&#10;opengameart.org/node/5701&#10;&quot;Steps in wood floor&quot; by mikeask · CC0 1.0&#10;opengameart.org/content/steps-in-wood-floor" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="발소리 · 눈" class="credits-entry__name" />
+                        <ui:Label text="&quot;42 Snow and Gravel Footsteps&quot; (Corsica_S 녹음, Iwan Gabovitch 추출) · CC0 1.0&#10;opengameart.org/content/42-snow-and-gravel-footsteps" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="발소리 · 젖은 땅" class="credits-entry__name" />
+                        <ui:Label text="&quot;25 CC0 mud sfx&quot; by rubberduck · CC0 1.0&#10;opengameart.org/content/25-cc0-mud-sfx" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="숲 앰비언스" class="credits-entry__name" />
+                        <ui:Label text="&quot;Forest Ambience&quot; by TinyWorlds · CC0 1.0&#10;opengameart.org/content/forest-ambience" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="마을 앰비언스" class="credits-entry__name" />
+                        <ui:Label text="&quot;Birds and Wind - Ambient&quot; by Spring Spring · CC0 1.0&#10;opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="비" class="credits-entry__name" />
+                        <ui:Label text="&quot;Rain (loopable)&quot; by Ylmir · CC0 1.0&#10;opengameart.org/content/rain-loopable" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="바람" class="credits-entry__name" />
+                        <ui:Label text="&quot;wind whoosh loop&quot; by SketchMan3 · CC0 1.0&#10;opengameart.org/content/wind-whoosh-loop" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="돌풍" class="credits-entry__name" />
+                        <ui:Label text="&quot;Wind&quot; by IgnasD · CC0 1.0&#10;opengameart.org/content/wind" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="천둥" class="credits-entry__name" />
+                        <ui:Label text="&quot;Rain + Long Thunder&quot; by WuxiaScrub · CC0 1.0&#10;opengameart.org/content/rain-long-thunder" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="credits-entry" focusable="true">
+                        <ui:Label text="메뉴 효과음" class="credits-entry__name" />
+                        <ui:Label text="외부 음원 없음 · ffmpeg aevalsrc로 합성한 사인 톤" class="credits-entry__detail" />
+                    </ui:VisualElement>
+                    <ui:Label text="외부 음원은 모두 CC0 1.0(표기 의무 없음)이지만 고마움을 담아 적습니다. 원본과 변환 내역은 HelloWorld_WwiseProject/Originals/SFX/CREDITS.txt에 있습니다." class="credits-note" />
+                </ui:ScrollView>
+                <ui:Button name="credits-back-button" text="돌아가기" class="pm-button pm-button--gap-large ui-back" />
                 <ui:Label text="Esc / B  돌아가기" class="pm-hint" />
             </ui:VisualElement>
 

@@ -209,6 +209,29 @@
     -unity-text-align: middle-center;
 }
 
+/* ── 화면 변경 확인(유지 / 되돌리기) ── */
+.pm-confirm {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: rgba(110, 190, 255, 0.1);
+}
+.pm-confirm__text {
+    margin: 0 0 10px 0;
+    padding: 0;
+    font-size: 16px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+.pm-confirm__buttons {
+    flex-direction: row;
+}
+.pm-confirm__button {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 4px;
+}
+
 .pm-hint {
     margin: 12px 0 0 0;
     padding: 0;

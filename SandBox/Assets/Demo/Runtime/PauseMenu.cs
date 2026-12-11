@@ -17,6 +17,7 @@ namespace Demo
     ///    패드 Start는 이 메뉴가 직접 받는다(게임 입력이 허용될 때 열고, 열려 있으면 뒤로가기와 같다).
     ///  - Esc·패드 B(스택의 뒤로가기)는 하위 화면(저장·설정)이면 돌아가기, 아니면 메뉴 닫기.
     ///  - 게임을 멈추는 것도 이 메뉴가 아니라 스택의 일시정지 결과로 한다(DemoUIRouting → GamePause).
+    ///  - 창이 포커스를 잃으면(빌드에서만, 기본) 이 메뉴를 연다. 다른 화면이 떠 있으면 그 화면이 이미 게임을 막고 있으므로 두지 않는다.
     ///
     /// 소리: GamePause가 바뀌면 게임 소리를 멈추고(IAudioService.SetPaused) 일시정지 RTPC(기본 Game_Paused = 1)를 보내
     /// Wwise가 환경음을 낮춘다. 메뉴 효과음은 일시정지를 무시하고(UiSounds → PostEventIgnoringPause) UI 버스로 들린다.
@@ -36,6 +37,10 @@ namespace Demo
         [SerializeField] private string titleScene = TitleMenu.DefaultSceneName;
         [Tooltip("단축키를 받아도 되는지 물어볼 UI 라우터. 비우면 씬에서 찾는다")]
         [SerializeField] private UIRouter uiRouter;
+        [Tooltip("창이 포커스를 잃으면(Alt+Tab 등) 이 메뉴를 열어 게임을 멈춘다. 백그라운드 실행이 켜져 있어 없으면 게임이 계속 돈다")]
+        [SerializeField] private bool pauseOnFocusLoss = true;
+        [Tooltip("에디터에서도 포커스를 잃으면 멈출지. 다른 에디터 창을 누를 때마다 멈추므로 기본은 끔")]
+        [SerializeField] private bool pauseOnFocusLossInEditor;
 
         public const string DefaultPausedRtpc = "Game_Paused";
 
@@ -149,6 +154,14 @@ namespace Demo
             return true;
         }
 
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus || !pauseOnFocusLoss || (Application.isEditor && !pauseOnFocusLossInEditor)) return;
+            // 메뉴·확인창·꾸미기 화면이 이미 떠 있거나(그 화면이 게임을 막고 있다) 씬 전환 중이면 그대로 둔다.
+            if (leaving || IsOpen || SceneTransition.IsBusy) return;
+            if (uiRouter == null || uiRouter.GameplayInputAllowed) Open();
+        }
+
         private void OnStartPressed(InputAction.CallbackContext _)
         {
             if (leaving) return;
@@ -236,6 +249,7 @@ namespace Demo
             if (view.SettingsRoot != null) settings = new SettingsPanel(view.SettingsRoot, Volume, display ??= new DisplaySettings());
             sounds?.Attach(root, () => IsOpen && !leaving);
             UiFonts.Apply(root, font, osFontFamilies);
+            InputPrompts.BindHints(root);
             view.SetAvailable(saves != null, CanGoToTitle);
             view.SetOpen(IsVisible);
         }

@@ -6,6 +6,7 @@ namespace Demo
 {
     /// <summary>
     /// 문 앞에 섰을 때 화면 아래에 뜨는 "[E] 들어가기" 안내. UI 스택 밖의 작은 문서 하나다(입력을 받지 않는다).
+    /// 키 글자는 마지막으로 쓴 장치를 따른다(키보드 E, Xbox 패드 X, 플레이스테이션 패드 □). <see cref="InputPrompts"/>
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     [DisallowMultipleComponent]
@@ -13,9 +14,9 @@ namespace Demo
     {
         [Tooltip("한글 폰트 에셋. 비우면 OS 글꼴")]
         [SerializeField] private FontAsset font;
-        [SerializeField] private string keyLabel = "E";
 
         private VisualElement box;
+        private Label key;
         private Label text;
         private string shown;
 
@@ -41,7 +42,7 @@ namespace Demo
             pill.style.paddingTop = pill.style.paddingBottom = 9;
             SetRadius(pill, 12);
 
-            var key = new Label(keyLabel) { pickingMode = PickingMode.Ignore };
+            key = new Label(InputPrompts.Interact()) { pickingMode = PickingMode.Ignore };
             key.style.fontSize = 22;
             key.style.color = new Color(0.08f, 0.09f, 0.12f);
             key.style.backgroundColor = new Color(0.95f, 0.93f, 0.86f);
@@ -61,13 +62,24 @@ namespace Demo
             box.Add(pill);
             root.Add(box);
             Hide();
+            InputPrompts.Changed += OnSchemeChanged;
         }
 
         private void OnDisable()
         {
+            InputPrompts.Changed -= OnSchemeChanged;
             box?.RemoveFromHierarchy();
             box = null;
+            key = null;
             shown = null;
+        }
+
+        /// <summary>지금 키 글자(테스트용).</summary>
+        public string KeyText => key?.text;
+
+        private void OnSchemeChanged(InputScheme scheme)
+        {
+            if (key != null) key.text = InputPrompts.Interact(scheme);
         }
 
         public void Show(string message)

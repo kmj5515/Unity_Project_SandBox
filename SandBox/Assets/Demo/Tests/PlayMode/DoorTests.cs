@@ -72,6 +72,42 @@ namespace Demo.Tests
             Assert.IsFalse(InteriorRoom.Contains(new Vector3(10f, 0f, 0f)), "위층(마을)");
         }
 
+        private sealed class RtpcLog : Audio.IAudioService
+        {
+            public readonly List<string> Calls = new();
+            public Audio.AudioPlayback PostEvent(string eventName, GameObject emitter) => default;
+            public void Stop(Audio.AudioPlayback playback, int fadeOutMs = 0) { }
+            public void StopAll(GameObject emitter) { }
+            public void SetSwitch(string group, string value, GameObject emitter) { }
+            public void SetState(string group, string value) { }
+            public void SetRtpc(string name, float value, GameObject emitter = null) => Calls.Add($"{name}={value:0}");
+            public void SetAuxSend(string bus, float level, GameObject emitter) { }
+        }
+
+        [UnityTest]
+        public IEnumerator ShelterAudio_SendsIndoorRtpcOnlyOnChange()
+        {
+            var room = Make("Room", new Vector3(0f, -60f, 0f)).AddComponent<InteriorRoom>();
+            room.LocalBounds = new Bounds(new Vector3(0f, 1.5f, 0f), new Vector3(10f, 4f, 8f));
+            var player = Make("Player", new Vector3(0f, 0f, 0f));
+            var shelter = player.AddComponent<ShelterAudio>();
+            var audio = new RtpcLog();
+
+            shelter.Initialize(audio, null);
+            CollectionAssert.AreEqual(new[] { "Player_Indoor=0" }, audio.Calls, "시작하면 바로 지금 값을 보낸다");
+            yield return null;
+            Assert.AreEqual(1, audio.Calls.Count, "같은 값은 다시 보내지 않는다");
+
+            player.transform.position = new Vector3(1f, -59f, 0f);
+            yield return null;
+            Assert.IsTrue(shelter.IsIndoor);
+            Assert.AreEqual("Player_Indoor=1", audio.Calls[^1]);
+
+            shelter.enabled = false; // 사라질 때 바깥으로 돌려 둔다
+            Assert.AreEqual("Player_Indoor=0", audio.Calls[^1]);
+            Assert.AreEqual(3, audio.Calls.Count);
+        }
+
         [UnityTest]
         public IEnumerator UseDoor_MovesPlayerInFrontOfOtherDoor()
         {

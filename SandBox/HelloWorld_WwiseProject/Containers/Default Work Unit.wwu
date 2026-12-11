@@ -213,6 +213,7 @@
 				</Sound>
 				<SwitchContainer Name="Footstep" ID="{3042AFF0-6A4F-4D50-9BF8-007A58C1ACBF}" ShortID="551118881">
 					<PropertyList>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
 						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
 						<Property Name="Volume" Type="Real64">
 							<ValueList>
@@ -222,7 +223,7 @@
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">
-							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+							<ObjectRef Name="ADPCM As Input" ID="{844B7EC4-A8FF-43AD-821E-25B9459D4413}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
 						</Reference>
 						<Reference Name="DefaultSwitchOrState">
 							<ObjectRef Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}" WorkUnitID="{4CA4A8A4-3AD3-49F5-A875-BFAA08993683}"/>
@@ -238,6 +239,32 @@
 						<RandomSequenceContainer Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}" ShortID="917443546">
 							<PropertyList>
 								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{DA0960BB-63D2-4A33-AE62-A56A248E7366}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="Volume" Type="Real64">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{AD803A76-CCC9-46FF-A10D-330E5069CB8F}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -315,10 +342,112 @@
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{2E93B592-6D72-46FA-A52E-860FF8DEBFB3}" ShortID="43175121">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{005D6978-97B5-41BA-8824-3BCEF98B4396}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>40</XPos>
+																<YPos>-5</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>-12</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+									<RTPC Name="" ID="{CDB79D05-0450-4FDD-B6B1-FEE188F31440}" ShortID="467214680">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Lowpass"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{7B24B443-D4B0-4ACB-9DB3-8EECF36D8B42}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="65537"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>40</XPos>
+																<YPos>15</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>35</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
 						</RandomSequenceContainer>
 						<RandomSequenceContainer Name="Footstep_Dirt" ID="{91480325-85D8-4CC9-9741-4176ED7D5174}" ShortID="97474304">
 							<PropertyList>
 								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{485F4982-7C52-45DA-BCB8-13E9B887EA67}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="Volume" Type="Real64">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{E59B666D-940B-44AF-A894-86976108EBE3}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -396,83 +525,309 @@
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{EC6CCB93-0CAF-4BDC-8BB6-55F4689851A6}" ShortID="196774111">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{DBBFA75E-53D6-41AB-BDCC-F19619119893}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>40</XPos>
+																<YPos>-5</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>-12</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+									<RTPC Name="" ID="{13851938-A69E-483D-8175-F9C3C482DDED}" ShortID="358996380">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Lowpass"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{D78D5AF6-FEAF-496E-B329-F7A2DE33A3C4}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="65537"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>40</XPos>
+																<YPos>15</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>35</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+						<RandomSequenceContainer Name="Footstep_Wood" ID="{F440D92C-6554-4597-9359-3B1C777D4BB1}" ShortID="245906466">
+							<PropertyList>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{DF828500-61B7-486C-BF35-AB9C7A04822E}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+								<Property Name="Volume" Type="Real64">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{838EE768-26A2-49E9-A76C-7502ABC9F6A6}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Footstep_Wood_01" ID="{9D4A5067-B864-474F-B75D-EBD88EE29338}" ShortID="233778611">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_01" ID="{5AA640C2-CC7E-4EE8-B58D-7F8D574650E7}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="742575049"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_01" ID="{5AA640C2-CC7E-4EE8-B58D-7F8D574650E7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_02" ID="{0D0489BA-9E99-4212-915C-ADA142189D4D}" ShortID="1016551546">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_02" ID="{E8879D71-B1CE-4EF0-852E-43357E2E3EC7}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="386629801"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_02" ID="{E8879D71-B1CE-4EF0-852E-43357E2E3EC7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_03" ID="{FC3E39FC-1AB1-4BD4-B626-EA7F275F5886}" ShortID="122476437">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_03" ID="{25EC0E6C-21BD-401E-8838-6F655C45A70A}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="223569179"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_03" ID="{25EC0E6C-21BD-401E-8838-6F655C45A70A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_04" ID="{0D49AF6F-0D1D-49FD-A72E-BA8E3DD5CF11}" ShortID="625859809">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_04" ID="{8F6BA298-3A60-4EF8-BAE3-C4F90EB165DC}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="279545525"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_04" ID="{8F6BA298-3A60-4EF8-BAE3-C4F90EB165DC}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_05" ID="{4FA11068-9A7D-4527-9CC5-6EE2BE83AAFF}" ShortID="1061738613">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_05" ID="{FB389D08-EB13-47CB-B0ED-C68D9550DABF}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="534218488"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_05" ID="{FB389D08-EB13-47CB-B0ED-C68D9550DABF}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_06" ID="{834B074D-50D9-45A8-88FF-1B120CC6E3B4}" ShortID="305637253">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_06" ID="{A9E9E553-3682-4CA4-A4CB-CD881DA05CFB}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="562661800"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_06" ID="{A9E9E553-3682-4CA4-A4CB-CD881DA05CFB}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_07" ID="{9DBF9F4B-F096-411C-B71E-737F4E92ED7D}" ShortID="892449725">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_07" ID="{C9033FA6-8127-4EF2-833C-865EFF48DCB4}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="677217539"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_07" ID="{C9033FA6-8127-4EF2-833C-865EFF48DCB4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wood_08" ID="{6724EEE7-BB5B-413B-BF74-91B1E1C416BA}" ShortID="581277091">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wood_08" ID="{A26E1993-AC46-4837-9029-2AB3D91DE14C}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wood_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="502440566"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wood_08" ID="{A26E1993-AC46-4837-9029-2AB3D91DE14C}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
 						</RandomSequenceContainer>
 					</ChildrenList>
-					<ObjectLists>
-						<ObjectList Name="RTPC">
-							<RTPC Name="" ID="{ECB6E078-C1F0-4B94-AA5D-AA29BAFF9649}" ShortID="771162660">
-								<PropertyList>
-									<Property Name="PropertyName" Type="string" Value="Lowpass"/>
-								</PropertyList>
-								<ReferenceList>
-									<Reference Name="ControlInput">
-										<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
-									</Reference>
-									<Reference Name="Curve">
-										<Custom>
-											<Curve Name="" ID="{9C19C3AB-A5A3-4AD4-8286-5F4BD2E10D72}">
-												<PropertyList>
-													<Property Name="Flags" Type="int32" Value="65537"/>
-												</PropertyList>
-												<PointList>
-													<Point>
-														<XPos>0</XPos>
-														<YPos>0</YPos>
-														<Flags>5</Flags>
-													</Point>
-													<Point>
-														<XPos>30</XPos>
-														<YPos>12</YPos>
-														<Flags>0</Flags>
-													</Point>
-													<Point>
-														<XPos>100</XPos>
-														<YPos>35</YPos>
-														<Flags>37</Flags>
-													</Point>
-												</PointList>
-											</Curve>
-										</Custom>
-									</Reference>
-								</ReferenceList>
-							</RTPC>
-							<RTPC Name="" ID="{1E49EE68-0B8A-4D5F-93BA-3E52E22949BE}" ShortID="458207482">
-								<PropertyList>
-									<Property Name="PropertyName" Type="string" Value="Volume"/>
-								</PropertyList>
-								<ReferenceList>
-									<Reference Name="ControlInput">
-										<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
-									</Reference>
-									<Reference Name="Curve">
-										<Custom>
-											<Curve Name="" ID="{E908E33E-FFDD-4BA9-876E-E8E9EA44D5F7}">
-												<PropertyList>
-													<Property Name="Flags" Type="int32" Value="3"/>
-												</PropertyList>
-												<PointList>
-													<Point>
-														<XPos>0</XPos>
-														<YPos>0</YPos>
-														<Flags>5</Flags>
-													</Point>
-													<Point>
-														<XPos>100</XPos>
-														<YPos>-4</YPos>
-														<Flags>37</Flags>
-													</Point>
-												</PointList>
-											</Curve>
-										</Custom>
-									</Reference>
-								</ReferenceList>
-							</RTPC>
-						</ObjectList>
-					</ObjectLists>
 					<GroupingInfo>
 						<GroupingBehaviorList>
 							<GroupingBehavior>
 								<ItemRef Name="Footstep_Dirt" ID="{91480325-85D8-4CC9-9741-4176ED7D5174}"/>
+							</GroupingBehavior>
+							<GroupingBehavior>
+								<ItemRef Name="Footstep_Wood" ID="{F440D92C-6554-4597-9359-3B1C777D4BB1}"/>
 							</GroupingBehavior>
 							<GroupingBehavior>
 								<ItemRef Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}"/>
@@ -489,6 +844,12 @@
 								<SwitchRef Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}"/>
 								<ItemList>
 									<ItemRef Name="Footstep_Grass" ID="{52937DD6-A1DD-4C51-9657-3288F15BB38D}"/>
+								</ItemList>
+							</Grouping>
+							<Grouping>
+								<SwitchRef Name="Wood" ID="{486AEBF2-DD1F-471B-8FC3-6135D1C7E3A9}"/>
+								<ItemList>
+									<ItemRef Name="Footstep_Wood" ID="{F440D92C-6554-4597-9359-3B1C777D4BB1}"/>
 								</ItemList>
 							</Grouping>
 						</GroupingList>
@@ -1079,6 +1440,637 @@
 						</Sound>
 					</ChildrenList>
 				</PropertyContainer>
+				<BlendContainer Name="Footstep_Weather" ID="{4D8BDF88-33A9-4044-B5D0-70EE58459290}" ShortID="544572381">
+					<PropertyList>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-2</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="ADPCM As Input" ID="{844B7EC4-A8FF-43AD-821E-25B9459D4413}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="SFX" ID="{34EF0D49-BFF0-416D-9379-9440C102913D}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<RandomSequenceContainer Name="Footstep_Snow" ID="{070616CE-D7FC-4AF0-84D6-4571BBBD08C0}" ShortID="876643311">
+							<PropertyList>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{22BCA35D-44A9-42F6-B850-B76D5E504EE2}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+								<Property Name="Volume" Type="Real64">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{68E7117D-6376-4E5F-AE4F-5A377E82EE95}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Footstep_Snow_01" ID="{F67201C6-4E90-4DEA-8E67-54AF49EC479A}" ShortID="119230950">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_01" ID="{A39EA702-713C-46A8-B49F-D68ADAEC98C5}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="923420356"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_01" ID="{A39EA702-713C-46A8-B49F-D68ADAEC98C5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_02" ID="{21451B60-3798-423E-AC42-65CDD37B74D7}" ShortID="212507344">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_02" ID="{799DB1A5-077D-4C5F-89ED-42935FDCD6F2}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="763693059"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_02" ID="{799DB1A5-077D-4C5F-89ED-42935FDCD6F2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_03" ID="{F4247004-D693-4C00-A0D2-9D909E54BFB8}" ShortID="67736497">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_03" ID="{589B9E47-89C7-4558-BA3B-47AA10BDDE96}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="1063024687"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_03" ID="{589B9E47-89C7-4558-BA3B-47AA10BDDE96}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_04" ID="{3CDA3C0A-656F-4178-A7EC-D8D44E83417F}" ShortID="294696961">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_04" ID="{17971393-212E-457C-8EFB-3376D40145B2}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="613152240"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_04" ID="{17971393-212E-457C-8EFB-3376D40145B2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_05" ID="{45C120FF-BC22-4978-AC81-1FCB7608AC27}" ShortID="667637414">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_05" ID="{8F91A7DA-CF10-40BC-8CFD-46A1E3731212}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="657820796"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_05" ID="{8F91A7DA-CF10-40BC-8CFD-46A1E3731212}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_06" ID="{468061A1-ED34-425D-B49C-8CB7706090E5}" ShortID="785601598">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_06" ID="{4ED9574D-44E8-4C54-847F-C5778D07A74A}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="264005836"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_06" ID="{4ED9574D-44E8-4C54-847F-C5778D07A74A}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_07" ID="{CF9B26D4-C688-4220-88D4-248FAC6B57AB}" ShortID="743334966">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_07" ID="{85322972-6A56-4D3F-AEF0-5FA285C7380D}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="36175746"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_07" ID="{85322972-6A56-4D3F-AEF0-5FA285C7380D}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Snow_08" ID="{BE70035A-CE82-439A-8D87-3E2C0FFD756E}" ShortID="834378154">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Snow_08" ID="{83141B3E-76E0-4851-89DB-825CA0851DA7}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Snow_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="143435883"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Snow_08" ID="{83141B3E-76E0-4851-89DB-825CA0851DA7}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{06B1B584-A5C9-41A6-B03B-99C35537EE9E}" ShortID="27247572">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{7C0FC2DC-BDBD-4040-9D37-C4CE4DF39F42}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-96</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>8</XPos>
+																<YPos>-30</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>30</XPos>
+																<YPos>-10</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>60</XPos>
+																<YPos>-3</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+						<RandomSequenceContainer Name="Footstep_Wet" ID="{B47CBD37-9C9F-44BE-9E01-2569AEF2EE8E}" ShortID="733701676">
+							<PropertyList>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{B69578DD-D4F9-4FC7-B880-6B6AB928AC57}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-6</Value>
+									</ValueList>
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{CF90D2AD-26E9-4EED-AEBB-0E9DFEC205E1}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Footstep_Wet_01" ID="{C399E2A3-2AB6-44FE-9EA2-0BD335D3CFD5}" ShortID="816611475">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_01" ID="{3A30467F-29CA-48A9-A83D-69A3A10CDDC6}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="20880743"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_01" ID="{3A30467F-29CA-48A9-A83D-69A3A10CDDC6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_02" ID="{F9F44F65-9964-4256-B319-5BB74D9C06E6}" ShortID="442881492">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_02" ID="{C91CCDE6-B3A5-4E9F-99CF-8F8A217F4356}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="773446087"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_02" ID="{C91CCDE6-B3A5-4E9F-99CF-8F8A217F4356}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_03" ID="{5BF0506A-0789-4A61-A3D4-CF9049D06284}" ShortID="189989214">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_03" ID="{AB905613-F67E-4EA7-A33B-8DE054E5E221}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="311849972"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_03" ID="{AB905613-F67E-4EA7-A33B-8DE054E5E221}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_04" ID="{46E9A0D7-9A7C-4EA1-A82C-E526F31BB3BD}" ShortID="388762092">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_04" ID="{A35B05B0-587C-4671-B2B4-3775B85DCCCA}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_04.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="307291256"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_04" ID="{A35B05B0-587C-4671-B2B4-3775B85DCCCA}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_05" ID="{56F8414B-D998-44BC-8096-35FAEF301385}" ShortID="721799248">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_05" ID="{8628C470-7C3A-4BD2-B371-51169A638136}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_05.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="370229488"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_05" ID="{8628C470-7C3A-4BD2-B371-51169A638136}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_06" ID="{AF6C362E-BFF7-4145-AF1E-BFEBDDD998C5}" ShortID="460858589">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_06" ID="{CCFCF868-4614-4092-BFFD-E97885BD99C6}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_06.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="995040210"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_06" ID="{CCFCF868-4614-4092-BFFD-E97885BD99C6}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_07" ID="{3A7E20B8-0CAF-4963-AB6A-DD5DF7BFF262}" ShortID="3667720">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_07" ID="{66CA8FE3-D878-4B4F-B595-8225041137F5}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_07.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="618139523"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_07" ID="{66CA8FE3-D878-4B4F-B595-8225041137F5}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Footstep_Wet_08" ID="{F1D63051-5B63-49F6-AAF6-F2B826271B80}" ShortID="892622681">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Footstep_Wet_08" ID="{70C257FB-F346-4598-943E-B5DF1529F321}">
+											<Language>SFX</Language>
+											<AudioFile>Footsteps\Footstep_Wet_08.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="605077044"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Footstep_Wet_08" ID="{70C257FB-F346-4598-943E-B5DF1529F321}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{0975988C-E036-4065-B16A-00944FCAB916}" ShortID="227122392">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Ground_Wetness" ID="{741E613E-F3A0-467F-B1D1-8D17CA86C9B1}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{683C999C-A17F-4C03-B709-024AA559219F}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>-96</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>10</XPos>
+																<YPos>-30</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>40</XPos>
+																<YPos>-10</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>0</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+									<RTPC Name="" ID="{84B0A51B-1928-49A6-93D3-36CC8B2DE7D2}" ShortID="327592282">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Volume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Snow_Cover" ID="{E62151F1-0088-4E41-BEFA-821BBCCF8B76}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{ADAA5168-93AD-4D1D-B882-F942AA8FDF3C}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>30</XPos>
+																<YPos>-8</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>70</XPos>
+																<YPos>-96</YPos>
+																<Flags>0</Flags>
+															</Point>
+															<Point>
+																<XPos>100</XPos>
+																<YPos>-96</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
+					</ChildrenList>
+					<ObjectLists>
+						<ObjectList Name="RTPC">
+							<RTPC Name="" ID="{7345F9E7-FFDB-4B8E-ACCC-245FABACA829}" ShortID="139583798">
+								<PropertyList>
+									<Property Name="PropertyName" Type="string" Value="Volume"/>
+								</PropertyList>
+								<ReferenceList>
+									<Reference Name="ControlInput">
+										<ObjectRef Name="Player_Indoor" ID="{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+									</Reference>
+									<Reference Name="Curve">
+										<Custom>
+											<Curve Name="" ID="{426FCAD5-E070-42F1-B4AF-2DB184FB0BDA}">
+												<PropertyList>
+													<Property Name="Flags" Type="int32" Value="3"/>
+												</PropertyList>
+												<PointList>
+													<Point>
+														<XPos>0</XPos>
+														<YPos>0</YPos>
+														<Flags>5</Flags>
+													</Point>
+													<Point>
+														<XPos>1</XPos>
+														<YPos>-96</YPos>
+														<Flags>37</Flags>
+													</Point>
+												</PointList>
+											</Curve>
+										</Custom>
+									</Reference>
+								</ReferenceList>
+							</RTPC>
+						</ObjectList>
+					</ObjectLists>
+				</BlendContainer>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

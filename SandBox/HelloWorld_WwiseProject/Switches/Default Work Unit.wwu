@@ -7,6 +7,7 @@
 					<ChildrenList>
 						<Switch Name="Grass" ID="{1A35AADB-2B57-4DE7-8759-43430925C420}"/>
 						<Switch Name="Dirt" ID="{B92C6695-30AA-4E05-8B01-DFEA72581A8B}"/>
+						<Switch Name="Wood" ID="{486AEBF2-DD1F-471B-8FC3-6135D1C7E3A9}"/>
 					</ChildrenList>
 				</SwitchGroup>
 			</ChildrenList>

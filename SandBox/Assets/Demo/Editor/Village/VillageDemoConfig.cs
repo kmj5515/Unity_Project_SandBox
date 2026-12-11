@@ -43,6 +43,8 @@ namespace Demo.Editor
         // 발소리 바닥 재질
         public const string GrassSurface = "Grass";
         public const string DirtSurface = "Dirt";
+        /// <summary>실내 나무 바닥.</summary>
+        public const string WoodSurface = "Wood";
 
         public static void EnsureFolder(string path)
         {

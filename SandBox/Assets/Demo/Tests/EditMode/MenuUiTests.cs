@@ -42,6 +42,53 @@ namespace Demo.Tests
 
         [Test]
         public void Size_FormatsWithTimesSign() => Assert.AreEqual("1920 × 1080", S(1920, 1080).ToString());
+
+        [Test]
+        public void ScreenChange_RevertsAfterTimeout()
+        {
+            var display = new DisplaySettings();
+            bool original = display.Fullscreen;
+            display.ToggleFullscreen();
+            Assert.IsTrue(display.HasPendingScreenChange);
+            Assert.AreEqual(!original, display.Fullscreen);
+            Assert.AreEqual(DisplaySettings.ConfirmSeconds, display.PendingSecondsLeft);
+
+            Assert.IsFalse(display.TickPending(DisplaySettings.ConfirmSeconds - 1f));
+            Assert.IsTrue(display.TickPending(1.5f), "시간이 다 되면 되돌린다");
+            Assert.AreEqual(original, display.Fullscreen);
+            Assert.IsFalse(display.HasPendingScreenChange);
+            Assert.IsFalse(display.TickPending(1f), "대기 중이 아니면 아무것도 하지 않는다");
+        }
+
+        [Test]
+        public void ScreenChange_RepeatedChangesRevertToFirstAndResetTimer()
+        {
+            var display = new DisplaySettings();
+            bool original = display.Fullscreen;
+            display.ToggleFullscreen();
+            display.TickPending(6f);
+            display.ToggleFullscreen(); // 다시 바꾸면 시간은 새로 세고, 되돌아갈 곳은 처음 화면
+            Assert.AreEqual(DisplaySettings.ConfirmSeconds, display.PendingSecondsLeft);
+            display.ToggleFullscreen();
+            display.RevertScreen();
+            Assert.AreEqual(original, display.Fullscreen);
+        }
+
+        [Test]
+        public void ScreenChange_KeepClearsPending()
+        {
+            var display = new DisplaySettings();
+            bool original = display.Fullscreen;
+            display.ToggleFullscreen();
+            display.KeepScreen();
+            Assert.IsFalse(display.HasPendingScreenChange);
+            Assert.IsFalse(display.TickPending(100f));
+            Assert.AreEqual(!original, display.Fullscreen);
+            display.RevertScreen(); // 유지한 뒤에는 되돌리지 않는다
+            Assert.AreEqual(!original, display.Fullscreen);
+            display.ToggleFullscreen();
+            display.KeepScreen(); // 테스트가 바꾼 상태를 원래대로
+        }
     }
 
     public sealed class SettingsPanelTests
@@ -89,6 +136,30 @@ namespace Demo.Tests
             panel.Dispose();
             volume.Set(VolumeChannel.Master, 10);
             Assert.AreNotEqual("10%", root.Q<Label>("volume-master-value").text);
+        }
+
+        [Test]
+        public void PendingScreenChange_ShowsConfirm_DisposeReverts()
+        {
+            var root = Instantiate("Assets/Demo/UI/Settings.uxml");
+            var display = new DisplaySettings();
+            bool original = display.Fullscreen;
+            var panel = new SettingsPanel(root, new VolumeSettings(new MemoryStore()), display);
+            panel.Refresh();
+            var confirm = root.Q("display-confirm");
+            Assert.IsNotNull(confirm);
+            Assert.AreEqual(DisplayStyle.None, confirm.style.display.value);
+
+            display.ToggleFullscreen();
+            panel.Refresh(); // 화면 버튼은 클릭 이벤트가 패널에서만 와서 직접 다시 그린다
+            Assert.AreEqual(DisplayStyle.Flex, confirm.style.display.value);
+            StringAssert.Contains($"{(int)DisplaySettings.ConfirmSeconds}초", root.Q<Label>("display-confirm-text").text);
+            Assert.IsNotNull(root.Q<Button>("display-keep"));
+            Assert.IsNotNull(root.Q<Button>("display-revert"));
+
+            panel.Dispose(); // 확인하지 않고 화면이 사라지면 되돌린다
+            Assert.IsFalse(display.HasPendingScreenChange);
+            Assert.AreEqual(original, display.Fullscreen);
         }
 
         [TestCase("Assets/Demo/UI/PauseMenu.uxml")]
@@ -144,6 +215,156 @@ namespace Demo.Tests
             Assert.IsTrue(message.ClassListContains("title-message--info"));
             view.Show(TitleMenuView.Panel.Load);
             Assert.AreEqual(DisplayStyle.None, message.style.display.value); // 화면을 바꾸면 문구는 지운다
+        }
+
+        [Test]
+        public void TitleView_CreditsPanel_SwitchesAndHasBack()
+        {
+            var root = Instantiate("Assets/Demo/UI/Title.uxml");
+            var view = new TitleMenuView(root);
+            var main = root.Q("main-panel");
+            var credits = root.Q("credits-panel");
+            Assert.IsNotNull(credits);
+            Assert.IsTrue(credits.ClassListContains("pm-panel--hidden"));
+
+            // 크레딧 버튼은 종료 바로 앞
+            var creditsButton = root.Q<Button>("credits-button");
+            Assert.IsNotNull(creditsButton);
+            Assert.AreEqual(main.IndexOf(root.Q<Button>("quit-button")) - 1, main.IndexOf(creditsButton));
+
+            view.ShowCredits();
+            Assert.AreEqual(TitleMenuView.Panel.Credits, view.Current);
+            Assert.IsFalse(credits.ClassListContains("pm-panel--hidden"));
+            Assert.IsTrue(main.ClassListContains("pm-panel--hidden"));
+            Assert.IsNotNull(view.CreditsScroll);
+            var entries = view.CreditsScroll.Query(className: TitleMenuView.CreditsEntryClass).ToList();
+            Assert.IsNotEmpty(entries);
+            Assert.IsTrue(entries.All(e => e.focusable), "패드로 옮겨 다닐 수 있어야 한다");
+
+            var back = root.Q<Button>("credits-back-button");
+            Assert.IsNotNull(back);
+            Assert.IsTrue(back.ClassListContains(UiSoundHooks.BackClass));
+            Assert.IsTrue(credits.Query<Label>(className: InputPrompts.HintClass).ToList().Any(l => l.text == "Esc / B  돌아가기"));
+
+            view.Show(TitleMenuView.Panel.Main);
+            Assert.AreEqual(TitleMenuView.Panel.Main, view.Current);
+            Assert.IsTrue(credits.ClassListContains("pm-panel--hidden"));
+            Assert.IsFalse(main.ClassListContains("pm-panel--hidden"));
+        }
+
+        [Test]
+        public void TitleCredits_ListsSoundSources()
+        {
+            var credits = Instantiate("Assets/Demo/UI/Title.uxml").Q("credits-panel");
+            string text = string.Join("\n", credits.Query<Label>().ToList().Select(l => l.text));
+            // 출처는 HelloWorld_WwiseProject/Originals/SFX/CREDITS.txt 기준
+            foreach (var expected in new[]
+                     {
+                         "Kenney \"Impact Sounds\" 1.0", // 잔디·길 발소리
+                         "by TinyWorlds", "by mikeask", // 나무 바닥
+                         "Corsica_S", "Iwan Gabovitch", // 눈
+                         "by rubberduck", // 젖은 땅
+                         "\"Forest Ambience\"", "by Spring Spring", "by Ylmir", "by SketchMan3", "by IgnasD", "by WuxiaScrub",
+                         "CC0 1.0", "Audiokinetic", "UniTask",
+                     })
+                StringAssert.Contains(expected, text);
+            Assert.AreEqual("개발", credits.Q<Label>("credits-developer-name").text);
+        }
+
+        [Test]
+        public void TitleUxml_HasBackdropBehindMenu()
+        {
+            var root = Instantiate("Assets/Demo/UI/Title.uxml").Q("root");
+            var backdrop = root.Q<TitleBackdrop>("backdrop");
+            Assert.IsNotNull(backdrop);
+            Assert.AreEqual(0, root.IndexOf(backdrop), "맨 앞 자식이어야 메뉴 뒤에 그려진다");
+            Assert.IsTrue(backdrop.ClassListContains(TitleBackdrop.UssClass));
+            Assert.AreEqual(PickingMode.Ignore, backdrop.pickingMode);
+            Assert.IsNotEmpty(backdrop.Children().ToList());
+            Assert.IsTrue(backdrop.Query<VisualElement>().ToList().All(e => e.pickingMode == PickingMode.Ignore), "배경은 입력을 막지 않는다");
+            Assert.IsTrue(backdrop.Animated);
+        }
+
+        [Test]
+        public void TitleBackdrop_CanStopAnimation()
+        {
+            var backdrop = new TitleBackdrop { Animated = false };
+            Assert.IsFalse(backdrop.Animated);
+            backdrop.Animated = true;
+            Assert.IsTrue(backdrop.Animated);
+        }
+    }
+
+    public sealed class InputPromptsTests
+    {
+        private InputScheme saved;
+
+        [SetUp]
+        public void SetUp() => saved = InputPrompts.Current;
+
+        [TearDown]
+        public void TearDown() => InputPrompts.Use(saved);
+
+        [TestCase(InputScheme.KeyboardMouse, "Esc", "E")]
+        [TestCase(InputScheme.Xbox, "B", "X")]
+        [TestCase(InputScheme.PlayStation, "○", "□")]
+        public void Glyphs(InputScheme scheme, string back, string interact)
+        {
+            Assert.AreEqual(back, InputPrompts.Back(scheme));
+            Assert.AreEqual(interact, InputPrompts.Interact(scheme));
+        }
+
+        [Test]
+        public void FormatHint_ReplacesOnlyKey()
+        {
+            Assert.AreEqual("B  돌아가기", InputPrompts.FormatHint("Esc / B  돌아가기", InputScheme.Xbox));
+            Assert.AreEqual("Esc  돌아가기", InputPrompts.FormatHint("B  돌아가기", InputScheme.KeyboardMouse));
+            Assert.AreEqual("○  계속하기", InputPrompts.FormatHint("계속하기", InputScheme.PlayStation));
+        }
+
+        [Test]
+        public void BindHints_FollowsSchemeUntilDetached()
+        {
+            InputPrompts.Use(InputScheme.KeyboardMouse);
+            var root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Demo/UI/PauseMenu.uxml").Instantiate();
+            InputPrompts.BindHints(root);
+            var hints = root.Query<Label>(className: InputPrompts.HintClass).ToList();
+            Assert.IsNotEmpty(hints);
+            Assert.IsTrue(hints.All(h => h.text.StartsWith("Esc  ")), string.Join(", ", hints.Select(h => h.text)));
+
+            int heard = 0;
+            void Count(InputScheme _) => heard++;
+            InputPrompts.Changed += Count;
+            InputPrompts.Use(InputScheme.Xbox);
+            InputPrompts.Use(InputScheme.Xbox); // 같은 장치면 알리지 않는다
+            InputPrompts.Changed -= Count;
+            Assert.AreEqual(1, heard);
+            Assert.IsTrue(hints.All(h => h.text.StartsWith("B  ")));
+            Assert.AreEqual("B  계속하기", hints[0].text);
+        }
+    }
+
+    public sealed class LoadingGateTests
+    {
+        [TearDown]
+        public void TearDown() => LoadingGate.Clear();
+
+        [Test]
+        public void HoldRelease_CountsDistinctHolders()
+        {
+            LoadingGate.Clear();
+            var a = new object();
+            var b = new object();
+            Assert.IsFalse(LoadingGate.IsHeld);
+            LoadingGate.Hold(a);
+            LoadingGate.Hold(a); // 같은 주체는 한 번
+            LoadingGate.Hold(b);
+            Assert.AreEqual(2, LoadingGate.Count);
+            LoadingGate.Release(a);
+            Assert.IsTrue(LoadingGate.IsHeld);
+            LoadingGate.Release(b);
+            LoadingGate.Release(b); // 두 번 풀어도 괜찮다
+            Assert.IsFalse(LoadingGate.IsHeld);
         }
     }
 

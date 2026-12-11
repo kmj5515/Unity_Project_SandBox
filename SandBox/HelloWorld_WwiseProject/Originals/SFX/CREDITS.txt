@@ -62,3 +62,15 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
   UI_Move.wav       1500 Hz + 3000 Hz 짧은 틱 (70 ms, 빠른 감쇠)
   UI_Confirm.wav    880 Hz -> 1320 Hz 두 음 (220 ms)
   UI_Back.wav       988 Hz -> 659 Hz 두 음 (220 ms)
+
+[Footsteps] 실내 나무 바닥·눈·젖은 땅 발소리 (Originals/SFX/Footsteps) - 모두 CC0 1.0
+  Footstep_Wood_01~03  <- "Different steps on wood, stone, leaves, gravel and mud" by TinyWorlds, wood01~03.ogg
+                          https://opengameart.org/node/5701
+  Footstep_Wood_04~08  <- "Steps in wood floor" by mikeask, 0.15/0.65/1.17/2.21/2.75초에서 한 걸음씩(0.32초)
+                          https://opengameart.org/content/steps-in-wood-floor
+  Footstep_Snow_01~08  <- "42 Snow and Gravel Footsteps" (Corsica_S 녹음, Iwan Gabovitch 추출), snow_covered_gravel_01~08.flac
+                          https://opengameart.org/content/42-snow-and-gravel-footsteps
+  Footstep_Wet_01~08   <- "25 CC0 mud sfx" by rubberduck, mud_06/08/10/11/13/15/22/25.ogg (질척임 층)
+                          https://opengameart.org/content/25-cc0-mud-sfx
+변환: 모노 44.1 kHz 16비트, 앞 무음 제거, 고역 통과(50~80 Hz), 길이 0.3~0.5초 + 끝 페이드 60 ms,
+      피크 -1.9 dBFS(기존 발소리와 같은 기준). Wwise에서는 발소리 전체를 ADPCM으로 변환한다.

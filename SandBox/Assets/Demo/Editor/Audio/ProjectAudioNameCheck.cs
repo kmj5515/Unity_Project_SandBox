@@ -18,6 +18,7 @@ namespace Demo.Editor
     ///   날씨: WeatherDirector의 뱅크·이벤트·RTPC, 그리고 State 그룹과 값(계절·날씨 enum 이름)
     ///   일시정지: PauseMenu의 덕킹 RTPC
     ///   메뉴: UiSounds의 UI 뱅크·이벤트, TitleMenu의 배경 환경음 뱅크·이벤트
+    ///   실내: ShelterAudio의 실내 RTPC
     /// 패키지 검증기는 State를 모르므로 State는 SoundbanksInfo.json을 직접 읽어 본다.
     /// 심각도는 패키지 규칙을 따른다: 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
     /// </summary>
@@ -118,6 +119,10 @@ namespace Demo.Editor
                             $"{scene.path} › {pause.name} ({nameof(PauseMenu)})"));
                 foreach (var sounds in root.GetComponentsInChildren<UiSounds>(true))
                     refs.AddRange(sounds.AudioNames($"{scene.path} › {sounds.name} ({nameof(UiSounds)})"));
+                foreach (var shelter in root.GetComponentsInChildren<ShelterAudio>(true))
+                    if (!string.IsNullOrEmpty(shelter.IndoorRtpc))
+                        refs.Add(new AudioNameReference(AudioNameKind.Rtpc, shelter.IndoorRtpc,
+                            $"{scene.path} › {shelter.name} ({nameof(ShelterAudio)})"));
                 foreach (var title in root.GetComponentsInChildren<TitleMenu>(true))
                     refs.AddRange(title.AudioNames($"{scene.path} › {title.name} ({nameof(TitleMenu)})"));
             }
@@ -144,6 +149,7 @@ namespace Demo.Editor
             }
             refs.Add(new AudioNameReference(AudioNameKind.Bank, TitleMenu.DefaultAmbienceBank, $"{source} ({nameof(TitleMenu)})"));
             refs.Add(new AudioNameReference(AudioNameKind.Event, TitleMenu.DefaultAmbienceEvent, $"{source} ({nameof(TitleMenu)})"));
+            refs.Add(new AudioNameReference(AudioNameKind.Rtpc, ShelterAudio.DefaultRtpc, $"{source} ({nameof(ShelterAudio)})"));
         }
 
         /// <summary>열린 씬(없으면 코드 기본값)을 검사한다. 뱅크 정보가 없으면 null.</summary>
