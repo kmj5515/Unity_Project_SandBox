@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UiKit/Runtime/UiTheme.uss" />
+    <Style src="project://database/Assets/UiKit/Runtime/IconButton.uss" />
     <Style src="WeatherAdminScreen.uss" />
     <ui:VisualElement name="root" class="wa-root" picking-mode="Ignore">
         <!-- 닫혀 있을 때 왼쪽 아래 작은 버튼 -->

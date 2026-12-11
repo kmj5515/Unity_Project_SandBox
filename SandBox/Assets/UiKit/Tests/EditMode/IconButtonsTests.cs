@@ -21,6 +21,31 @@ namespace UiKit.Tests
         }
 
         [Test]
+        public void DecorateHud_StackedWithKeyAndTooltip()
+        {
+            var button = new Button { text = "옷 갈아입기" };
+            IconButtons.DecorateHud(button, UiIconKind.HangerShirt, "옷장", "C", "옷 갈아입기 (C)");
+            IconButtons.DecorateHud(button, UiIconKind.HangerShirt, "옷장", "C", "옷 갈아입기 (C)"); // 두 번 해도 하나씩
+
+            Assert.AreEqual("", button.text);
+            Assert.AreEqual("옷장", IconButtons.LabelOf(button));
+            Assert.AreEqual("C", IconButtons.KeyOf(button));
+            Assert.AreEqual("옷 갈아입기 (C)", button.tooltip);
+            Assert.IsTrue(button.ClassListContains(IconButtons.HudClass));
+            Assert.IsTrue(button.ClassListContains(IconButtons.StackedClass));
+            Assert.AreEqual(1, button.Query<Label>(className: IconButtons.HudKeyClass).ToList().Count);
+            Assert.AreEqual(UiIconKind.HangerShirt, button.Q<UiIconElement>(className: IconButtons.IconClass).Kind);
+        }
+
+        [Test]
+        public void DecorateHud_NoKey_TooltipFallsBackToLabel()
+        {
+            var button = IconButtons.DecorateHud(new Button(), UiIconKind.Weather, "날씨");
+            Assert.IsNull(IconButtons.KeyOf(button));
+            Assert.AreEqual("날씨", button.tooltip);
+        }
+
+        [Test]
         public void Decorate_Twice_KeepsSingleIconAndLabel()
         {
             var button = IconButtons.Create(UiIconKind.Save, "저장", null);

@@ -41,6 +41,33 @@ namespace UiKit
             return button;
         }
 
+        public const string HudClass = "ui-hud-button";
+        public const string HudKeyClass = "ui-hud-button__key";
+
+        /// <summary>
+        /// 게임 화면 구석의 정사각형 버튼: 아이콘 위, 짧은 이름(두 글자쯤) 아래, 단축키는 오른쪽 위에 작게.
+        /// 자리(구석)는 각 화면의 클래스가 정한다. tooltip이 없으면 label.
+        /// </summary>
+        public static Button DecorateHud(Button button, UiIconKind icon, string label, string key = null, string tooltip = null)
+        {
+            if (button == null) return null;
+            Decorate(button, icon, label, stacked: true);
+            button.AddToClassList(HudClass);
+            button.tooltip = string.IsNullOrEmpty(tooltip) ? label : tooltip;
+
+            button.Q<Label>(className: HudKeyClass)?.RemoveFromHierarchy();
+            if (!string.IsNullOrEmpty(key))
+            {
+                var keyLabel = new Label(key) { pickingMode = PickingMode.Ignore };
+                keyLabel.AddToClassList(HudKeyClass);
+                button.Add(keyLabel);
+            }
+            return button;
+        }
+
+        /// <summary>HUD 버튼의 단축키 글자(없으면 null).</summary>
+        public static string KeyOf(Button button) => button?.Q<Label>(className: HudKeyClass)?.text;
+
         /// <summary>새 아이콘 버튼.</summary>
         public static Button Create(UiIconKind icon, string label, Action onClick, bool stacked = false) =>
             Decorate(new Button(onClick), icon, label, stacked);

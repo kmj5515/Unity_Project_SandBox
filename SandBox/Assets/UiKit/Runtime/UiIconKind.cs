@@ -36,5 +36,9 @@ namespace UiKit
         Eyebrow,
         Mouth,
         Body,
+
+        // HUD
+        HangerShirt,
+        Weather,
     }
 }

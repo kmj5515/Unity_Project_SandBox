@@ -134,6 +134,42 @@ namespace UiKit
                     Polygon(p, stroke: true, P(24, 16), P(43, 34), P(5, 34));
                     break;
 
+                case UiIconKind.HangerShirt: // 옷걸이에 걸린 티셔츠
+                    p.lineWidth = 3f * s;
+                    p.BeginPath();
+                    p.Arc(P(24, 8.5f), 3.5f * s, 160f, 450f);
+                    p.Stroke();
+                    Polyline(p, P(24, 12), P(24, 15));
+                    Polygon(p, stroke: true, P(24, 15), P(41, 23), P(7, 23));
+                    p.BeginPath();
+                    p.MoveTo(P(15, 24));
+                    p.LineTo(P(9, 29));
+                    p.LineTo(P(12.5f, 33.5f));
+                    p.LineTo(P(16, 31));
+                    p.LineTo(P(16, 43));
+                    p.LineTo(P(32, 43));
+                    p.LineTo(P(32, 31));
+                    p.LineTo(P(35.5f, 33.5f));
+                    p.LineTo(P(39, 29));
+                    p.LineTo(P(33, 24));
+                    p.QuadraticCurveTo(P(24, 31), P(15, 24));
+                    p.ClosePath();
+                    FillAndRound(p);
+                    break;
+
+                case UiIconKind.Weather: // 해와 구름
+                    p.lineWidth = 3f * s;
+                    Ring(p, P(16, 17), 6f * s);
+                    Polyline(p, P(16, 5), P(16, 8));
+                    Polyline(p, P(4, 17), P(7, 17));
+                    Polyline(p, P(7.5f, 8.5f), P(9.6f, 10.6f));
+                    Polyline(p, P(24.5f, 8.5f), P(22.4f, 10.6f));
+                    Polygon(p, false, P(17, 31), P(37, 31), P(37, 41), P(17, 41));
+                    Dot(p, P(17, 35), 6f * s);
+                    Dot(p, P(37, 35), 6f * s);
+                    Dot(p, P(27, 28), 9f * s);
+                    break;
+
                 case UiIconKind.Shirt:
                     p.BeginPath();
                     p.MoveTo(P(17, 7));

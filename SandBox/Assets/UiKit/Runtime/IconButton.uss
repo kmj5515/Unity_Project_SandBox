@@ -49,3 +49,44 @@
     margin-top: 4px;
     font-size: 18px;
 }
+
+/* 게임 화면 구석의 정사각형 버튼(IconButtons.DecorateHud). 자리는 각 화면이 정한다.
+   색 변수는 UiTheme.uss에서 온다(이 파일과 함께 넣는다). */
+.ui-hud-button {
+    width: 96px;
+    height: 96px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 1px;
+    border-color: var(--ui-border);
+    border-radius: 16px;
+    background-color: var(--ui-panel-bg);
+    color: var(--ui-text);
+}
+
+.ui-hud-button:hover {
+    background-color: rgba(40, 46, 62, 0.95);
+}
+
+.ui-hud-button .ui-icon-button__icon {
+    width: 44px;
+    height: 44px;
+}
+
+.ui-hud-button .ui-icon-button__label {
+    margin-top: 2px;
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+
+.ui-hud-button__key {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--ui-text-dim);
+}

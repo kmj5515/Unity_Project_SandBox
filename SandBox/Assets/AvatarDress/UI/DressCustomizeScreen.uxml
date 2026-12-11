@@ -50,6 +50,6 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:Button name="open-button" text="옷 갈아입기" class="dc-button dc-primary dc-open-button" />
+        <ui:Button name="open-button" text="옷 갈아입기" class="dc-open-button" />
     </ui:VisualElement>
 </ui:UXML>

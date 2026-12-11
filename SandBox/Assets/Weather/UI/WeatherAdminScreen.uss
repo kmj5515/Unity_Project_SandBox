@@ -11,24 +11,13 @@
 }
 
 /* ── 열기 버튼 ── */
+/* 왼쪽 아래 다시 열기 버튼. 모양은 UiKit의 HUD 정사각형 버튼(.ui-hud-button). */
 .wa-open {
     position: absolute;
     left: 24px;
     bottom: 24px;
-    padding: 10px 18px;
-    margin: 0;
-    border-width: 1px;
-    border-color: var(--ui-border);
-    border-radius: 20px;
-    background-color: var(--ui-panel-bg);
-    color: var(--ui-text-dim);
-    font-size: 17px;
-    transition-property: opacity;
-    transition-duration: 0.15s;
-}
-.wa-open:hover {
-    color: var(--ui-text);
-    background-color: rgba(40, 46, 62, 0.95);
+    transition-property: opacity, scale;
+    transition-duration: 0.15s, 0.14s;
 }
 .wa-open--hidden {
     opacity: 0;

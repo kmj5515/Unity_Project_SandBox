@@ -306,7 +306,7 @@ namespace AvatarDress.UI
             // 아이콘 + 짧은 글자. "버리고 돌아가기" 같은 확인 창 버튼은 글자 그대로 둔다.
             IconButtons.Decorate(returnButton, UiIconKind.Back);
             IconButtons.Decorate(finishButton, UiIconKind.Check);
-            IconButtons.Decorate(openButton, UiIconKind.Hanger);
+            IconButtons.DecorateHud(openButton, UiIconKind.HangerShirt, "옷장", "C", "옷 갈아입기 (C)");
             IconButtons.Decorate(randomOutfitButton, UiIconKind.Dice);
             IconButtons.Decorate(randomCharacterButton, UiIconKind.Sparkle);
 

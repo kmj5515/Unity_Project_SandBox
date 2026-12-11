@@ -79,6 +79,7 @@ namespace Weather.UI
             soundRtpcs = Q<VisualElement>("sound-rtpcs");
 
             openButton.clicked += () => SetOpen(true);
+            UiKit.IconButtons.DecorateHud(openButton, UiKit.UiIconKind.Weather, "날씨", "F2", "날씨 관리자 (F2)");
             Q<Button>("close-button").clicked += () => SetOpen(false);
             lightningButton = Q<Button>("lightning-button");
             lightningButton.clicked += Strike;
