@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Demo
 {
     /// <summary>
-    /// Title.uxml 트리를 감싼다. 패널은 셋: 기본(이어하기·새 게임·불러오기·설정·종료), 불러오기, 설정(Settings.uxml, SettingsPanel이 연결).
+    /// Title.uxml 트리를 감싼다. 패널은 넷: 기본(이어하기·새 게임·불러오기·설정·크레딧·종료), 불러오기, 설정(Settings.uxml, SettingsPanel이 연결), 크레딧.
     /// 값은 들고 있지 않고 버튼 입력을 이벤트로 내보낸다.
+    /// 크레딧 항목(credits-entry)은 패드·키보드로 옮겨 다닐 수 있고, 포커스가 가면 목록이 그 항목까지 스크롤된다.
     /// </summary>
     public sealed class TitleMenuView
     {
@@ -15,7 +17,11 @@ namespace Demo
             Main,
             Load,
             Settings,
+            Credits,
         }
+
+        public const string CreditsEntryClass = "credits-entry";
+        public const string CreditsHeadingClass = "credits-heading";
 
         private const string HiddenClass = "pm-panel--hidden";
         private const string MessageInfoClass = "title-message--info";
@@ -24,13 +30,16 @@ namespace Demo
         private readonly Dictionary<Panel, VisualElement> panels = new();
         private readonly Button continueButton;
         private readonly Button newButton;
+        private readonly Button creditsButton;
         private readonly Label continueDetail;
         private readonly Label message;
+        private readonly ScrollView creditsScroll;
 
         public event Action ContinueClicked;
         public event Action NewGameClicked;
         public event Action LoadClicked;
         public event Action SettingsClicked;
+        public event Action CreditsClicked;
         public event Action QuitClicked;
         public event Action BackClicked;
 
@@ -40,9 +49,11 @@ namespace Demo
             panels[Panel.Main] = root.Q("main-panel");
             panels[Panel.Load] = root.Q("load-panel");
             panels[Panel.Settings] = root.Q("settings-panel");
+            panels[Panel.Credits] = root.Q("credits-panel");
 
             continueButton = root.Q<Button>("continue-button");
             newButton = root.Q<Button>("new-button");
+            creditsButton = root.Q<Button>("credits-button");
             continueDetail = root.Q<Label>("continue-detail");
             message = root.Q<Label>("message");
 
@@ -50,12 +61,17 @@ namespace Demo
             Bind("new-button", () => NewGameClicked?.Invoke());
             Bind("load-button", () => LoadClicked?.Invoke());
             Bind("settings-button", () => SettingsClicked?.Invoke());
+            Bind("credits-button", () => CreditsClicked?.Invoke());
             Bind("quit-button", () => QuitClicked?.Invoke());
             Bind("load-back-button", () => BackClicked?.Invoke());
             Bind("settings-back-button", () => BackClicked?.Invoke());
+            Bind("credits-back-button", () => BackClicked?.Invoke());
 
             var slots = root.Q("load-slots");
             if (slots != null) Slots = new SaveSlotListView(slots, SaveSlotListView.Mode.Load);
+
+            creditsScroll = root.Q<ScrollView>("credits-scroll");
+            creditsScroll?.RegisterCallback<FocusInEvent>(OnCreditsFocus);
 
             Show(Panel.Main);
         }
@@ -70,13 +86,20 @@ namespace Demo
 
         public bool HasContinue => continueButton != null && continueButton.style.display != DisplayStyle.None;
 
+        /// <summary>크레딧 목록. UXML에 credits-scroll이 없으면 null.</summary>
+        public ScrollView CreditsScroll => creditsScroll;
+
         public void Show(Panel panel)
         {
+            var previous = Current;
             Current = panel;
             foreach (var pair in panels)
                 pair.Value?.EnableInClassList(HiddenClass, pair.Key != panel);
             SetMessage(null);
-            if (panel == Panel.Main) FocusMain();
+            if (panel != Panel.Main) return;
+            // 크레딧에서 돌아오면 크레딧 버튼에 포커스(패드로 다시 열기 쉽게)
+            if (previous == Panel.Credits && creditsButton != null) creditsButton.Focus();
+            else FocusMain();
         }
 
         public void ShowLoad(IEnumerable<SaveSlotListView.Row> rows)
@@ -85,6 +108,16 @@ namespace Demo
             Slots.Show(rows);
             Show(Panel.Load);
             Slots.FocusFirst();
+        }
+
+        /// <summary>크레딧을 맨 위부터 보여 주고 첫 항목에 포커스.</summary>
+        public void ShowCredits()
+        {
+            if (panels[Panel.Credits] == null) return;
+            Show(Panel.Credits);
+            if (creditsScroll == null) return;
+            creditsScroll.scrollOffset = Vector2.zero;
+            creditsScroll.Q(className: CreditsEntryClass)?.Focus();
         }
 
         /// <summary>이어하기 버튼. summary가 null이면 숨긴다.</summary>
@@ -116,6 +149,19 @@ namespace Demo
         {
             if (HasContinue) continueButton.Focus();
             else newButton?.Focus();
+        }
+
+        // 포커스가 간 항목이 보이게 스크롤. 구역 첫 항목이면 제목도 같이 보이게 제목부터 맞춘다.
+        private void OnCreditsFocus(FocusInEvent evt)
+        {
+            if (evt.target is not VisualElement entry || !entry.ClassListContains(CreditsEntryClass)) return;
+            // 막 열려 아직 배치 전이면 건너뛴다(열 때는 맨 위라 첫 항목이 이미 보인다)
+            float viewport = creditsScroll.contentViewport.layout.height;
+            if (float.IsNaN(viewport) || viewport <= 0f) return;
+            var parent = entry.parent;
+            int index = parent?.IndexOf(entry) ?? -1;
+            if (index > 0 && parent[index - 1].ClassListContains(CreditsHeadingClass)) creditsScroll.ScrollTo(parent[index - 1]);
+            creditsScroll.ScrollTo(entry);
         }
 
         private void Bind(string name, Action action)

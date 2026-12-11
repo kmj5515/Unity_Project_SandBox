@@ -1,4 +1,5 @@
-/* 타이틀 화면. 버튼·패널·슬라이더는 PauseMenu.uss를 그대로 쓰고 배치와 로고만 여기서 정한다. */
+/* 타이틀 화면. 버튼·패널·슬라이더는 PauseMenu.uss를 그대로 쓰고 배치·로고·크레딧만 여기서 정한다.
+   배경색은 TitleBackdrop이 덮기 전(또는 없을 때)의 바탕이다. */
 .title-root {
     align-items: center;
     justify-content: center;
@@ -60,6 +61,96 @@
 }
 .title-message--info {
     color: var(--pm-accent);
+}
+
+/* 배경(TitleBackdrop). 자리는 코드도 잡지만 UI Builder에서 보이도록 여기도 둔다. */
+.title-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* ── 크레딧 ── */
+.credits-scroll {
+    height: 440px;
+    margin: 0 -10px 0 0;
+}
+.credits-scroll #unity-content-container {
+    padding-right: 14px;
+}
+.credits-scroll .unity-scroller--vertical {
+    width: 8px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+.credits-scroll .unity-scroller__low-button,
+.credits-scroll .unity-scroller__high-button {
+    display: none;
+}
+.credits-scroll .unity-scroller__slider {
+    margin: 0;
+}
+.credits-scroll .unity-scroller--vertical #unity-tracker {
+    border-width: 0;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.credits-scroll .unity-scroller--vertical #unity-dragger {
+    left: 1px;
+    width: 6px;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.credits-heading {
+    margin: 22px 0 6px 2px;
+    padding: 0;
+    font-size: 15px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    color: var(--pm-accent);
+}
+.credits-heading--first {
+    margin-top: 0;
+}
+
+.credits-entry {
+    margin: 0 0 6px 0;
+    padding: 10px 14px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 10px;
+    background-color: var(--pm-surface);
+}
+.credits-entry:focus {
+    background-color: var(--pm-surface-hover);
+    border-color: rgba(110, 190, 255, 0.5);
+}
+.credits-entry__name {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+.credits-entry__detail {
+    margin: 4px 0 0 0;
+    padding: 0;
+    font-size: 14px;
+    color: var(--pm-text-dim);
+    white-space: normal;
+}
+
+.credits-note {
+    margin: 16px 2px 4px 2px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--pm-text-dim);
+    white-space: normal;
+    -unity-text-align: middle-center;
 }
 
 .title-version {

@@ -16,6 +16,7 @@ State	ID	Name	State Group			Notes
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	269715282	Volume_Ambience			\Default Work Unit\Volume_Ambience	
+	1010838960	Player_Indoor			\Default Work Unit\Player_Indoor	
 	3367563548	Game_Paused			\Default Work Unit\Game_Paused	
 	3673881719	Volume_SFX			\Default Work Unit\Volume_SFX	
 	3695994288	Volume_Master			\Default Work Unit\Volume_Master	

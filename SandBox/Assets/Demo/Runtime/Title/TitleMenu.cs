@@ -11,11 +11,12 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// 타이틀 화면. 이어하기(가장 최근 저장) / 새 게임 / 불러오기(자동 저장 + 슬롯 3칸, 삭제 가능) / 설정(소리·화면) / 종료.
+    /// 타이틀 화면. 이어하기(가장 최근 저장) / 새 게임 / 불러오기(자동 저장 + 슬롯 3칸, 삭제 가능) / 설정(소리·화면) / 크레딧 / 종료.
     /// 고른 저장은 GameSession에 맡기고 페이드하며 게임 씬을 연다. 실제 되돌리기는 게임 씬의 GameSaveController가 한다.
     /// 자동 저장이 있는데 새 게임을 누르면 한 번 더 눌러야 시작한다(진행하면 자동 저장 칸이 새 진행으로 덮이므로).
     /// 씬에 Wwise가 있으면(타이틀 씬 생성기가 둔다) 배경 환경음을 틀고 볼륨을 바로 들려준다. 없으면 값만 저장한다.
     /// Esc·패드 B는 하위 화면에서 돌아가기.
+    /// 배경은 TitleBackdrop(Title.uxml 안, 코드로 그림)이 그린다.
     /// 화면은 UI Toolkit(Title.uxml/uss + Settings.uxml)이고 같은 오브젝트의 UIDocument에 들어 있어야 한다(Tools/Demo/타이틀 씬 만들기).
     /// </summary>
     [DisallowMultipleComponent]
@@ -164,6 +165,12 @@ namespace Demo
             settings.FocusFirst();
         }
 
+        private void ShowCredits()
+        {
+            newGameArmed = false;
+            view.ShowCredits();
+        }
+
         // ───── 시작 ─────
 
         private void Continue()
@@ -256,6 +263,7 @@ namespace Demo
             view.NewGameClicked += NewGame;
             view.LoadClicked += ShowLoad;
             view.SettingsClicked += ShowSettings;
+            view.CreditsClicked += ShowCredits;
             view.QuitClicked += Quit;
             view.BackClicked += ShowMain;
             if (view.Slots != null)
@@ -267,6 +275,7 @@ namespace Demo
             sounds?.Attach(root);
             view.SetVersion($"v{Application.version}");
             UiFonts.Apply(root, font, osFontFamilies);
+            InputPrompts.BindHints(root);
             ShowMain();
         }
     }

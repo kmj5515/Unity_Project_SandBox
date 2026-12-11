@@ -48,7 +48,20 @@ namespace Demo
             BindStep("mode", _ => display.ToggleFullscreen());
             BindStep("vsync", _ => display.ToggleVSync());
             BindStep("quality", display.StepQuality);
+
+            confirm = root.Q("display-confirm");
+            confirmText = root.Q<Label>("display-confirm-text");
+            keepButton = root.Q<Button>("display-keep");
+            var revert = root.Q<Button>("display-revert");
+            if (keepButton != null) keepButton.clicked += () => { display.KeepScreen(); ShowDisplay(); };
+            if (revert != null) revert.clicked += () => { display.RevertScreen(); ShowDisplay(); };
         }
+
+        private readonly VisualElement confirm;
+        private readonly Label confirmText;
+        private readonly Button keepButton;
+        private IVisualElementScheduledItem countdown;
+        private float lastTick;
 
         /// <summary>지금 값으로 다시 그린다(화면을 열 때).</summary>
         public void Refresh()
@@ -64,7 +77,12 @@ namespace Demo
             if (volumeRows.TryGetValue(VolumeChannel.Master, out var row)) row.slider.Focus();
         }
 
-        public void Dispose() => volume.Changed -= ShowVolume;
+        public void Dispose()
+        {
+            volume.Changed -= ShowVolume;
+            countdown?.Pause();
+            display?.RevertScreen(); // 확인하지 않은 채 화면이 사라지면(씬 전환 등) 안전한 쪽으로
+        }
 
         /// <summary>UXML 요소 이름. 값 표시 라벨은 뒤에 "-value"를 붙인다.</summary>
         public static string ElementName(VolumeChannel channel) => channel switch
@@ -88,6 +106,42 @@ namespace Demo
             SetText("mode", display.ModeLabel);
             SetText("vsync", display.VSyncLabel);
             SetText("quality", display.QualityLabel);
+            ShowConfirm();
+        }
+
+        // 해상도·창 모드를 바꾸면 "유지 / 되돌리기"와 남은 초를 보여 주고, 시간이 다 되면 되돌린다.
+        // 화면이 깨져 아무것도 못 눌러도 원래대로 돌아온다. 패드로 바로 고를 수 있게 '유지'에 포커스를 둔다.
+        private void ShowConfirm()
+        {
+            bool pending = display.HasPendingScreenChange;
+            if (confirm != null) confirm.style.display = pending ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!pending)
+            {
+                countdown?.Pause();
+                return;
+            }
+            UpdateConfirmText();
+            if (countdown == null || !countdown.isActive)
+            {
+                lastTick = UnityEngine.Time.realtimeSinceStartup;
+                countdown = root.schedule.Execute(TickConfirm).Every(200);
+                keepButton?.Focus();
+            }
+        }
+
+        private void TickConfirm()
+        {
+            float now = UnityEngine.Time.realtimeSinceStartup;
+            bool reverted = display.TickPending(now - lastTick);
+            lastTick = now;
+            if (reverted) ShowDisplay();
+            else UpdateConfirmText();
+        }
+
+        private void UpdateConfirmText()
+        {
+            if (confirmText != null)
+                confirmText.text = $"이 화면을 유지할까요? {UnityEngine.Mathf.CeilToInt(display.PendingSecondsLeft)}초 뒤 원래대로 돌아갑니다.";
         }
 
         private void BindStep(string key, Action<int> step)

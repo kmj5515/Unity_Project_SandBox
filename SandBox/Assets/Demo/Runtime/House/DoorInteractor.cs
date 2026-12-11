@@ -10,6 +10,7 @@ namespace Demo
     /// 카메라가 문 쪽으로 다가가며 화면이 검게 덮이고 → 반대편 문 앞으로 옮긴 뒤 → 화면을 걷는다.
     /// UI가 게임플레이 입력을 막거나 다른 전환 중이면 아무것도 하지 않는다.
     /// 실내(<see cref="InteriorRoom"/>) 안에 있으면 비·눈을 끈다 — 저장을 불러와 실내에서 시작해도 맞는다.
+    /// 소리 쪽(바깥 소리 먹먹하게)은 <see cref="ShelterAudio"/>가 같은 판단으로 한다.
     /// </summary>
     [RequireComponent(typeof(PlayerMover))]
     [DisallowMultipleComponent]
@@ -50,6 +51,8 @@ namespace Demo
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
             if (prompt == null) prompt = FindAnyObjectByType<DoorPrompt>();
             if (weather == null) weather = FindAnyObjectByType<Weather.WeatherVisuals>();
+            // 실내 소리(바깥 소리 먹먹하게). 씬 로드 중(Awake)에 붙이면 Wwise 부트스트랩이 Start에서 초기화한다.
+            if (!TryGetComponent<ShelterAudio>(out _)) gameObject.AddComponent<ShelterAudio>();
         }
 
         private void OnEnable() => interact.Enable();
@@ -66,7 +69,8 @@ namespace Demo
         {
             UpdateRoom();
 
-            SetTarget(Blocked ? null : DoorPortal.FindNearest(transform.position));            if (interact.WasPressedThisFrame()) TryUseDoor();
+            SetTarget(Blocked ? null : DoorPortal.FindNearest(transform.position));
+            if (interact.WasPressedThisFrame()) TryUseDoor();
         }
 
         /// <summary>안내가 떠 있는 문으로 드나든다. 문이 없거나 막혀 있으면 false.</summary>

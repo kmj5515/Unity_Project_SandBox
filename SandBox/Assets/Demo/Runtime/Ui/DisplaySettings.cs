@@ -45,13 +45,28 @@ namespace Demo
         public string VSyncLabel => VSync ? "켬" : "끔";
         public string QualityLabel => QualityName(QualitySettings.names, Quality);
 
-        /// <summary>지금 화면 상태를 다시 읽는다(설정 화면을 열 때).</summary>
+        /// <summary>해상도·창 모드를 바꾼 뒤 확인을 기다리는 시간(초). 그동안 유지를 누르지 않으면 되돌린다.</summary>
+        public const float ConfirmSeconds = 10f;
+
+        /// <summary>해상도·창 모드를 바꾸고 아직 유지·되돌리기를 정하지 않았으면 true.</summary>
+        public bool HasPendingScreenChange => pending.HasValue;
+
+        /// <summary>되돌리기까지 남은 시간(초). 대기 중이 아니면 0.</summary>
+        public float PendingSecondsLeft { get; private set; }
+
+        // 확인 전의(되돌아갈) 해상도 번호와 창 모드.
+        private (int Index, bool Fullscreen)? pending;
+
+        /// <summary>지금 화면 상태를 다시 읽는다(설정 화면을 열 때). 확인을 기다리는 중이면 해상도·창 모드는 그대로 둔다.</summary>
         public void Refresh()
         {
-            var current = new Size(Screen.width, Screen.height);
-            Resolutions = BuildResolutions(Screen.resolutions.Select(r => new Size(r.width, r.height)), current);
-            ResolutionIndex = Math.Max(0, IndexOf(Resolutions, current));
-            Fullscreen = Screen.fullScreenMode != FullScreenMode.Windowed;
+            if (!pending.HasValue)
+            {
+                var current = new Size(Screen.width, Screen.height);
+                Resolutions = BuildResolutions(Screen.resolutions.Select(r => new Size(r.width, r.height)), current);
+                ResolutionIndex = Math.Max(0, IndexOf(Resolutions, current));
+                Fullscreen = Screen.fullScreenMode != FullScreenMode.Windowed;
+            }
             VSync = QualitySettings.vSyncCount > 0;
             Quality = QualitySettings.GetQualityLevel();
         }
@@ -61,14 +76,50 @@ namespace Demo
             if (Resolutions.Count == 0) return;
             int next = Step(ResolutionIndex, Resolutions.Count, direction);
             if (next == ResolutionIndex) return;
+            BeginScreenChange();
             ResolutionIndex = next;
             ApplyScreen();
         }
 
         public void ToggleFullscreen()
         {
+            BeginScreenChange();
             Fullscreen = !Fullscreen;
             ApplyScreen();
+        }
+
+        /// <summary>바꾼 해상도·창 모드를 그대로 쓴다.</summary>
+        public void KeepScreen()
+        {
+            pending = null;
+            PendingSecondsLeft = 0f;
+        }
+
+        /// <summary>확인 전 해상도·창 모드로 되돌린다. 대기 중이 아니면 아무것도 하지 않는다.</summary>
+        public void RevertScreen()
+        {
+            if (!pending.HasValue) return;
+            (ResolutionIndex, Fullscreen) = pending.Value;
+            pending = null;
+            PendingSecondsLeft = 0f;
+            ApplyScreen();
+        }
+
+        /// <summary>확인 대기 시간을 줄인다(실제 시간). 다 지나면 되돌리고 true.</summary>
+        public bool TickPending(float unscaledDeltaTime)
+        {
+            if (!pending.HasValue) return false;
+            PendingSecondsLeft -= Math.Max(0f, unscaledDeltaTime);
+            if (PendingSecondsLeft > 0f) return false;
+            RevertScreen();
+            return true;
+        }
+
+        // 연달아 바꿔도 되돌아갈 곳은 처음 확인된 화면이다. 바꿀 때마다 시간은 새로 센다.
+        private void BeginScreenChange()
+        {
+            pending ??= (ResolutionIndex, Fullscreen);
+            PendingSecondsLeft = ConfirmSeconds;
         }
 
         public void ToggleVSync()

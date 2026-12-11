@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{49CA1340-5C78-6BF4-A735-67AC964492F2}",
+    "Hash": "{85BFEB6C-0C23-8A1C-4352-3D163B7BF2C0}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -157,6 +157,15 @@
       "DefaultValue": "0"
      },
      {
+      "Id": "1010838960",
+      "Name": "Player_Indoor",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Player_Indoor",
+      "GUID": "{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}",
+      "Min": "0",
+      "Max": "1",
+      "DefaultValue": "0"
+     },
+     {
       "Id": "2507455184",
       "Name": "Ground_Wetness",
       "ObjectPath": "\\Game Parameters\\Default Work Unit\\Ground_Wetness",
@@ -297,6 +306,12 @@
       "GUID": "{3F408FA3-2055-40BD-A54D-DDB283D37BFD}",
       "Switches": [
        {
+        "Id": "2058049674",
+        "Name": "Wood",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Wood",
+        "GUID": "{486AEBF2-DD1F-471B-8FC3-6135D1C7E3A9}"
+       },
+       {
         "Id": "2195636714",
         "Name": "Dirt",
         "ObjectPath": "\\Switches\\Default Work Unit\\Footstep_Surface\\Dirt",
@@ -313,6 +328,6 @@
     ]
    }
   ],
-  "FileHash": "{4E6811AC-4E09-1183-134D-D6BCDB3FD79B}"
+  "FileHash": "{D6733A98-8032-5D10-CBE6-087A39D90E6F}"
  }
 }

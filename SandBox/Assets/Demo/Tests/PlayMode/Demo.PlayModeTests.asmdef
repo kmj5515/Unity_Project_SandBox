@@ -3,6 +3,7 @@
     "rootNamespace": "Demo.Tests",
     "references": [
         "Demo",
+        "Audio",
         "UIStack",
         "UIStack.Unity",
         "UnityEngine.TestRunner",

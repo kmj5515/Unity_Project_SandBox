@@ -87,6 +87,8 @@ namespace Demo
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
             // '옷 갈아입기' 버튼도 C 키와 같은 조건으로 막는다(문 드나드는 중에 열리면 문 연출과 미리보기가 카메라를 다툰다).
             if (customizeScreen != null) customizeScreen.CanOpen = () => !GameplayInput.IsBlocked(uiRouter);
+            // 다 입을 때까지 씬 전환 페이드를 붙잡아, 기본 모습에서 옷이 바뀌는 장면이 보이지 않게 한다.
+            if (enabled) LoadingGate.Hold(this);
         }
 
         private void Reset() => AddDefaultOpenBindings(openScreen);
@@ -115,6 +117,7 @@ namespace Demo
             if (settings == null || avatar == null)
             {
                 Debug.LogWarning("[PlayerOutfit] Settings 또는 아바타가 비어 있어 옷을 입히지 않습니다. 메뉴 Tools/Demo/마을 데모 플레이어 배치 를 다시 실행해 보세요.", this);
+                LoadingGate.Release(this);
                 enabled = false;
                 return;
             }
@@ -129,6 +132,7 @@ namespace Demo
 
         private void OnDestroy()
         {
+            LoadingGate.Release(this);
             if (customizeScreen != null) customizeScreen.Finished -= OnFinished;
             provider?.Dispose();
             provider = null;
@@ -137,14 +141,21 @@ namespace Demo
         private async UniTaskVoid DressAsync()
         {
             var ct = this.GetCancellationTokenOnDestroy();
-            if (TryGetStartPreset(out var preset))
+            try
             {
-                startedFromJson = preset.ToJson();
-                await DressPresets.ApplyAsync(preset, settings.Catalog, avatar, avatar.GetComponent<AvatarAppearance>(), ct);
+                if (TryGetStartPreset(out var preset))
+                {
+                    startedFromJson = preset.ToJson();
+                    await DressPresets.ApplyAsync(preset, settings.Catalog, avatar, avatar.GetComponent<AvatarAppearance>(), ct);
+                }
+                else
+                {
+                    await avatar.EquipManyAsync(settings.DefaultLoadout.Where(i => i != null), ct);
+                }
             }
-            else
+            finally
             {
-                await avatar.EquipManyAsync(settings.DefaultLoadout.Where(i => i != null), ct);
+                LoadingGate.Release(this); // 실패하거나 취소돼도 화면은 걷는다
             }
             dressed = true;
 

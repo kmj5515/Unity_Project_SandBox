@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Demo
 {
     /// <summary>
-    /// 씬 전환 페이드. 검게 덮고(아래쪽에 얇은 진행 바) → 씬을 불러오고 → 한 프레임 뒤 걷어 낸다.
+    /// 씬 전환 페이드. 검게 덮고(아래쪽에 얇은 진행 바) → 씬을 불러오고 → 새 씬의 준비(<see cref="LoadingGate"/>)가 끝나면 걷어 낸다.
     /// 씬을 바꾸지 않고 덮었다 걷기만 하는 <see cref="CoverAsync"/>(집 문 드나들기 등)도 같은 오버레이를 쓴다.
     /// 시간은 실제 시간(unscaled)이라 일시정지 중에도 돈다. 오버레이는 씬을 넘어 살아 있는 Canvas 하나다.
     /// 전환 중에는 IsBusy가 true이고 다른 전환 요청은 무시한다.
@@ -16,6 +16,9 @@ namespace Demo
     public sealed class SceneTransition : MonoBehaviour
     {
         public const float DefaultFadeSeconds = 0.3f;
+
+        /// <summary>새 씬의 <see cref="LoadingGate"/>를 기다리는 최대 시간(초).</summary>
+        public const float MaxReadyWaitSeconds = 8f;
 
         private static SceneTransition instance;
 
@@ -91,6 +94,19 @@ namespace Demo
                 }
                 SetProgress(1f);
                 await UniTask.NextFrame(token); // 새 씬의 첫 프레임(Start)이 지난 뒤 걷어 낸다
+
+                // 옷 입히기 등 새 씬이 붙잡은 준비가 끝날 때까지 덮어 둔다. 너무 오래 걸리면 포기하고 걷는다.
+                float waited = 0f;
+                while (LoadingGate.IsHeld && waited < MaxReadyWaitSeconds)
+                {
+                    await UniTask.Yield(PlayerLoopTiming.Update, token);
+                    waited += Time.unscaledDeltaTime;
+                }
+                if (LoadingGate.IsHeld)
+                {
+                    Debug.LogWarning($"[SceneTransition] 새 씬 준비가 {MaxReadyWaitSeconds}초 안에 끝나지 않아 화면을 걷습니다(남은 {LoadingGate.Count}개).");
+                    LoadingGate.Clear();
+                }
 
                 await FadeAsync(1f, 0f, fade, null, token);
             }

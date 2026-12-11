@@ -65,6 +65,7 @@ namespace AK
             {
                 static const AkUniqueID DIRT = 2195636714U;
                 static const AkUniqueID GRASS = 4248645337U;
+                static const AkUniqueID WOOD = 2058049674U;
             } // namespace SWITCH
         } // namespace FOOTSTEP_SURFACE
 
@@ -74,6 +75,7 @@ namespace AK
     {
         static const AkUniqueID GAME_PAUSED = 3367563548U;
         static const AkUniqueID GROUND_WETNESS = 2507455184U;
+        static const AkUniqueID PLAYER_INDOOR = 1010838960U;
         static const AkUniqueID RAIN_INTENSITY = 2520241501U;
         static const AkUniqueID SNOW_COVER = 384739132U;
         static const AkUniqueID THUNDER_DISTANCE = 4086082729U;

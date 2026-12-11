@@ -38,7 +38,43 @@
 						</AuxBus>
 						<Bus Name="Ambience" ID="{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}">
 							<ChildrenList>
-								<Bus Name="Weather" ID="{51393171-244E-44EF-AE84-60658010C061}"/>
+								<Bus Name="Weather" ID="{51393171-244E-44EF-AE84-60658010C061}">
+									<ObjectLists>
+										<ObjectList Name="RTPC">
+											<RTPC Name="" ID="{8C3EF06A-F0E1-4866-B4BC-B1B52EEAC135}" ShortID="790424486">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="Player_Indoor" ID="{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{9655698B-F821-4662-8EC2-92A5401945B2}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>0</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>1</XPos>
+																		<YPos>-3</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</ObjectList>
+									</ObjectLists>
+								</Bus>
 							</ChildrenList>
 							<ObjectLists>
 								<ObjectList Name="RTPC">
@@ -121,6 +157,68 @@
 															<Point>
 																<XPos>1</XPos>
 																<YPos>-10</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+									<RTPC Name="" ID="{7E1F4746-08FC-4C82-8F2B-813527EBB3A3}" ShortID="299961053">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="BusVolume"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Player_Indoor" ID="{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{8EA781ED-14BD-428B-A514-20971A2A8803}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="3"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>1</XPos>
+																<YPos>-6</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+									<RTPC Name="" ID="{344AB2F0-3008-4D5A-80CF-29565D2CC70B}" ShortID="547570714">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Lowpass"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Player_Indoor" ID="{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{602F73E2-579C-470F-9D46-BDC3C72C1881}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="65537"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>0</XPos>
+																<YPos>0</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>1</XPos>
+																<YPos>40</YPos>
 																<Flags>37</Flags>
 															</Point>
 														</PointList>

@@ -166,10 +166,10 @@ namespace PerfHud.Tests
         public IEnumerator Panel_ThatThrows_DoesNotStopTheHud()
         {
             Register(new FakePanel { Throw = true });
-            var hud = CreateHud();
-            LogAssert.ignoreFailingMessages = true; // 패널 예외는 콘솔에 남긴다
+            LogAssert.ignoreFailingMessages = true; // 패널 예외는 콘솔에 남긴다(HUD를 만들 때부터 나므로 먼저 켠다)
             try
             {
+                var hud = CreateHud();
                 int count = hud.History.Count;
                 yield return new WaitForSecondsRealtime(0.6f);
                 Assert.That(hud.History.Count, Is.GreaterThan(count));
