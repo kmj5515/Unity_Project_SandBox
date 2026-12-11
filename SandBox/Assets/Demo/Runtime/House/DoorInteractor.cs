@@ -64,7 +64,7 @@ namespace Demo
 
         private void Update()
         {
-            if (weather != null) weather.Sheltered = InteriorRoom.Contains(transform.position);
+            UpdateRoom();
 
             SetTarget(Blocked ? null : DoorPortal.FindNearest(transform.position));            if (interact.WasPressedThisFrame()) TryUseDoor();
         }
@@ -85,6 +85,14 @@ namespace Demo
             if (prompt == null) return;
             if (door != null) prompt.Show(door.Prompt);
             else prompt.Hide();
+        }
+
+        /// <summary>있는 방만 보이게 하고, 실내면 비·눈을 끈다.</summary>
+        private void UpdateRoom()
+        {
+            var room = InteriorRoom.Find(transform.position);
+            InteriorRoom.ShowOnly(room);
+            if (weather != null) weather.Sheltered = room != null;
         }
 
         /// <summary>불을 켤 문 랜턴을 바꾼다. 이전 랜턴은 끈다.</summary>
@@ -146,7 +154,7 @@ namespace Demo
             if (destination == null) return;
             GameSaveController.Teleport(transform, destination.ArrivalPosition, destination.ArrivalRotation);
             Physics.SyncTransforms();
-            if (weather != null) weather.Sheltered = InteriorRoom.Contains(transform.position);
+            UpdateRoom();
 
             if (follow != null)
             {
@@ -154,7 +162,7 @@ namespace Demo
                 follow.Snap();
             }
             // 카메라가 새 자리로 옮긴 뒤 컷어웨이 벽을 바로 맞춰, 화면이 걷힐 때 벽이 내려가는 모습이 보이지 않게 한다.
-            foreach (var wall in FindObjectsByType<InteriorWall>(FindObjectsSortMode.None)) wall.SnapNow();
+            InteriorWall.SnapAll();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

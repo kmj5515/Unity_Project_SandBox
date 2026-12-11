@@ -16,9 +16,20 @@ namespace Demo
         [Tooltip("높이가 바뀌는 빠르기 (m/s)")]
         [SerializeField, Min(0.1f)] private float speed = 12f;
 
+        private static readonly System.Collections.Generic.List<InteriorWall> active = new();
+
         private float fullHeight;
         private float bottom;
         private float height;
+
+        /// <summary>켜져 있는 벽을 모두 바로 맞춘다. 씬을 뒤지지 않고 등록된 목록만 돈다.</summary>
+        public static void SnapAll()
+        {
+            foreach (var wall in active) wall.SnapNow();
+        }
+
+        private void OnEnable() => active.Add(this);
+        private void OnDisable() => active.Remove(this);
 
         private void Awake()
         {
