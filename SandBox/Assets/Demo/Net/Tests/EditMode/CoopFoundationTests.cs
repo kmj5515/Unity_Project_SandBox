@@ -46,5 +46,15 @@ namespace Demo.Net.Tests
             Assert.IsNotNull(coop.PlayerPrefab.GetComponent<NetPlayer>());
             Assert.IsNotNull(coop.WorldPrefab.GetComponent<NetWorld>());
         }
+
+        // 생성기(CoopPrefabBuilder.*.cs)에 붙이는 컴포넌트를 더했는데 프리팹을 다시 만들지 않으면
+        // 저장소의 프리팹에는 빠진 채로 남는다(날씨가 동기화되지 않았던 원인). 생성기가 붙이는 것은 여기에도 적는다.
+        [Test]
+        public void Prefabs_HaveEverythingTheBuilderAdds()
+        {
+            var coop = AssetDatabase.LoadAssetAtPath<GameObject>(CoopPrefabBuilder.NetworkPath).GetComponent<CoopNetwork>();
+            Assert.IsNotNull(coop.WorldPrefab.GetComponent<NetWeather>(),
+                "NetWorld 프리팹에 NetWeather가 없다 → Tools/Demo/같이 하기 프리팹 만들기 를 다시 실행");
+        }
     }
 }

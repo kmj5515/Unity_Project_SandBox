@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4606484553088196183}
   - component: {fileID: 7273936109739941313}
   - component: {fileID: 34776635022294164}
+  - component: {fileID: 5008613350725218472}
   m_Layer: 0
   m_Name: NetWorld
   m_TagString: Untagged
@@ -54,7 +55,7 @@ MonoBehaviour:
   SynchronizeTransform: 1
   m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 1
+  SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
   AutoObjectParentSync: 1
@@ -72,4 +73,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb233e79b5a43444fa505c2ed203ac33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Demo.Net::Demo.Net.NetWorld
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &5008613350725218472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7673736733988933000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15a15b32094cf754bb1e70320f6a34d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Demo.Net::Demo.Net.NetWeather
   ShowTopMostFoldoutHeaderGroup: 1
