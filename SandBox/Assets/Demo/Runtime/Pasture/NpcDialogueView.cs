@@ -1,4 +1,5 @@
 using UIStack;
+using UiKit;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
@@ -156,9 +157,9 @@ namespace Demo.Pasture
             box.style.width = Length.Percent(56);
             box.style.minWidth = 640;
             box.style.maxWidth = 1100;
-            box.style.backgroundColor = new Color(0.08f, 0.09f, 0.13f, 0.92f);
+            box.style.backgroundColor = UiColors.PanelBg;
             box.style.borderTopWidth = box.style.borderBottomWidth = box.style.borderLeftWidth = box.style.borderRightWidth = 3;
-            var border = new Color(1f, 0.85f, 0.55f, 0.9f);
+            var border = UiColors.WithAlpha(UiColors.Warm, 0.8f);
             box.style.borderTopColor = box.style.borderBottomColor = box.style.borderLeftColor = box.style.borderRightColor = border;
             SetRadius(box, 24);
             box.style.paddingLeft = box.style.paddingRight = 34;
@@ -172,22 +173,22 @@ namespace Demo.Pasture
             nameLabel.style.left = 28;
             nameLabel.style.fontSize = 24;
             nameLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
-            nameLabel.style.color = new Color(0.16f, 0.12f, 0.08f);
-            nameLabel.style.backgroundColor = new Color(1f, 0.8f, 0.35f);
+            nameLabel.style.color = UiColors.OnAccent;
+            nameLabel.style.backgroundColor = UiColors.Warm;
             nameLabel.style.paddingLeft = nameLabel.style.paddingRight = 18;
             nameLabel.style.paddingTop = nameLabel.style.paddingBottom = 4;
             SetRadius(nameLabel, 18);
 
             textLabel = new Label { pickingMode = PickingMode.Ignore };
             textLabel.style.fontSize = 28;
-            textLabel.style.color = new Color(0.96f, 0.96f, 0.98f);
+            textLabel.style.color = UiColors.Text;
             textLabel.style.whiteSpace = WhiteSpace.Normal;
             textLabel.style.minHeight = 76;
 
             hintLabel = new Label { pickingMode = PickingMode.Ignore };
             hintLabel.style.alignSelf = Align.FlexEnd;
             hintLabel.style.fontSize = 18;
-            hintLabel.style.color = new Color(0.75f, 0.77f, 0.84f);
+            hintLabel.style.color = UiColors.TextDim;
             hintLabel.style.marginTop = 6;
 
             box.Add(nameLabel);

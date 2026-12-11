@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UiKit;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -141,8 +142,8 @@ namespace Demo.Net
             toast.style.left = Length.Percent(50);
             toast.style.translate = new Translate(Length.Percent(-50), 0);
             toast.style.fontSize = 22;
-            toast.style.color = Color.white;
-            toast.style.backgroundColor = new Color(0.05f, 0.06f, 0.09f, 0.78f);
+            toast.style.color = UiColors.Text;
+            toast.style.backgroundColor = UiColors.WithAlpha(UiColors.PanelBg, 0.85f);
             toast.style.paddingLeft = toast.style.paddingRight = 16;
             toast.style.paddingTop = toast.style.paddingBottom = 7;
             SetRadius(toast, 10);
@@ -165,7 +166,7 @@ namespace Demo.Net
             pill.style.flexDirection = FlexDirection.Row;
             pill.style.alignItems = Align.Center;
             pill.style.translate = new Translate(Length.Percent(-50), Length.Percent(-100));
-            pill.style.backgroundColor = new Color(0.05f, 0.06f, 0.09f, 0.62f);
+            pill.style.backgroundColor = UiColors.WithAlpha(UiColors.PanelBg, 0.62f);
             pill.style.paddingLeft = pill.style.paddingRight = 9;
             pill.style.paddingTop = pill.style.paddingBottom = 3;
             SetRadius(pill, 8);
@@ -178,7 +179,7 @@ namespace Demo.Net
 
             var label = new Label(text) { pickingMode = PickingMode.Ignore };
             label.style.fontSize = 17;
-            label.style.color = Color.white;
+            label.style.color = UiColors.Text;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
             label.style.marginLeft = label.style.marginRight = 0;
             label.style.paddingLeft = label.style.paddingRight = 0;

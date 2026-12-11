@@ -51,7 +51,7 @@
 
 .dc-group-button.dc-selected {
     background-color: var(--ui-warm);
-    color: rgb(30, 30, 30);
+    color: var(--ui-on-accent);
     -unity-font-style: bold;
 }
 
@@ -81,7 +81,7 @@
 
 .dc-tab.dc-selected {
     background-color: var(--ui-warm);
-    color: rgb(30, 30, 30);
+    color: var(--ui-on-accent);
     -unity-font-style: bold;
 }
 
@@ -245,7 +245,7 @@
 
 .dc-primary {
     background-color: var(--ui-warm);
-    color: rgb(30, 30, 30);
+    color: var(--ui-on-accent);
     -unity-font-style: bold;
 }
 

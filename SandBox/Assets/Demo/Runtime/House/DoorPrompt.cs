@@ -1,3 +1,4 @@
+using UiKit;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
@@ -37,15 +38,15 @@ namespace Demo
             var pill = new VisualElement { pickingMode = PickingMode.Ignore };
             pill.style.flexDirection = FlexDirection.Row;
             pill.style.alignItems = Align.Center;
-            pill.style.backgroundColor = new Color(0.05f, 0.06f, 0.09f, 0.78f);
+            pill.style.backgroundColor = UiColors.WithAlpha(UiColors.PanelBg, 0.85f);
             pill.style.paddingLeft = pill.style.paddingRight = 18;
             pill.style.paddingTop = pill.style.paddingBottom = 9;
             SetRadius(pill, 12);
 
             key = new Label(InputPrompts.Interact()) { pickingMode = PickingMode.Ignore };
             key.style.fontSize = 22;
-            key.style.color = new Color(0.08f, 0.09f, 0.12f);
-            key.style.backgroundColor = new Color(0.95f, 0.93f, 0.86f);
+            key.style.color = UiColors.OnAccent;
+            key.style.backgroundColor = UiColors.Warm;
             key.style.unityFontStyleAndWeight = FontStyle.Bold;
             key.style.unityTextAlign = TextAnchor.MiddleCenter;
             key.style.minWidth = 34;
@@ -55,7 +56,7 @@ namespace Demo
 
             text = new Label { pickingMode = PickingMode.Ignore };
             text.style.fontSize = 24;
-            text.style.color = Color.white;
+            text.style.color = UiColors.Text;
 
             pill.Add(key);
             pill.Add(text);

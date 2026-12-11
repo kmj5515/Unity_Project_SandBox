@@ -4,6 +4,7 @@
     "references": [
         "Demo",
         "Weather",
+        "UiKit",
         "Audio",
         "AvatarDress",
         "AvatarDress.Demo",
