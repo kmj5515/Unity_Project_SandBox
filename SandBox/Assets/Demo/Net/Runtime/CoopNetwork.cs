@@ -19,7 +19,7 @@ namespace Demo.Net
         /// 연결할 때 서로 맞춰 보는 프로토콜 이름. 동기화하는 값(NetworkVariable·RPC)의 모양이 바뀌면 숫자를 올린다.
         /// 다르면 참가를 거절한다(오래된 빌드끼리 이상하게 섞이지 않게).
         /// </summary>
-        public const string ProtocolVersion = "sandbox-coop/1";
+        public const string ProtocolVersion = "sandbox-coop/2";
 
         [Tooltip("사람마다 하나씩 생기는 존재(위치·모습 동기화). NetworkObject + NetPlayer")]
         [SerializeField] private GameObject playerPrefab;

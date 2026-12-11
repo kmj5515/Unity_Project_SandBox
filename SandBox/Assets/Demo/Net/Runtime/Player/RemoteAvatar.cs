@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace Demo.Net
 {
     /// <summary>
-    /// 다른 사람의 모습. <see cref="NetPlayer"/>(위치는 NetworkTransform이 옮긴다) 아래에 붙는 보여 주기 전용 오브젝트다.
+    /// 다른 사람의 모습. <see cref="NetPlayer"/>(받은 위치를 NetPlayer가 따라간다) 아래에 붙는 보여 주기 전용 오브젝트다.
     ///   모델: 내 씬 플레이어의 맨몸 모델 복제(<see cref="CoopScene.AvatarTemplate"/>)에 자기 로더로 옷을 입힌다. 없으면 색 캡슐.
     ///   옷: 받은 DressPreset JSON을 DressPresets.ApplyAsync로 입힌다. 바뀌면 이전 로딩을 취소하고 다시 입힌다. 비었으면 기본 구성.
     ///   걷기: 받은 속도(0~1)를 부드럽게 따라 Animator "Speed"에 넣는다. Animator가 없으면 PlayerMover처럼 위아래로 흔든다.

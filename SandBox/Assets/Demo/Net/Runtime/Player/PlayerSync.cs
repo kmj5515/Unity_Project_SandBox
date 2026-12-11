@@ -35,6 +35,38 @@ namespace Demo.Net
 
         public static float DequantizeSpeed(byte quantized) => Mathf.Clamp01(quantized / (float)SpeedSteps);
 
+        // ───── 보내기·따라가기 ─────
+
+        /// <summary>위치를 보내는 최소 간격(초). 이보다 자주 바뀌어도 모아서 보낸다.</summary>
+        public const float SendInterval = 0.05f;
+
+        /// <summary>이보다 덜 움직였으면 보내지 않는다(m).</summary>
+        public const float PositionEpsilon = 0.01f;
+
+        /// <summary>이보다 덜 돌았으면 보내지 않는다(도).</summary>
+        public const float YawEpsilon = 1f;
+
+        /// <summary>받은 위치를 따라가는 빠르기(1/초). 클수록 바로 붙고, 작을수록 부드럽다.</summary>
+        public const float FollowSharpness = 14f;
+
+        /// <summary>
+        /// 지난번 보낸 상태(last)에서 지금(current)으로 바꿔 보낼지. 들어오고 나감·순간이동·속도는 바로,
+        /// 위치·방향은 <see cref="SendInterval"/>이 지났고 눈에 띄게 바뀌었을 때만.
+        /// </summary>
+        public static bool ShouldSendPose(in PlayerPose last, in PlayerPose current, float sinceLastSend)
+        {
+            if (last.Present != current.Present || last.Warp != current.Warp) return true;
+            if (!current.Present) return false;
+            if (sinceLastSend < SendInterval) return false;
+            if (last.Speed != current.Speed) return true;
+            if ((current.Position - last.Position).sqrMagnitude > PositionEpsilon * PositionEpsilon) return true;
+            return Mathf.Abs(Mathf.DeltaAngle(last.Yaw, current.Yaw)) > YawEpsilon;
+        }
+
+        /// <summary>프레임 길이와 상관없이 같은 빠르기로 따라가는 보간 비율(0~1).</summary>
+        public static float FollowFactor(float deltaTime, float sharpness = FollowSharpness) =>
+            1f - Mathf.Exp(-sharpness * Mathf.Max(0f, deltaTime));
+
         // ───── 순간이동 ─────
 
         /// <summary>
