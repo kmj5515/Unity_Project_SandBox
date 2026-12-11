@@ -27,7 +27,6 @@ namespace Weather
         [SerializeField] private FontAsset font;
         [SerializeField] private string[] osFontFamilies = { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR" };
 
-        private static FontAsset osFont;
         private WeatherDirector director;
         private UIDocument document;
         private WeatherAdminView view;
@@ -124,26 +123,7 @@ namespace Weather
             view.SetOpen(visible);
         }
 
-        private void ApplyFont(VisualElement root)
-        {
-            var fa = font != null ? font : GetOsFont(osFontFamilies);
-            if (fa != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(fa);
-        }
+        private void ApplyFont(VisualElement root) => UiKit.OsFonts.Apply(root, font, osFontFamilies);
 
-        private static FontAsset GetOsFont(string[] families)
-        {
-            if (osFont != null) return osFont;
-            if (families == null) return null;
-            foreach (var family in families)
-            {
-                if (string.IsNullOrEmpty(family)) continue;
-                var fa = FontAsset.CreateFontAsset(family, "Regular");
-                if (fa == null) continue;
-                fa.hideFlags = HideFlags.DontSave;
-                return osFont = fa;
-            }
-            Debug.LogWarning("[Weather] 한글 글꼴을 찾지 못했습니다. 관리자 화면의 Font 칸에 한글 폰트 에셋을 넣어 주세요.");
-            return null;
-        }
     }
 }

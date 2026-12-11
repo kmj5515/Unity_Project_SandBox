@@ -138,8 +138,6 @@ namespace AvatarDress.UI
         private bool busy;
         private bool finishEnabled = true;
 
-        private static FontAsset osFont;
-
         // ───────────────────────── 생명주기 ─────────────────────────
 
         private void Awake() => rig = new DressPreviewRig(preview);
@@ -324,27 +322,7 @@ namespace AvatarDress.UI
             });
         }
 
-        private void ApplyFont()
-        {
-            var fa = font != null ? font : GetOsFont(osFontFamilies);
-            if (fa != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(fa);
-        }
-
-        private static FontAsset GetOsFont(string[] families)
-        {
-            if (osFont != null) return osFont;
-            if (families == null) return null;
-            foreach (var family in families)
-            {
-                if (string.IsNullOrEmpty(family)) continue;
-                var fa = FontAsset.CreateFontAsset(family, "Regular");
-                if (fa == null) continue;
-                fa.hideFlags = HideFlags.DontSave;
-                return osFont = fa;
-            }
-            Debug.LogWarning("[DressCustomizeScreen] 한글 글꼴을 찾지 못했습니다. Font 칸에 한글 폰트 에셋을 넣어 주세요.");
-            return null;
-        }
+        private void ApplyFont() => UiKit.OsFonts.Apply(root, font, osFontFamilies);
 
         private void SetOpen(bool open)
         {

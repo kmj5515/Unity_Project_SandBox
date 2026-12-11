@@ -3,6 +3,7 @@
     "rootNamespace": "Demo",
     "references": [
         "Audio",
+        "UiKit",
         "AvatarDress",
         "AvatarDress.UI",
         "AvatarDress.Demo",
