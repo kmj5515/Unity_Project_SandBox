@@ -16,8 +16,10 @@ namespace AvatarDress
         public sealed class Tab
         {
             public SlotDefinition Slot;
-            [Tooltip("좌측 탭 아이콘. 비어 있으면 슬롯 이름만 보인다.")]
+            [Tooltip("좌측 탭 아이콘. 비어 있으면 IconId 아이콘, 그것도 없으면 슬롯 이름만 보인다.")]
             public Sprite Icon;
+            [Tooltip("코드로 그리는 아이콘 이름(UiKit.UiIconKind). 예: Hat, Shirt, Hair. Icon 스프라이트가 있으면 그쪽이 먼저다.")]
+            public string IconId;
         }
 
         [Serializable]
@@ -25,6 +27,8 @@ namespace AvatarDress
         {
             [Tooltip("상단 전환 버튼에 보일 이름. 예: Outfits")]
             public string Name;
+            [Tooltip("상단 전환 버튼 아이콘 이름(UiKit.UiIconKind). 예: Shirt, Face")]
+            public string IconId;
             public List<Tab> Tabs = new();
         }
 

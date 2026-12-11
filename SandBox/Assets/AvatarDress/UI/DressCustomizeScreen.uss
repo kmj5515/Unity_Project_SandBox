@@ -1,19 +1,8 @@
 /* 커스터마이징 화면. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
-   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. */
-:root {
-    --dc-panel-bg: rgba(24, 26, 34, 0.92);
-    --dc-surface: rgb(42, 45, 58);
-    --dc-surface-hover: rgb(58, 62, 80);
-    --dc-accent: rgb(255, 196, 72);
-    --dc-text: rgb(240, 240, 245);
-    --dc-text-dim: rgb(160, 164, 180);
-    --dc-danger: rgb(220, 80, 80);
-    --dc-radius: 12px;
-}
-
+   색·모서리 변수(--ui-*)는 UiKit/Runtime/UiTheme.uss에 모여 있다. */
 .dc-root {
     flex-grow: 1;
-    color: var(--dc-text);
+    color: var(--ui-text);
     font-size: 22px;
 }
 
@@ -32,8 +21,8 @@
     position: absolute;
     left: 24px; top: 24px; bottom: 24px;
     width: 46%;
-    background-color: var(--dc-panel-bg);
-    border-radius: var(--dc-radius);
+    background-color: var(--ui-panel-bg);
+    border-radius: var(--ui-radius);
     padding: 16px;
 }
 
@@ -55,13 +44,13 @@
     margin: 0 4px;
     border-radius: 26px;
     border-width: 0;
-    background-color: var(--dc-surface);
-    color: var(--dc-text-dim);
+    background-color: var(--ui-surface);
+    color: var(--ui-text-dim);
     font-size: 22px;
 }
 
 .dc-group-button.dc-selected {
-    background-color: var(--dc-accent);
+    background-color: var(--ui-warm);
     color: rgb(30, 30, 30);
     -unity-font-style: bold;
 }
@@ -79,19 +68,19 @@
 .dc-tab {
     height: 96px;
     margin-bottom: 8px;
-    border-radius: var(--dc-radius);
+    border-radius: 22px;
     border-width: 0;
-    background-color: var(--dc-surface);
-    color: var(--dc-text-dim);
+    background-color: var(--ui-surface);
+    color: var(--ui-text-dim);
     align-items: center;
     justify-content: center;
     white-space: normal;
 }
 
-.dc-tab:hover { background-color: var(--dc-surface-hover); }
+.dc-tab:hover { background-color: var(--ui-surface-hover); }
 
 .dc-tab.dc-selected {
-    background-color: var(--dc-accent);
+    background-color: var(--ui-warm);
     color: rgb(30, 30, 30);
     -unity-font-style: bold;
 }
@@ -131,8 +120,8 @@
 
 .dc-cell {
     margin: 4px;
-    border-radius: var(--dc-radius);
-    background-color: var(--dc-surface);
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-surface);
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0);
     align-items: center;
@@ -140,9 +129,9 @@
     overflow: hidden;
 }
 
-.dc-cell:hover { background-color: var(--dc-surface-hover); }
+.dc-cell:hover { background-color: var(--ui-surface-hover); }
 
-.dc-cell.dc-selected { border-color: var(--dc-accent); }
+.dc-cell.dc-selected { border-color: var(--ui-warm); }
 
 .dc-cell.dc-empty { visibility: hidden; }
 
@@ -154,7 +143,7 @@
 
 .dc-cell-name {
     font-size: 16px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -166,9 +155,9 @@
     display: none;
 }
 
-.dc-cell.dc-loading .dc-cell-badge { display: flex; color: var(--dc-accent); }
-.dc-cell.dc-failed .dc-cell-badge { display: flex; color: var(--dc-danger); }
-.dc-cell.dc-failed { border-color: var(--dc-danger); }
+.dc-cell.dc-loading .dc-cell-badge { display: flex; color: var(--ui-warm); }
+.dc-cell.dc-failed .dc-cell-badge { display: flex; color: var(--ui-danger); }
+.dc-cell.dc-failed { border-color: var(--ui-danger); }
 
 /* ── 색·외형 옵션 ── */
 .dc-options {
@@ -185,7 +174,7 @@
 
 .dc-option-label {
     width: 120px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
 }
 
 .dc-swatches {
@@ -221,7 +210,7 @@
 }
 
 .dc-options-hint {
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     font-size: 18px;
 }
 
@@ -234,7 +223,7 @@
 
 .dc-status {
     flex-grow: 1;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     font-size: 18px;
     -unity-text-align: middle-right;
 }
@@ -246,23 +235,23 @@
     padding: 0 18px;
     border-radius: 26px;
     border-width: 0;
-    background-color: var(--dc-surface);
-    color: var(--dc-text);
+    background-color: var(--ui-surface);
+    color: var(--ui-text);
     font-size: 22px;
 }
 
-.dc-button:hover { background-color: var(--dc-surface-hover); }
+.dc-button:hover { background-color: var(--ui-surface-hover); }
 .dc-button:disabled { opacity: 0.4; }
 
 .dc-primary {
-    background-color: var(--dc-accent);
+    background-color: var(--ui-warm);
     color: rgb(30, 30, 30);
     -unity-font-style: bold;
 }
 
 .dc-primary:hover { background-color: rgb(255, 214, 120); }
 
-.dc-danger { background-color: var(--dc-danger); }
+.dc-danger { background-color: var(--ui-danger); }
 
 /* ── 오른쪽 위 완료, 힌트 ── */
 .dc-finish-bar {
@@ -280,7 +269,7 @@
 .dc-hint {
     position: absolute;
     right: 24px; bottom: 24px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     font-size: 18px;
 }
 
@@ -304,8 +293,8 @@
 .dc-dialog {
     width: 640px;
     padding: 32px;
-    border-radius: var(--dc-radius);
-    background-color: var(--dc-panel-bg);
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-panel-bg);
 }
 
 .dc-dialog-title {
@@ -315,7 +304,7 @@
 }
 
 .dc-dialog-body {
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     margin-bottom: 24px;
 }
 
@@ -360,7 +349,7 @@
     border-color: rgba(0, 0, 0, 0);
 }
 
-.dc-pattern-tile:hover { background-color: var(--dc-surface-hover); }
+.dc-pattern-tile:hover { background-color: var(--ui-surface-hover); }
 .dc-pattern-tile.dc-selected { border-color: rgb(255, 255, 255); }
 
 .dc-pattern-swatch {
@@ -375,7 +364,7 @@
 .dc-pattern-name {
     margin-top: 2px;
     font-size: 13px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -386,15 +375,15 @@
     align-items: center;
     margin-bottom: 10px;
     padding: 14px 16px;
-    border-radius: var(--dc-radius);
+    border-radius: var(--ui-radius);
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0);
-    background-color: var(--dc-surface);
+    background-color: var(--ui-surface);
 }
 
 .dc-outfit-card.dc-clickable:hover {
-    background-color: var(--dc-surface-hover);
-    border-color: var(--dc-accent);
+    background-color: var(--ui-surface-hover);
+    border-color: var(--ui-warm);
 }
 
 /* 입은 모습 사진(투명 배경 세로). 사진이 없으면 빈 틀만 */
@@ -420,7 +409,7 @@
 
 .dc-outfit-desc {
     font-size: 17px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
     margin-top: 2px;
 }
 
@@ -450,7 +439,7 @@
 
 .dc-outfit-piece-name {
     font-size: 16px;
-    color: var(--dc-text-dim);
+    color: var(--ui-text-dim);
 }
 
 .dc-outfit-buttons {
@@ -458,3 +447,14 @@
     flex-shrink: 0;
     margin-top: 10px;
 }
+
+/* ── 아이콘 버튼(UiKit/IconButton.uss) 크기 맞춤 ── */
+.dc-tab .ui-icon-button__label {
+    font-size: 18px;
+    white-space: normal;
+}
+.dc-group-button .ui-icon-button__icon { width: 26px; height: 26px; }
+.dc-small-button .ui-icon-button__icon { width: 22px; height: 22px; }
+.dc-small-button .ui-icon-button__label { margin-left: 6px; }
+.dc-finish-bar .ui-icon-button__icon,
+.dc-open-button .ui-icon-button__icon { width: 34px; height: 34px; }

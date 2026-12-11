@@ -21,7 +21,7 @@
 }
 .title-subtitle {
     font-size: 20px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     -unity-text-align: middle-center;
     margin: 4px 0 36px 0;
     padding: 0;
@@ -45,7 +45,7 @@
     padding: 0;
     font-size: 14px;
     -unity-font-style: normal;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
 }
 
@@ -54,13 +54,13 @@
     margin: 14px 0 0 0;
     padding: 0;
     font-size: 16px;
-    color: var(--pm-warn);
+    color: var(--ui-warn);
     -unity-text-align: middle-center;
     white-space: normal;
     display: none;
 }
 .title-message--info {
-    color: var(--pm-accent);
+    color: var(--ui-accent);
 }
 
 /* 배경(TitleBackdrop). 자리는 코드도 잡지만 UI Builder에서 보이도록 여기도 둔다. */
@@ -111,7 +111,7 @@
     font-size: 15px;
     -unity-font-style: bold;
     letter-spacing: 1px;
-    color: var(--pm-accent);
+    color: var(--ui-accent);
 }
 .credits-heading--first {
     margin-top: 0;
@@ -123,10 +123,10 @@
     border-width: 1px;
     border-color: rgba(0, 0, 0, 0);
     border-radius: 10px;
-    background-color: var(--pm-surface);
+    background-color: var(--ui-surface);
 }
 .credits-entry:focus {
-    background-color: var(--pm-surface-hover);
+    background-color: var(--ui-surface-hover);
     border-color: rgba(110, 190, 255, 0.5);
 }
 .credits-entry__name {
@@ -140,7 +140,7 @@
     margin: 4px 0 0 0;
     padding: 0;
     font-size: 14px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
 }
 
@@ -148,7 +148,7 @@
     margin: 16px 2px 4px 2px;
     padding: 0;
     font-size: 13px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -160,7 +160,7 @@
     font-size: 15px;
     -unity-font-style: bold;
     letter-spacing: 1px;
-    color: var(--pm-accent);
+    color: var(--ui-accent);
 }
 .coop-section--first {
     margin-top: 0;
@@ -181,14 +181,14 @@
     border-width: 1px;
     border-radius: 10px;
     border-color: rgba(255, 255, 255, 0.12);
-    background-color: var(--pm-surface);
+    background-color: var(--ui-surface);
     color: rgb(240, 242, 248);
     -unity-text-align: middle-left;
 }
 .coop-address:focus > .unity-text-field__input,
 .coop-address:focus #unity-text-input {
     border-color: rgba(110, 190, 255, 0.6);
-    background-color: var(--pm-surface-hover);
+    background-color: var(--ui-surface-hover);
 }
 .coop-join__button {
     width: 110px;
@@ -198,7 +198,7 @@
     margin: 6px 2px 0 2px;
     padding: 0;
     font-size: 13px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
 }
 .coop-status {
@@ -206,12 +206,12 @@
     margin: 12px 2px 0 2px;
     padding: 0;
     font-size: 15px;
-    color: var(--pm-accent);
+    color: var(--ui-accent);
     white-space: normal;
     -unity-text-align: middle-center;
 }
 .coop-status--error {
-    color: var(--pm-warn);
+    color: var(--ui-warn);
 }
 
 .title-version {
@@ -221,5 +221,5 @@
     margin: 0;
     padding: 0;
     font-size: 14px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
 }

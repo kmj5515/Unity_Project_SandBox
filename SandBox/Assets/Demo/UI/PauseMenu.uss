@@ -1,24 +1,12 @@
 /* Esc 일시 정지 메뉴. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
-   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. 날씨 관리자 화면과 같은 톤이다. */
-:root {
-    --pm-dim: rgba(5, 7, 12, 0.55);
-    --pm-panel-bg: rgba(18, 21, 30, 0.94);
-    --pm-surface: rgba(255, 255, 255, 0.06);
-    --pm-surface-hover: rgba(255, 255, 255, 0.12);
-    --pm-border: rgba(255, 255, 255, 0.08);
-    --pm-accent: rgb(110, 190, 255);
-    --pm-text: rgb(238, 240, 246);
-    --pm-text-dim: rgb(150, 156, 175);
-    --pm-warn: rgb(255, 140, 120);
-}
-
+   색·모서리 변수(--ui-*)는 UiKit/Runtime/UiTheme.uss에 모여 있다. 날씨 관리자 화면과 같은 톤이다. */
 .pm-root {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
-    color: var(--pm-text);
+    color: var(--ui-text);
     font-size: 20px;
 }
 
@@ -30,7 +18,7 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: var(--pm-dim);
+    background-color: var(--ui-dim);
     transition-property: opacity;
     transition-duration: 0.12s;
 }
@@ -43,9 +31,9 @@
     width: 520px;
     padding: 28px 30px 18px 30px;
     border-width: 1px;
-    border-color: var(--pm-border);
+    border-color: var(--ui-border);
     border-radius: 18px;
-    background-color: var(--pm-panel-bg);
+    background-color: var(--ui-panel-bg);
 }
 
 .pm-title {
@@ -62,17 +50,17 @@
     padding: 12px 18px;
     border-width: 0;
     border-radius: 10px;
-    background-color: var(--pm-surface);
-    color: var(--pm-text);
+    background-color: var(--ui-surface);
+    color: var(--ui-text);
     font-size: 20px;
 }
 .pm-button:hover,
 .pm-button:focus {
-    background-color: var(--pm-surface-hover);
+    background-color: var(--ui-surface-hover);
 }
 .pm-button--primary {
     background-color: rgba(110, 190, 255, 0.2);
-    color: var(--pm-accent);
+    color: var(--ui-accent);
     -unity-font-style: bold;
 }
 .pm-button--primary:hover,
@@ -87,7 +75,7 @@
 }
 .pm-button--quit {
     margin-top: 8px;
-    color: var(--pm-warn);
+    color: var(--ui-warn);
 }
 
 .pm-panel--hidden {
@@ -102,7 +90,7 @@
     padding: 10px 18px;
     border-radius: 10px;
     background-color: rgba(18, 21, 30, 0.9);
-    color: var(--pm-text);
+    color: var(--ui-text);
     font-size: 17px;
     transition-property: opacity;
     transition-duration: 0.25s;
@@ -111,7 +99,7 @@
     opacity: 0;
 }
 .pm-toast--error {
-    color: var(--pm-warn);
+    color: var(--ui-warn);
 }
 
 .pm-link {
@@ -120,12 +108,12 @@
     border-width: 0;
     border-radius: 8px;
     background-color: rgba(0, 0, 0, 0);
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     font-size: 15px;
 }
 .pm-link:hover {
-    background-color: var(--pm-surface);
-    color: var(--pm-text);
+    background-color: var(--ui-surface);
+    color: var(--ui-text);
 }
 
 /* ── 볼륨 ── */
@@ -137,7 +125,7 @@
 }
 .pm-section {
     font-size: 15px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     -unity-font-style: bold;
     letter-spacing: 1px;
     margin: 0;
@@ -163,7 +151,7 @@
     margin: 0;
     padding: 0;
     -unity-text-align: middle-right;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
 }
 .pm-slider {
     flex-grow: 1;
@@ -182,7 +170,7 @@
     margin-top: -9px;
     border-width: 0;
     border-radius: 9px;
-    background-color: var(--pm-accent);
+    background-color: var(--ui-accent);
 }
 
 /* ── 화면 설정 단계 버튼(◀ 값 ▶) ── */
@@ -193,14 +181,14 @@
     padding: 0;
     border-width: 0;
     border-radius: 8px;
-    background-color: var(--pm-surface);
-    color: var(--pm-text-dim);
+    background-color: var(--ui-surface);
+    color: var(--ui-text-dim);
     font-size: 14px;
 }
 .pm-step:hover,
 .pm-step:focus {
-    background-color: var(--pm-surface-hover);
-    color: var(--pm-accent);
+    background-color: var(--ui-surface-hover);
+    color: var(--ui-accent);
 }
 .pm-step__value {
     flex-grow: 1;
@@ -236,6 +224,6 @@
     margin: 12px 0 0 0;
     padding: 0;
     font-size: 14px;
-    color: var(--pm-text-dim);
+    color: var(--ui-text-dim);
     -unity-text-align: middle-center;
 }

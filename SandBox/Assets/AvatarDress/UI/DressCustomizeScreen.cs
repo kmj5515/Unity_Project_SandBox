@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using AssetLoader;
 using Cysharp.Threading.Tasks;
+using UiKit;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
@@ -95,6 +96,7 @@ namespace AvatarDress.UI
             public TabKind Kind;
             public SlotDefinition Slot; // Kind == Slot 일 때만
             public Sprite Icon;
+            public UiIconKind IconKind;
             public string Name;
             public Button Button;
         }
@@ -102,6 +104,7 @@ namespace AvatarDress.UI
         private sealed class GroupEntry
         {
             public string Name;
+            public UiIconKind IconKind;
             public readonly List<TabEntry> Tabs = new();
             public Button Button;
             public int LastTab;
@@ -302,6 +305,13 @@ namespace AvatarDress.UI
             root.Q<Button>("confirm-cancel").clicked += () => confirmOverlay.EnableInClassList("dc-visible", false);
             root.Q<Button>("confirm-discard").clicked += () => DiscardAndReturn().Forget();
 
+            // 아이콘 + 짧은 글자. "버리고 돌아가기" 같은 확인 창 버튼은 글자 그대로 둔다.
+            IconButtons.Decorate(returnButton, UiIconKind.Back);
+            IconButtons.Decorate(finishButton, UiIconKind.Check);
+            IconButtons.Decorate(openButton, UiIconKind.Hanger);
+            IconButtons.Decorate(randomOutfitButton, UiIconKind.Dice);
+            IconButtons.Decorate(randomCharacterButton, UiIconKind.Sparkle);
+
             preview_.RegisterCallback<PointerDownEvent>(OnPointerDown);
             preview_.RegisterCallback<PointerMoveEvent>(OnPointerMove);
             preview_.RegisterCallback<PointerUpEvent>(e => ReleasePointer(e.pointerId));
@@ -350,11 +360,11 @@ namespace AvatarDress.UI
             foreach (var g in setup.TabLayout.Groups)
             {
                 if (g == null) continue;
-                var group = new GroupEntry { Name = g.Name };
+                var group = new GroupEntry { Name = g.Name, IconKind = IconButtons.Parse(g.IconId, UiIconKind.Shirt) };
                 foreach (var t in g.Tabs)
                 {
                     if (t?.Slot == null) continue;
-                    group.Tabs.Add(new TabEntry { Kind = TabKind.Slot, Slot = t.Slot, Icon = t.Icon, Name = t.Slot.DisplayName });
+                    group.Tabs.Add(new TabEntry { Kind = TabKind.Slot, Slot = t.Slot, Icon = t.Icon, IconKind = IconButtons.Parse(t.IconId, UiIconKind.Shirt), Name = t.Slot.DisplayName });
                 }
                 if (group.Tabs.Count > 0) groups.Add(group);
             }
@@ -362,22 +372,22 @@ namespace AvatarDress.UI
             bool hasBody = appearance != null && (appearance.Colors.Count > 0 || appearance.Scales.Count > 0);
             if (hasBody)
             {
-                if (groups.Count == 0) groups.Add(new GroupEntry { Name = bodyTabName });
-                groups[^1].Tabs.Add(new TabEntry { Kind = TabKind.Body, Name = bodyTabName });
+                if (groups.Count == 0) groups.Add(new GroupEntry { Name = bodyTabName, IconKind = UiIconKind.Face });
+                groups[^1].Tabs.Add(new TabEntry { Kind = TabKind.Body, IconKind = UiIconKind.Body, Name = bodyTabName });
             }
 
             if (setup.Outfits != null)
             {
-                var outfitGroup = new GroupEntry { Name = outfitGroupName };
-                outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Recommended, Name = recommendedTabName });
-                if (setup.OutfitStore != null) outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Saved, Name = savedTabName });
+                var outfitGroup = new GroupEntry { Name = outfitGroupName, IconKind = UiIconKind.Hanger };
+                outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Recommended, IconKind = UiIconKind.Star, Name = recommendedTabName });
+                if (setup.OutfitStore != null) outfitGroup.Tabs.Add(new TabEntry { Kind = TabKind.Saved, IconKind = UiIconKind.Heart, Name = savedTabName });
                 groups.Insert(0, outfitGroup); // 맨 앞: 화면을 열면 코디부터 보인다
             }
 
             foreach (var group in groups)
             {
                 var g = group;
-                g.Button = new Button(() => SelectGroup(g)) { text = g.Name };
+                g.Button = IconButtons.Create(g.IconKind, g.Name, () => SelectGroup(g));
                 g.Button.AddToClassList("dc-group-button");
                 groupToggle.Add(g.Button);
             }
@@ -400,16 +410,18 @@ namespace AvatarDress.UI
             foreach (var tab in group.Tabs)
             {
                 var t = tab;
-                t.Button = new Button(() => SelectTab(t));
+                t.Button = IconButtons.Create(t.IconKind, t.Name, () => SelectTab(t), stacked: true);
                 t.Button.AddToClassList("dc-tab");
                 if (t.Icon != null)
                 {
+                    // 스프라이트 아이콘이 있으면 그린 아이콘 대신 쓴다.
+                    var drawn = t.Button.Q(className: IconButtons.IconClass);
                     var icon = new VisualElement { pickingMode = PickingMode.Ignore };
                     icon.AddToClassList("dc-tab-icon");
                     icon.style.backgroundImage = new StyleBackground(t.Icon);
-                    t.Button.Add(icon);
+                    t.Button.Insert(drawn != null ? t.Button.IndexOf(drawn) : 0, icon);
+                    drawn?.RemoveFromHierarchy();
                 }
-                t.Button.Add(new Label(t.Name) { pickingMode = PickingMode.Ignore });
                 tabsView.Add(t.Button);
             }
             SelectTab(group.Tabs[Mathf.Clamp(group.LastTab, 0, group.Tabs.Count - 1)]);
@@ -734,8 +746,8 @@ namespace AvatarDress.UI
 
                 var buttons = new VisualElement();
                 buttons.AddToClassList("dc-outfit-buttons");
-                if (used) buttons.Add(SmallButton("입기", () => WearOutfit(preset, defaultName), primary: true));
-                buttons.Add(SmallButton(used ? "덮어쓰기" : "저장", () =>
+                if (used) buttons.Add(SmallButton(UiIconKind.Hanger, "입기", () => WearOutfit(preset, defaultName), primary: true));
+                buttons.Add(SmallButton(UiIconKind.Save, used ? "덮어쓰기" : "저장", () =>
                 {
                     var current = DressOutfits.Extract(DressPresets.Capture(dress), OutfitSlots, setup.Catalog);
                     bool saved = store.Set(index, defaultName, current);
@@ -748,7 +760,7 @@ namespace AvatarDress.UI
                     SetStatus(saved ? $"{defaultName}에 저장했어요" : "저장하지 못했습니다");
                     RefreshCurrent();
                 }));
-                if (used) buttons.Add(SmallButton("지우기", () =>
+                if (used) buttons.Add(SmallButton(UiIconKind.Trash, "지우기", () =>
                 {
                     store.Clear(index);
                     ForgetSavedPhoto(index);
@@ -761,12 +773,12 @@ namespace AvatarDress.UI
             }
         }
 
-        private Button SmallButton(string text, Action onClick, bool primary = false)
+        private Button SmallButton(UiIconKind icon, string text, Action onClick, bool primary = false)
         {
-            var button = new Button(() =>
+            var button = IconButtons.Create(icon, text, () =>
             {
                 if (!busy) onClick();
-            }) { text = text };
+            });
             button.AddToClassList("dc-button");
             button.AddToClassList("dc-small-button");
             if (primary) button.AddToClassList("dc-primary");
@@ -913,7 +925,8 @@ namespace AvatarDress.UI
                 {
                     appearance.SetValue(param.Id, param.DefaultValue);
                     slider.SetValueWithoutNotify(param.DefaultValue);
-                }) { text = "기본" };
+                });
+                IconButtons.Decorate(reset, UiIconKind.Undo, "기본");
                 reset.AddToClassList("dc-button");
                 reset.AddToClassList("dc-small-button");
                 row.Add(reset);
@@ -924,7 +937,8 @@ namespace AvatarDress.UI
             {
                 appearance.ResetAll();
                 BuildBodyOptions();
-            }) { text = "외형 모두 기본으로" };
+            });
+            IconButtons.Decorate(resetAll, UiIconKind.Undo, "외형 모두 기본으로");
             resetAll.AddToClassList("dc-button");
             resetAll.style.alignSelf = Align.FlexStart;
             resetAll.style.marginTop = 12;
@@ -959,7 +973,8 @@ namespace AvatarDress.UI
                 if (busy) return;
                 set(defaultColor);
                 RefreshCurrent();
-            }) { text = "기본" };
+            });
+            IconButtons.Decorate(reset, UiIconKind.Undo, "기본");
             reset.AddToClassList("dc-button");
             reset.AddToClassList("dc-small-button");
             row.Add(reset);

@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Template name="Settings" src="Settings.uxml" />
+    <Style src="project://database/Assets/UiKit/Runtime/UiTheme.uss" />
     <Style src="PauseMenu.uss" />
     <Style src="SaveSlots.uss" />
     <ui:VisualElement name="root" class="pm-root" picking-mode="Ignore">

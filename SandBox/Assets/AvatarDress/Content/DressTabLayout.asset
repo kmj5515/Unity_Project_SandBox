@@ -14,28 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: AvatarDress::AvatarDress.DressTabLayout
   groups:
   - Name: "\uC637"
+    IconId: Shirt
     Tabs:
     - Slot: {fileID: 11400000, guid: ac8b9b2affc265941a0676b1e4073e92, type: 2}
       Icon: {fileID: 0}
+      IconId: Hat
     - Slot: {fileID: 11400000, guid: e2fd5f0dde0b41b46a67f28baccaea64, type: 2}
       Icon: {fileID: 0}
+      IconId: Shirt
     - Slot: {fileID: 11400000, guid: 0d5b57b80c3e9ff46bc242af85ceef74, type: 2}
       Icon: {fileID: 0}
+      IconId: Pants
     - Slot: {fileID: 11400000, guid: a5145c8ae8397704ea8af276e582c9be, type: 2}
       Icon: {fileID: 0}
+      IconId: Socks
     - Slot: {fileID: 11400000, guid: 970ab9f040c9a484882e12208e16f90a, type: 2}
       Icon: {fileID: 0}
+      IconId: Shoes
     - Slot: {fileID: 11400000, guid: 16a887847c8829744a5363c2ddb1fac3, type: 2}
       Icon: {fileID: 0}
+      IconId: Ribbon
     - Slot: {fileID: 11400000, guid: 596d4ca6d0fdcdc46addddfae09fc06d, type: 2}
       Icon: {fileID: 0}
+      IconId: Glasses
   - Name: "\uC678\uD615"
+    IconId: Face
     Tabs:
     - Slot: {fileID: 11400000, guid: 72ea4cf5a91d05d478ca66d213d62d66, type: 2}
       Icon: {fileID: 0}
+      IconId: Hair
     - Slot: {fileID: 11400000, guid: 47718f9aa7133114c8760b6521f96d60, type: 2}
       Icon: {fileID: 0}
+      IconId: Eye
     - Slot: {fileID: 11400000, guid: 99592efea6e47914992df31961a94bdb, type: 2}
       Icon: {fileID: 0}
+      IconId: Eyebrow
     - Slot: {fileID: 11400000, guid: 417f569398ffd874c877a9da80b5605f, type: 2}
       Icon: {fileID: 0}
+      IconId: Mouth

@@ -1,0 +1,51 @@
+/* 아이콘 + 짧은 글자 버튼(UiKit.IconButtons). 색·배경은 각 화면의 버튼 클래스가 정하고, 여기서는 배치와 움직임만 정한다.
+   아이콘 색은 글자색을 따른다(바꾸려면 --ui-icon-color). */
+.ui-icon-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, background-color, border-color;
+    transition-duration: 0.14s, 0.12s, 0.12s;
+    transition-timing-function: ease-out-back, ease-out, ease-out;
+}
+
+.ui-icon-button:hover,
+.ui-icon-button:focus {
+    scale: 1.05 1.05;
+}
+
+.ui-icon-button:active {
+    scale: 0.93 0.93;
+}
+
+.ui-icon-button:disabled {
+    scale: 1 1;
+}
+
+.ui-icon-button__icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.ui-icon-button__label {
+    margin-left: 8px;
+    padding: 0;
+    -unity-text-align: middle-center;
+}
+
+/* 세로: 아이콘 위, 글자 아래 */
+.ui-icon-button--stacked {
+    flex-direction: column;
+}
+
+.ui-icon-button--stacked .ui-icon-button__icon {
+    width: 40px;
+    height: 40px;
+}
+
+.ui-icon-button--stacked .ui-icon-button__label {
+    margin-left: 0;
+    margin-top: 4px;
+    font-size: 18px;
+}

@@ -1,25 +1,12 @@
 /* 날씨 관리자 화면. 기준 해상도 1920x1080(PanelSettings: Scale With Screen Size).
-   색·크기는 아래 변수만 바꾸면 화면 전체에 반영된다. */
-:root {
-    --wa-panel-bg: rgba(18, 21, 30, 0.88);
-    --wa-surface: rgba(255, 255, 255, 0.06);
-    --wa-surface-hover: rgba(255, 255, 255, 0.12);
-    --wa-border: rgba(255, 255, 255, 0.08);
-    --wa-accent: rgb(110, 190, 255);
-    --wa-warm: rgb(255, 205, 90);
-    --wa-text: rgb(238, 240, 246);
-    --wa-text-dim: rgb(150, 156, 175);
-    --wa-warn: rgb(255, 140, 120);
-    --wa-radius: 12px;
-}
-
+   색·모서리 변수(--ui-*)는 UiKit/Runtime/UiTheme.uss에 모여 있다. */
 .wa-root {
     position: absolute;
     left: 0;
     top: 0;
     right: 0;
     bottom: 0;
-    color: var(--wa-text);
+    color: var(--ui-text);
     font-size: 20px;
 }
 
@@ -31,16 +18,16 @@
     padding: 10px 18px;
     margin: 0;
     border-width: 1px;
-    border-color: var(--wa-border);
+    border-color: var(--ui-border);
     border-radius: 20px;
-    background-color: var(--wa-panel-bg);
-    color: var(--wa-text-dim);
+    background-color: var(--ui-panel-bg);
+    color: var(--ui-text-dim);
     font-size: 17px;
     transition-property: opacity;
     transition-duration: 0.15s;
 }
 .wa-open:hover {
-    color: var(--wa-text);
+    color: var(--ui-text);
     background-color: rgba(40, 46, 62, 0.95);
 }
 .wa-open--hidden {
@@ -57,9 +44,9 @@
     width: 470px;
     padding: 18px 18px 8px 18px;
     border-width: 1px;
-    border-color: var(--wa-border);
+    border-color: var(--ui-border);
     border-radius: 18px;
-    background-color: var(--wa-panel-bg);
+    background-color: var(--ui-panel-bg);
     transition-property: opacity, translate;
     transition-duration: 0.2s;
     transition-timing-function: ease-out-cubic;
@@ -86,7 +73,7 @@
 }
 .wa-summary {
     font-size: 18px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     padding: 0;
     margin: 2px 0 0 0;
 }
@@ -95,13 +82,13 @@
     padding: 6px 12px;
     border-width: 0;
     border-radius: 8px;
-    background-color: var(--wa-surface);
-    color: var(--wa-text-dim);
+    background-color: var(--ui-surface);
+    color: var(--ui-text-dim);
     font-size: 15px;
 }
 .wa-close:hover {
-    background-color: var(--wa-surface-hover);
-    color: var(--wa-text);
+    background-color: var(--ui-surface-hover);
+    color: var(--ui-text);
 }
 
 .wa-body {
@@ -110,7 +97,7 @@
 
 .wa-section {
     font-size: 15px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     -unity-font-style: bold;
     letter-spacing: 1px;
     margin: 14px 0 6px 2px;
@@ -142,19 +129,19 @@
     justify-content: space-between;
     border-width: 2px;
     border-color: rgba(0, 0, 0, 0);
-    border-radius: var(--wa-radius);
-    background-color: var(--wa-surface);
+    border-radius: var(--ui-radius);
+    background-color: var(--ui-surface);
     transition-property: background-color, border-color, scale;
     transition-duration: 0.15s;
 }
 .wa-card:hover {
-    background-color: var(--wa-surface-hover);
+    background-color: var(--ui-surface-hover);
 }
 .wa-card:active {
     scale: 0.96 0.96;
 }
 .wa-card.wa-selected {
-    border-color: var(--wa-accent);
+    border-color: var(--ui-accent);
     background-color: rgba(110, 190, 255, 0.16);
 }
 .wa-card__label {
@@ -207,7 +194,7 @@
     border-color: rgba(255, 255, 255, 0.9);
 }
 .wa-timebar__knob.wa-sun {
-    background-color: var(--wa-warm);
+    background-color: var(--ui-warm);
 }
 .wa-timebar__knob.wa-moon {
     background-color: rgb(205, 215, 245);
@@ -221,7 +208,7 @@
 }
 .wa-ticks > Label {
     font-size: 13px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     padding: 0;
     margin: 0;
     width: 24px;
@@ -234,7 +221,7 @@
     margin-top: 10px;
     padding: 3px;
     border-radius: 10px;
-    background-color: var(--wa-surface);
+    background-color: var(--ui-surface);
 }
 .wa-segment {
     flex-grow: 1;
@@ -244,14 +231,14 @@
     border-width: 0;
     border-radius: 8px;
     background-color: rgba(0, 0, 0, 0);
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     font-size: 16px;
 }
 .wa-segment:hover {
-    color: var(--wa-text);
+    color: var(--ui-text);
 }
 .wa-segment.wa-selected {
-    background-color: var(--wa-accent);
+    background-color: var(--ui-accent);
     color: rgb(15, 25, 40);
     -unity-font-style: bold;
 }
@@ -267,13 +254,13 @@
     padding: 9px 18px;
     border-width: 0;
     border-radius: 10px;
-    background-color: var(--wa-surface);
-    color: var(--wa-text);
+    background-color: var(--ui-surface);
+    color: var(--ui-text);
     font-size: 17px;
 }
 .wa-button--accent {
     background-color: rgba(255, 205, 90, 0.18);
-    color: var(--wa-warm);
+    color: var(--ui-warm);
     -unity-font-style: bold;
 }
 .wa-button--accent:hover {
@@ -285,13 +272,13 @@
     margin: 0 0 0 12px;
     padding: 0;
     font-size: 15px;
-    color: var(--wa-warm);
+    color: var(--ui-warm);
     white-space: normal;
     transition-property: opacity, color;
     transition-duration: 0.25s;
 }
 .wa-toast--arrived {
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
 }
 .wa-toast--hidden {
     opacity: 0;
@@ -313,7 +300,7 @@
 .wa-meter__name {
     width: 92px;
     font-size: 16px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     padding: 0;
     margin: 0;
 }
@@ -326,7 +313,7 @@
 .wa-meter__fill {
     height: 100%;
     border-radius: 4px;
-    background-color: var(--wa-accent);
+    background-color: var(--ui-accent);
 }
 .wa-meter__value {
     width: 54px;
@@ -341,7 +328,7 @@
     font-size: 14px;
 }
 .wa-meter--rtpc .wa-meter__fill {
-    background-color: var(--wa-warm);
+    background-color: var(--ui-warm);
 }
 .wa-meter.wa-sent {
     background-color: rgba(255, 205, 90, 0.18);
@@ -357,7 +344,7 @@
 }
 .wa-foldout > Toggle Label {
     font-size: 15px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     -unity-font-style: bold;
 }
 .wa-foldout #unity-content {
@@ -365,13 +352,13 @@
 }
 .wa-status {
     font-size: 15px;
-    color: var(--wa-text-dim);
+    color: var(--ui-text-dim);
     white-space: normal;
     margin: 4px 2px 6px 2px;
     padding: 0;
 }
 .wa-status.wa-warn {
-    color: var(--wa-warn);
+    color: var(--ui-warn);
 }
 .wa-chips {
     flex-direction: row;
@@ -383,6 +370,6 @@
     padding: 4px 10px;
     border-radius: 12px;
     background-color: rgba(110, 190, 255, 0.14);
-    color: var(--wa-accent);
+    color: var(--ui-accent);
     font-size: 14px;
 }

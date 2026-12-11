@@ -1,4 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UiKit/Runtime/UiTheme.uss" />
+    <Style src="project://database/Assets/UiKit/Runtime/IconButton.uss" />
     <Style src="DressCustomizeScreen.uss" />
     <ui:VisualElement name="root" class="dc-root" picking-mode="Ignore">
         <ui:VisualElement name="screen" class="dc-screen" picking-mode="Ignore">
