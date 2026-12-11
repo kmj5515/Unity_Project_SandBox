@@ -9,16 +9,37 @@ namespace Demo
     /// </summary>
     public static class CoopDisconnectWatcher
     {
+        private static bool quitting;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Hook()
         {
+            quitting = false;
             NetSession.Disconnected -= OnDisconnected;
             NetSession.Disconnected += OnDisconnected;
+            Application.quitting -= OnQuitting;
+            Application.quitting += OnQuitting;
+        }
+
+        // 게임을 끄는 중(에디터에서는 Play 멈춤)에 방이 닫히면 타이틀을 열 수 없다. 그때는 돌아가지 않는다.
+        private static void OnQuitting() => quitting = true;
+
+        // 에디터에서 Play를 멈추면 Netcode가 Application.quitting보다 먼저 방을 닫는다.
+        private static bool IsShuttingDown
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (!UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) return true;
+#endif
+                return quitting;
+            }
         }
 
         private static void OnDisconnected(string reason)
         {
             Debug.Log($"[Coop] 연결이 끊겼습니다: {reason}");
+            if (IsShuttingDown) return;
             if (SceneManager.GetActiveScene().name == TitleMenu.DefaultSceneName) return;
             if (!Application.CanStreamedLevelBeLoaded(TitleMenu.DefaultSceneName)) return;
             SceneTransition.Load(TitleMenu.DefaultSceneName);

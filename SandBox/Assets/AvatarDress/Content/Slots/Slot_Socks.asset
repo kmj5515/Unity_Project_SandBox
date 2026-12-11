@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Slot_Socks
   m_EditorClassIdentifier: AvatarDress::AvatarDress.SlotDefinition
   displayName: "\uC591\uB9D0"
+  required: 1

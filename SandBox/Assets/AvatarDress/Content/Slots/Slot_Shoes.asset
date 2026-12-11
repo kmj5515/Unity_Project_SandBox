@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Slot_Shoes
   m_EditorClassIdentifier: AvatarDress::AvatarDress.SlotDefinition
   displayName: "\uC2E0\uBC1C"
+  required: 1

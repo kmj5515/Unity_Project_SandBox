@@ -452,6 +452,7 @@ namespace AvatarDress.UI
             optionsView.style.maxHeight = StyleKeyword.Null;
             optionsView.style.flexGrow = StyleKeyword.Null;
             optionsView.style.flexShrink = StyleKeyword.Null;
+            if (!tab.Slot.Required) entries.Add(null); // "없음". 모자·안경처럼 벗어도 빈 곳이 안 생기는 슬롯만
             setup.Catalog.GetItems(tab.Slot, iconItems);
             entries.AddRange(iconItems);
             grid.SetItems(entries);
@@ -480,7 +481,14 @@ namespace AvatarDress.UI
         {
             if (busy || currentTab?.Slot == null) return;
             var slot = currentTab.Slot;
-            if (item == null) return; // '없음' 칸은 두지 않는다. 다른 아이템으로 바꿀 수만 있다
+            if (item == null)
+            {
+                if (slot.Required) return; // 비울 수 없는 슬롯에는 '없음' 칸을 만들지 않지만, 혹시 와도 벗기지 않는다
+                pending.Remove(slot);
+                dress.Unequip(slot);
+                RefreshCurrent();
+                return;
+            }
             if (!pending.ContainsKey(slot) && dress.TryGetEquipped(slot, out var eq) && eq.Definition == item) return;
             EquipAsync(slot, item).Forget();
         }

@@ -15,6 +15,7 @@ namespace Demo.Net
     /// 다른 사람의 모습. <see cref="NetPlayer"/>(받은 위치를 NetPlayer가 따라간다) 아래에 붙는 보여 주기 전용 오브젝트다.
     ///   모델: 내 씬 플레이어의 맨몸 모델 복제(<see cref="CoopScene.AvatarTemplate"/>)에 자기 로더로 옷을 입힌다. 없으면 색 캡슐.
     ///   옷: 받은 DressPreset JSON을 DressPresets.ApplyAsync로 입힌다. 바뀌면 이전 로딩을 취소하고 다시 입힌다. 비었으면 기본 구성.
+    ///       처음 다 입을 때까지는 모델을 숨긴다(맨몸이 잠깐 보이지 않게). 너무 오래 걸리면 <see cref="RevealTimeout"/> 뒤에 그냥 보인다.
     ///   걷기: 받은 속도(0~1)를 부드럽게 따라 Animator "Speed"에 넣는다. Animator가 없으면 PlayerMover처럼 위아래로 흔든다.
     ///   발소리: 모델에 FootstepEvents가 있으면 이 오브젝트에 FootstepAudio를 붙여(설정은 내 플레이어 것을 베낀다) 걸음마다 여기서 소리를 낸다.
     ///   이름표: 머리 위에 <see cref="NameTagOverlay"/>로 단다.
@@ -28,6 +29,9 @@ namespace Demo.Net
         private const float BobHeight = 0.07f;
         private const float StepsPerSecond = 3.2f;
         private const float LeanAngle = 7f;
+
+        /// <summary>처음 옷 입히기를 이만큼(초) 기다려도 안 끝나면 그냥 보인다.</summary>
+        public const float RevealTimeout = 5f;
 
         private Func<float> speedSource;
         private Transform visual;
@@ -46,6 +50,9 @@ namespace Demo.Net
         private CancellationTokenSource outfitCts;
         private string outfitJson;
         private bool outfitApplied;
+        private bool hidden;
+        private float hiddenSince;
+        private Vector3 visualRestScale;
 
         private FootstepAudio footsteps;
         private NameTagOverlay.Tag nameTag;
@@ -53,6 +60,9 @@ namespace Demo.Net
 
         /// <summary>옷을 입힐 수 있는 모델인지(아니면 캡슐).</summary>
         public bool IsDressable => dress != null && provider != null;
+
+        /// <summary>처음 옷을 다 입기 전이라 모델을 숨기고 있는지.</summary>
+        public bool IsHidden => hidden;
 
         /// <summary>이름표 글자(테스트·진단용).</summary>
         public string NameTagText => nameTag?.Text;
@@ -85,9 +95,26 @@ namespace Demo.Net
 
             visualRestPosition = visual.localPosition;
             visualRestRotation = visual.localRotation;
+            visualRestScale = visual.localScale;
             ResolveAnimator();
             SetupFootsteps();
             nameTag = NameTagOverlay.Add(transform, PlayerSync.NameTagText(slot), PlayerSync.SlotColor(slot), MeasureHeight());
+            if (IsDressable) Hide(); // 이름표 높이를 잰 뒤에 숨긴다
+        }
+
+        // 끄지 않고 크기만 0으로 줄인다(꺼 두면 옷 입히기·애니메이터가 멈춘다).
+        private void Hide()
+        {
+            hidden = true;
+            hiddenSince = Time.unscaledTime;
+            visual.localScale = Vector3.zero;
+        }
+
+        private void Reveal()
+        {
+            if (!hidden || visual == null) return;
+            hidden = false;
+            visual.localScale = visualRestScale;
         }
 
         private void SetupDress()
@@ -148,9 +175,14 @@ namespace Demo.Net
             {
                 Debug.LogException(e, this);
             }
+            if (!ct.IsCancellationRequested) Reveal(); // 실패해도 입힐 수 있는 만큼 입었으면 보인다
         }
 
-        private void Update() => provider?.Tick();
+        private void Update()
+        {
+            provider?.Tick();
+            if (hidden && Time.unscaledTime - hiddenSince > RevealTimeout) Reveal();
+        }
 
         private void LateUpdate()
         {
