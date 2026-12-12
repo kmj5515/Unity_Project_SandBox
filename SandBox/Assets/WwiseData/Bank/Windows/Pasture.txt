@@ -1,0 +1,11 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1014475878	Play_Sheep_Baa			\Default Work Unit\Play_Sheep_Baa	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	4253175392	Bleat_Pitch			\Default Work Unit\Bleat_Pitch	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	627537407	Sheep_Baa_02	.cache\A3\{A3D92317-7154-3BDE-08F5-C0A2DB1F8C7E}.wem		\Containers\Default Work Unit\Sheep_Baa\Sheep_Baa_02		18296
+	632798325	Sheep_Baa_03	.cache\3A\{3A0E80D8-4482-933D-D64B-A355FF38939B}.wem		\Containers\Default Work Unit\Sheep_Baa\Sheep_Baa_03		24380
+	650430074	Sheep_Baa_01	.cache\A5\{A5B791CF-C746-EC44-9295-5BDED11CA00C}.wem		\Containers\Default Work Unit\Sheep_Baa\Sheep_Baa_01		21716
+

@@ -86,7 +86,6 @@
       "Name": "Play_Thunder",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Thunder",
       "GUID": "{C874FC3B-3D21-4E1F-AC98-8BDF06F4A270}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "12",
       "DurationMax": "23.572666",
@@ -107,7 +106,6 @@
       "Name": "Play_Weather",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Weather",
       "GUID": "{69D07BF5-33E2-442A-A5B9-C7F486FE1C7D}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -159,6 +157,6 @@
     ]
    }
   ],
-  "FileHash": "{3C56D2B0-2E8F-8A52-AABB-46FF4CA89762}"
+  "FileHash": "{41742030-01E2-0EAD-A5C7-8F77DCD88DEE}"
  }
 }

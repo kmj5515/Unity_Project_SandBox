@@ -94,7 +94,6 @@
       "Name": "Play_Thunder",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Thunder",
       "GUID": "{C874FC3B-3D21-4E1F-AC98-8BDF06F4A270}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "12",
       "DurationMax": "23.572666",
@@ -115,7 +114,6 @@
       "Name": "Play_Weather",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Weather",
       "GUID": "{69D07BF5-33E2-442A-A5B9-C7F486FE1C7D}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -191,7 +189,6 @@
       "Name": "Play_Amb_Forest",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Forest",
       "GUID": "{35D3B2A9-90BA-4711-8597-1B8030BF951F}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -478,7 +475,6 @@
       "Name": "Play_Footstep",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Footstep",
       "GUID": "{55A2D51B-FB32-4682-B88D-D0273CF995B8}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.41155913",
       "DurationMax": "0.8238107",
@@ -672,7 +668,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{85BFEB6C-0C23-8A1C-4352-3D163B7BF2C0}",
+    "Hash": "{EECEBE2E-5CB2-68B9-A104-066004969289}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -719,36 +715,31 @@
       "Id": "85412153",
       "Name": "Ambience",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience",
-      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}"
      },
      {
       "Id": "317282339",
       "Name": "Weather",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience\\Weather",
-      "GUID": "{51393171-244E-44EF-AE84-60658010C061}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{51393171-244E-44EF-AE84-60658010C061}"
      },
      {
       "Id": "393239870",
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
-      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}"
      },
      {
       "Id": "1551306167",
       "Name": "UI",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\UI",
-      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}"
      },
      {
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
-      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
      }
     ],
     "AuxBusses": [
@@ -757,7 +748,6 @@
       "Name": "Reverb_Forest",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
       "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
-      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -771,7 +761,6 @@
       "Name": "Reverb_Cliff",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
       "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
-      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -880,6 +869,15 @@
       "Min": "0",
       "Max": "10",
       "DefaultValue": "1"
+     },
+     {
+      "Id": "4253175392",
+      "Name": "Bleat_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Bleat_Pitch",
+      "GUID": "{B5917C9F-ACBD-401E-B062-306BF0D3A0D4}",
+      "Min": "-12",
+      "Max": "12",
+      "DefaultValue": "0"
      }
     ],
     "StateGroups": [
@@ -1030,7 +1028,6 @@
       "Name": "Play_UI_Back",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Back",
       "GUID": "{3A38AA02-FC51-43DB-A318-F31EBFC720C8}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.22",
       "DurationMax": "0.22",
@@ -1045,7 +1042,6 @@
       "Name": "Play_UI_Confirm",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Confirm",
       "GUID": "{ED56F385-14AB-4776-ACA9-986E9D00ADEF}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.22",
       "DurationMax": "0.22",
@@ -1060,7 +1056,6 @@
       "Name": "Play_UI_Move",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Move",
       "GUID": "{72286359-1647-4A4F-B029-B5098748853D}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.07",
       "DurationMax": "0.07",
@@ -1069,6 +1064,76 @@
         "Id": "266081331"
        }
       ]
+     }
+    ]
+   },
+   {
+    "Id": "1940927925",
+    "Type": "User",
+    "GUID": "{CF862BC5-9A50-47C8-AE7A-58FA365DDF73}",
+    "Language": "SFX",
+    "Hash": "{402BA9EC-1475-A86B-979E-4B631D898752}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Pasture",
+    "ShortName": "Pasture",
+    "Path": "Pasture.bnk",
+    "Media": [
+     {
+      "Id": "627537407",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_02.wav",
+      "CachePath": "A3/{A3D92317-7154-3BDE-08F5-C0A2DB1F8C7E}.wem"
+     },
+     {
+      "Id": "632798325",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_03.wav",
+      "CachePath": "3A/{3A0E80D8-4482-933D-D64B-A355FF38939B}.wem"
+     },
+     {
+      "Id": "650430074",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_01.wav",
+      "CachePath": "A5/{A5B791CF-C746-EC44-9295-5BDED11CA00C}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1014475878",
+      "Name": "Play_Sheep_Baa",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Sheep_Baa",
+      "GUID": "{A47FA7A8-D234-4103-A049-F9E269442194}",
+      "MaxAttenuation": "25",
+      "DurationType": "OneShot",
+      "DurationMin": "0.6724281",
+      "DurationMax": "1.0674118",
+      "MediaRefs": [
+       {
+        "Id": "627537407"
+       },
+       {
+        "Id": "632798325"
+       },
+       {
+        "Id": "650430074"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "4253175392",
+      "Name": "Bleat_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Bleat_Pitch",
+      "GUID": "{B5917C9F-ACBD-401E-B062-306BF0D3A0D4}",
+      "Min": "-12",
+      "Max": "12",
+      "DefaultValue": "0"
      }
     ]
    },
@@ -1097,7 +1162,6 @@
       "Name": "Play_Amb_Village",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Village",
       "GUID": "{987BF102-35FA-4565-B980-0C8AF1254225}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -1119,6 +1183,6 @@
     ]
    }
   ],
-  "FileHash": "{8187C4D0-D165-160E-5150-F3465A29324C}"
+  "FileHash": "{65B39107-26FD-E5E5-D508-7A4D64DCA5A9}"
  }
 }

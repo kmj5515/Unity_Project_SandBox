@@ -16,6 +16,7 @@ namespace AK
         static const AkUniqueID PLAY_AMB_FOREST = 994146778U;
         static const AkUniqueID PLAY_AMB_VILLAGE = 3131519631U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
+        static const AkUniqueID PLAY_SHEEP_BAA = 1014475878U;
         static const AkUniqueID PLAY_THUNDER = 3870462868U;
         static const AkUniqueID PLAY_UI_BACK = 1386224142U;
         static const AkUniqueID PLAY_UI_CONFIRM = 3022734157U;
@@ -73,6 +74,7 @@ namespace AK
 
     namespace GAME_PARAMETERS
     {
+        static const AkUniqueID BLEAT_PITCH = 4253175392U;
         static const AkUniqueID GAME_PAUSED = 3367563548U;
         static const AkUniqueID GROUND_WETNESS = 2507455184U;
         static const AkUniqueID PLAYER_INDOOR = 1010838960U;
@@ -91,6 +93,7 @@ namespace AK
         static const AkUniqueID INIT = 1355168291U;
         static const AkUniqueID AMB_FOREST = 1006024461U;
         static const AkUniqueID AMB_VILLAGE = 2699383670U;
+        static const AkUniqueID PASTURE = 1940927925U;
         static const AkUniqueID PLAYER = 1069431850U;
         static const AkUniqueID UI = 1551306167U;
         static const AkUniqueID WEATHER = 317282339U;

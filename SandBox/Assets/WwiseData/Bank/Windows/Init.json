@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{85BFEB6C-0C23-8A1C-4352-3D163B7BF2C0}",
+    "Hash": "{EECEBE2E-5CB2-68B9-A104-066004969289}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -57,36 +57,31 @@
       "Id": "85412153",
       "Name": "Ambience",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience",
-      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{D7430A96-5B04-4C76-9860-E1F9DEB0C35B}"
      },
      {
       "Id": "317282339",
       "Name": "Weather",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Ambience\\Weather",
-      "GUID": "{51393171-244E-44EF-AE84-60658010C061}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{51393171-244E-44EF-AE84-60658010C061}"
      },
      {
       "Id": "393239870",
       "Name": "SFX",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\SFX",
-      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{34EF0D49-BFF0-416D-9379-9440C102913D}"
      },
      {
       "Id": "1551306167",
       "Name": "UI",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\UI",
-      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{A0DA32AD-8D98-48BC-AD17-FA202A64A95F}"
      },
      {
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
-      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
-      "MaxAttenuationType": "Infinite"
+      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
      }
     ],
     "AuxBusses": [
@@ -95,7 +90,6 @@
       "Name": "Reverb_Forest",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Forest",
       "GUID": "{BBBB2928-A97D-4071-A1FD-04161F5D2BF0}",
-      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -109,7 +103,6 @@
       "Name": "Reverb_Cliff",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Reverb_Cliff",
       "GUID": "{094B6C7C-CDFC-4B28-B210-84247510639B}",
-      "MaxAttenuationType": "Infinite",
       "PluginRefs": {
        "ShareSets": [
         {
@@ -218,6 +211,15 @@
       "Min": "0",
       "Max": "10",
       "DefaultValue": "1"
+     },
+     {
+      "Id": "4253175392",
+      "Name": "Bleat_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Bleat_Pitch",
+      "GUID": "{B5917C9F-ACBD-401E-B062-306BF0D3A0D4}",
+      "Min": "-12",
+      "Max": "12",
+      "DefaultValue": "0"
      }
     ],
     "StateGroups": [
@@ -328,6 +330,6 @@
     ]
    }
   ],
-  "FileHash": "{D6733A98-8032-5D10-CBE6-087A39D90E6F}"
+  "FileHash": "{CC138672-3D14-7499-30E8-D5B3175F43EB}"
  }
 }

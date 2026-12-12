@@ -262,7 +262,6 @@
       "Name": "Play_Footstep",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Footstep",
       "GUID": "{55A2D51B-FB32-4682-B88D-D0273CF995B8}",
-      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.41155913",
       "DurationMax": "0.8238107",
@@ -452,6 +451,6 @@
     ]
    }
   ],
-  "FileHash": "{28011E6E-123A-6E5C-4F71-292A03EA9F78}"
+  "FileHash": "{499439C3-54BB-AA11-A218-CCF234F0C444}"
  }
 }

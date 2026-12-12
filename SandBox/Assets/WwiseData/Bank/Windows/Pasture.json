@@ -1,0 +1,81 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "1940927925",
+    "Type": "User",
+    "GUID": "{CF862BC5-9A50-47C8-AE7A-58FA365DDF73}",
+    "Language": "SFX",
+    "Hash": "{402BA9EC-1475-A86B-979E-4B631D898752}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Pasture",
+    "ShortName": "Pasture",
+    "Path": "Pasture.bnk",
+    "Media": [
+     {
+      "Id": "627537407",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_02.wav",
+      "CachePath": "A3/{A3D92317-7154-3BDE-08F5-C0A2DB1F8C7E}.wem"
+     },
+     {
+      "Id": "632798325",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_03.wav",
+      "CachePath": "3A/{3A0E80D8-4482-933D-D64B-A355FF38939B}.wem"
+     },
+     {
+      "Id": "650430074",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Sheep_Baa_01.wav",
+      "CachePath": "A5/{A5B791CF-C746-EC44-9295-5BDED11CA00C}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1014475878",
+      "Name": "Play_Sheep_Baa",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Sheep_Baa",
+      "GUID": "{A47FA7A8-D234-4103-A049-F9E269442194}",
+      "MaxAttenuation": "25",
+      "DurationType": "OneShot",
+      "DurationMin": "0.6724281",
+      "DurationMax": "1.0674118",
+      "MediaRefs": [
+       {
+        "Id": "627537407"
+       },
+       {
+        "Id": "632798325"
+       },
+       {
+        "Id": "650430074"
+       }
+      ]
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "4253175392",
+      "Name": "Bleat_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Bleat_Pitch",
+      "GUID": "{B5917C9F-ACBD-401E-B062-306BF0D3A0D4}",
+      "Min": "-12",
+      "Max": "12",
+      "DefaultValue": "0"
+     }
+    ]
+   }
+  ],
+  "FileHash": "{9306D4EC-1D97-9AB0-2650-A6BD004DDA29}"
+ }
+}

@@ -3,7 +3,7 @@
   "Platform": {
    "Name": "Windows",
    "BasePlatform": "Windows",
-   "Generator": "2026.1.5.9357"
+   "Generator": "2026.1.4.9341"
   },
   "RootPaths": {
    "ProjectRoot": "../../../../HelloWorld_WwiseProject",
@@ -33,6 +33,6 @@
    "PrintObjectPath": "true",
    "PrintObjectColor": "true"
   },
-  "FileHash": "{837B55AE-6145-1DB9-0B2E-B867FE39DA22}"
+  "FileHash": "{182D12D9-57D6-EAB4-8668-1CBDF32AE0DD}"
  }
 }
