@@ -186,7 +186,7 @@ Wwise Addressables의 로드는 비동기인데 완료 콜백이 없어서 **`Lo
 
 | 어드레서블 그룹 | 내용 |
 |---|---|
-| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk`, `Weather.bnk` |
+| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk`, `Weather.bnk`, `UI.bnk`, `Pasture.bnk`(**아직 생성 안 함** — 부록) |
 | `WwiseData_Windows_InitBank` | `Init.bnk` (버스, RTPC, State 정의) |
 
 레지스트리 에셋: `Assets/LocalContent/Village/Demo/WwiseBankRegistry.asset` (Init 제외)
@@ -267,6 +267,15 @@ FootstepEvents.sound.Play(발 위치)
 재질이 바뀐 경우에만 SetSwitch → PostEvent
 ```
 
+Wwise 쪽 `Play_Footstep`은 두 개를 함께 재생한다.
+
+| 대상 | 내용 |
+|---|---|
+| Switch Container `Footstep` (`Footstep_Surface`) | `Grass` 3개, `Dirt` 3개, `Wood` 8개(실내 바닥). Random, 피치·볼륨을 조금씩 흔든다 |
+| Blend Container `Footstep_Weather` | 날씨 층. `Footstep_Snow` 8개(`Snow_Cover`로 커짐), `Footstep_Wet` 8개(`Ground_Wetness`로 커지고 눈이 쌓이면 줄어듦). 실내(`Player_Indoor` 1)에서는 끈다 |
+
+실내 방 바닥에는 배치 도구(`VillageInteriors`)가 `FootstepSurface`를 `Wood`로 붙인다.
+
 - 재질이 같으면 `SetSwitch`를 생략한다 (매 걸음 보내지 않는다)
 - **뱅크가 아직 로딩 중이면 그 걸음은 건너뛴다**
 - `FootstepSurface`가 없는 콜라이더는 무시한다
@@ -323,10 +332,23 @@ Wwise 구현은 재생 ID마다 `ExecuteActionOnPlayingID`로 Pause/Resume하고
 | `Rain_Intensity` 0~100 | 비 루프 볼륨 (0 → 무음, 25 → -14, 100 → 0 dB) |
 | `Wind_Intensity` 0~100 | 바람 루프 볼륨, 돌풍은 40 이상에서만 들림 |
 | `Play_Thunder` + `Thunder_Distance` km | 천둥 3종 Random. 거리에 따라 볼륨(10 km → -24 dB)과 Low-pass |
-| `Snow_Cover` 0~100 | 발소리(`Footstep`) Low-pass 0 → 35, 볼륨 0 → -4 dB. 눈 위에서 먹먹해진다 |
-| `Ground_Wetness` 0~100 | 숲 앰비언스(새소리) 0 → -8 dB. 비가 오면 새가 줄어든다 |
+| `Snow_Cover` 0~100 | 풀·흙 발소리 볼륨 0 / -5 / -12 dB, Low-pass 0 / 15 / 35 (0·40·100에서). 눈 밟는 층은 -96 → 0 dB로 커지고, 젖은 땅 층은 70 이상에서 꺼진다 |
+| `Ground_Wetness` 0~100 | 숲 앰비언스(새소리) 0 → -8 dB(비가 오면 새가 줄어든다). 젖은 땅 발소리 층 -96 → 0 dB |
 | `Time_Of_Day` 0~24 | 숲은 밤(20:30~04:30) -12 dB, 마을은 밤(22~05시) -10 dB. 해 뜰 녘·질 녘에 서서히 바뀐다 |
 | State `Season`, `Weather` | Init에 정의만 있다. 계절별 음원이 생기면 연결한다 |
+
+### 실내 (`Player_Indoor`)
+
+`ShelterAudio`가 플레이어가 실내 방(`InteriorRoom`) 안에 있으면 RTPC `Player_Indoor` 1, 바깥이면 0을 보낸다. 값이 바뀔 때만 보낸다.
+위치로만 판단하므로 문으로 들어왔든 실내에서 저장을 불러왔든 같다. `DoorInteractor`가 없으면 붙인다.
+
+| Wwise 대상 | 실내(1)일 때 |
+|---|---|
+| `Ambience` 버스 | 볼륨 -6 dB, Low-pass 40. 바깥 앰비언스·날씨가 벽 너머처럼 들린다 |
+| `Weather` 버스(`Ambience` 아래) | 추가로 -3 dB |
+| `Footstep_Weather` | -96 dB(눈·젖은 땅 발소리 끔) |
+
+전환은 RTPC Slew(약 0.3초)로 부드럽게 바뀐다.
 
 날씨 오브젝트는 `Weather` 버스(`Ambience` 아래)로 나가므로 환경음 볼륨을 따른다. 천둥은 번개 거리 ÷ 소리 속도만큼 늦게 재생된다(Unity 쪽 계산).
 뱅크가 레지스트리에 없으면 `WeatherAudio`는 경고 한 번 뒤 아무것도 보내지 않는다(`Silenced`).
@@ -344,7 +366,18 @@ Wwise 쪽: `UI` 버스(`Main Audio Bus` 바로 아래)라 일시정지 덕킹(SF
 타이틀 씬에도 Wwise(WwiseGlobal·부트스트랩·리스너)가 있다. 레지스트리는 커밋되는 `Assets/Demo/Audio/WwiseBankRegistry.asset`.
 `TitleMenu`가 숲 앰비언스(`Amb_Forest`)를 배경으로 틀고, 게임을 시작하면 페이드 아웃(0.3초)한 뒤 씬을 바꾼다.
 
-## 6-3. Wwise 프로젝트 작업
+## 6-3. 목장 울음
+
+`PastureArea`가 스스로 `PastureSounds`를 붙인다(씬을 다시 만들 필요 없음). 뱅크 `Pasture`, 이벤트 `Play_Sheep_Baa`.
+
+- 동물마다 6~15초 간격으로 그 동물 위치에서 운다. 처음 타이머를 무작위로 깔아 서로 어긋나게 시작한다
+- 다른 동물이 1.2초 안에 울었으면 차례를 조금 미룬다(겹쳐 울지 않게)
+- 울기 직전 그 동물에 RTPC `Bleat_Pitch`(-12~12반음)를 보낸다. 이름에 `Goat`가 들어가면 +4, 양은 0(인스펙터에서 조정)
+- 뱅크가 레지스트리에 없으면 조용히 꺼진다
+
+Wwise 쪽: Random Container `Sheep_Baa`(3D, 피치·볼륨 흔들기), 감쇠 `Sheep_25m`. 음원은 CC0 녹음 하나를 원래·3반음 위·2반음 아래로 만든 3개다.
+
+## 6-4. Wwise 프로젝트 작업
 
 - 위치: `SandBox/HelloWorld_WwiseProject`. Wwise 2026.1.5 Build 9357, Unity 통합 2026.1.5.4494.
 - 통합을 업그레이드할 때는 Unity 에디터를 닫고, **git이 PATH에 있어야 한다**(UniTask·MapTool·Audio·Wwise Addressables가 git URL 패키지).
@@ -451,6 +484,8 @@ public interface IAudioClient
 메뉴 `Tools/Audio/날씨·일시정지 이름 검사`, 빌드할 때는 빌드 씬마다 자동으로 돈다.
 
 - 대상: 씬의 `WeatherDirector`(뱅크, 이벤트 2, RTPC 6)와 `PauseMenu`(`Game_Paused`). 씬에 없으면 코드 기본값.
+- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
+- 심각도는 패키지 규칙과 같다. 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
 - 패키지 검증기에는 State 종류가 없어서, State 그룹과 값(`Season`·`WeatherKind` enum 이름)은 `SoundbanksInfo.json`의 `StateGroups`를 직접 읽어 검사한다(경고).
 - EditMode 테스트 `RealBanks_HaveEveryWeatherAndPauseName`이 실제 뱅크 기준으로 이름 10개와 State가 모두 있는지 확인한다.
 
@@ -522,9 +557,12 @@ public interface IAudioClient
 
 ## 부록: 미해결 / 확인 필요
 
-- **소리를 귀로 확인하지 않았다.** 데모 에셋이 없는 환경에서 작업해 날씨·일시정지·마을 앰비언스 믹스는 LUFS와 RTPC 커브 수치로만 맞췄다. 데모 씬에서 들어 보고 조정한다.
-- 날씨 State(`Season`, `Weather`)와 RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 정의만 있고 아무 소리도 바꾸지 않는다.
-- 발소리는 표면당 3개뿐이고 `Dirt`는 실제로 돌길(콘크리트) 소리다.
+- **`Pasture` 뱅크와 `Bleat_Pitch`를 아직 생성하지 않았다.** Wwise 프로젝트에는 있지만 `Assets/WwiseData`에 `Pasture.bnk`가 없다. 생성 전에는 목장이 있는 `VillageDemo` 빌드가 이름 검사에서 멈추고, 플레이 중에는 양·염소가 울지 않는다.
+- **소리를 귀로 확인하지 않았다.** 데모 에셋이 없는 환경에서 작업해 날씨·일시정지·실내·마을 앰비언스 믹스는 LUFS와 RTPC 커브 수치로만 맞췄다. 데모 씬에서 들어 보고 조정한다.
+- State `Season`, `Weather`는 정의만 있고 아무 소리도 바꾸지 않는다. (RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 연결됐다 — 5장, 6-1장)
+- 발소리 `Grass`·`Dirt`는 3개씩뿐이고(`Wood`·눈·젖은 땅은 8개씩), `Dirt`는 실제로 돌길(콘크리트) 소리다.
+- 염소는 양 울음을 4반음 올려 쓴다. 따로 녹음한 음원이 없다.
+- 소리가 없는 동작: 집 문 출입, NPC 대사, 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
 - `LoadBanksAsynchronously`(`WwiseRuntimeSettings.json`)가 Addressables 경로에 영향을 주는지 확인하지 않았다.
 - `AudioZoneProfile`의 Wwise 이름 피커는 미구현이다. 이름 오류는 검사 메뉴와 빌드 게이트로 잡는다.
 - 존 프로필이 씬의 `AudioZone`으로 구워지는 경로는 MapTool 쪽이다 — [maptool.md](maptool.md).
