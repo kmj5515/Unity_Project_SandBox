@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{EECEBE2E-5CB2-68B9-A104-066004969289}",
+    "Hash": "{42DFF703-6D52-0C9A-34C7-0F12F0FEEE60}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -163,6 +163,15 @@
       "GUID": "{78FBF04A-DCC5-4DCC-BC3B-E05081E2E083}",
       "Min": "0",
       "Max": "1",
+      "DefaultValue": "0"
+     },
+     {
+      "Id": "1990005310",
+      "Name": "Voice_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Voice_Pitch",
+      "GUID": "{A14810EC-F3DF-4615-9DA3-1D167B19C847}",
+      "Min": "-12",
+      "Max": "12",
       "DefaultValue": "0"
      },
      {
@@ -337,6 +346,6 @@
     ]
    }
   ],
-  "FileHash": "{7BEF32CE-80DA-09F3-364B-EEB1B17B9267}"
+  "FileHash": "{8C5C53E3-BD3F-97F3-E5EB-8A2FD20995E2}"
  }
 }

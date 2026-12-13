@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{FBDA7BA6-2559-4E98-ACEC-E635B6F4E38F}",
     "Language": "SFX",
-    "Hash": "{555AFB6D-1A0F-DC43-CA47-513B852FE244}",
+    "Hash": "{81733BAF-3FB2-EE3B-CEC6-15DAF1A6CB86}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\UI",
     "ShortName": "UI",
     "Path": "UI.bnk",
@@ -22,6 +22,14 @@
       "Location": "Memory",
       "ShortName": "UI\\UI_Back.wav",
       "CachePath": "A2/{A2DE5711-3120-07B8-AA33-679477BFBB67}.wem"
+     },
+     {
+      "Id": "235614238",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Voice\\Npc_Voice_02.wav",
+      "CachePath": "96/{96838A86-FD67-D591-487A-89BBB6FFF96D}.wem"
      },
      {
       "Id": "266081331",
@@ -38,9 +46,46 @@
       "Location": "Memory",
       "ShortName": "UI\\UI_Confirm.wav",
       "CachePath": "D0/{D0C6B23A-7537-2535-15B9-5E5C15B7C899}.wem"
+     },
+     {
+      "Id": "438188941",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Voice\\Npc_Voice_01.wav",
+      "CachePath": "E9/{E9475ADC-C033-11E3-A1C1-D1A059F29936}.wem"
+     },
+     {
+      "Id": "924567733",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Voice\\Npc_Voice_03.wav",
+      "CachePath": "B1/{B17A74CC-93AE-4297-6B14-A0CEE04B9104}.wem"
      }
     ],
     "Events": [
+     {
+      "Id": "253233444",
+      "Name": "Play_Npc_Voice",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Npc_Voice",
+      "GUID": "{9DC74889-67FC-45C7-999D-A6A38412BA3A}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.0666496",
+      "DurationMax": "0.0797154",
+      "MediaRefs": [
+       {
+        "Id": "235614238"
+       },
+       {
+        "Id": "438188941"
+       },
+       {
+        "Id": "924567733"
+       }
+      ]
+     },
      {
       "Id": "1386224142",
       "Name": "Play_UI_Back",
@@ -86,9 +131,20 @@
        }
       ]
      }
+    ],
+    "GameParameters": [
+     {
+      "Id": "1990005310",
+      "Name": "Voice_Pitch",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Voice_Pitch",
+      "GUID": "{A14810EC-F3DF-4615-9DA3-1D167B19C847}",
+      "Min": "-12",
+      "Max": "12",
+      "DefaultValue": "0"
+     }
     ]
    }
   ],
-  "FileHash": "{A4115E9A-6FF2-5530-1AC7-AF4956C680DB}"
+  "FileHash": "{75C88275-B327-0D1C-CADA-F47BA8F6558A}"
  }
 }

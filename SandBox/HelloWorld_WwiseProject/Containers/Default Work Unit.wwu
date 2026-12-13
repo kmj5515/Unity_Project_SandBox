@@ -1438,6 +1438,161 @@
 								<ActiveSource Name="UI_Back" ID="{34265EDE-7727-48D3-8394-9464B5D11BA1}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<RandomSequenceContainer Name="Npc_Voice" ID="{5FE0C675-117A-41CA-A262-5DB24A2B945E}" ShortID="788525928">
+							<PropertyList>
+								<Property Name="MaxSoundPerInstance" Type="int16">
+									<ValueList>
+										<Value>2</Value>
+									</ValueList>
+								</Property>
+								<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{E11597EE-1DA8-45DE-9E16-AEA9D9673DBA}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="60"/>
+													<Property Name="Min" Type="Real64" Value="-60"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="UseMaxSoundPerInstance" Type="bool">
+									<ValueList>
+										<Value>True</Value>
+									</ValueList>
+								</Property>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-8</Value>
+									</ValueList>
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{9E09BAEE-C876-4B2A-8216-8BB7F1413337}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="1.5"/>
+													<Property Name="Min" Type="Real64" Value="-1.5"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<Sound Name="Npc_Voice_01" ID="{3C8A33F6-55B0-4C9D-B664-26711223F8ED}" ShortID="118357079">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Npc_Voice_01" ID="{7451AC08-EF40-448E-9E9A-F7356EFAE67B}">
+											<Language>SFX</Language>
+											<AudioFile>Voice\Npc_Voice_01.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="438188941"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Npc_Voice_01" ID="{7451AC08-EF40-448E-9E9A-F7356EFAE67B}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Npc_Voice_02" ID="{58034C67-CC09-4D94-A10A-862B268ED016}" ShortID="79122473">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Npc_Voice_02" ID="{876E73F2-9043-4F83-86EF-8737A7D4D9F2}">
+											<Language>SFX</Language>
+											<AudioFile>Voice\Npc_Voice_02.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="235614238"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Npc_Voice_02" ID="{876E73F2-9043-4F83-86EF-8737A7D4D9F2}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="Npc_Voice_03" ID="{9DA41C88-594E-4088-B21B-0604615E7AA6}" ShortID="515000927">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Npc_Voice_03" ID="{C10358E7-59BA-4060-9395-1A1048865C51}">
+											<Language>SFX</Language>
+											<AudioFile>Voice\Npc_Voice_03.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="924567733"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Npc_Voice_03" ID="{C10358E7-59BA-4060-9395-1A1048865C51}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<RTPC Name="" ID="{36A34CC9-EA0B-474B-A3FF-B0D587224761}" ShortID="578217267">
+										<PropertyList>
+											<Property Name="PropertyName" Type="string" Value="Pitch"/>
+										</PropertyList>
+										<ReferenceList>
+											<Reference Name="ControlInput">
+												<ObjectRef Name="Voice_Pitch" ID="{A14810EC-F3DF-4615-9DA3-1D167B19C847}" WorkUnitID="{D183D19F-6BAD-4267-ACE7-53B9F34539EF}"/>
+											</Reference>
+											<Reference Name="Curve">
+												<Custom>
+													<Curve Name="" ID="{5DAAF04F-4D50-424B-B2E9-141742988A02}">
+														<PropertyList>
+															<Property Name="Flags" Type="int32" Value="65537"/>
+														</PropertyList>
+														<PointList>
+															<Point>
+																<XPos>-12</XPos>
+																<YPos>-1200</YPos>
+																<Flags>5</Flags>
+															</Point>
+															<Point>
+																<XPos>12</XPos>
+																<YPos>1200</YPos>
+																<Flags>37</Flags>
+															</Point>
+														</PointList>
+													</Curve>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</RTPC>
+								</ObjectList>
+							</ObjectLists>
+						</RandomSequenceContainer>
 					</ChildrenList>
 				</PropertyContainer>
 				<BlendContainer Name="Footstep_Weather" ID="{4D8BDF88-33A9-4044-B5D0-70EE58459290}" ShortID="544572381">

@@ -18,6 +18,7 @@ namespace AK
         static const AkUniqueID PLAY_DOOR_CLOSE = 2292458263U;
         static const AkUniqueID PLAY_DOOR_OPEN = 1660008929U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
+        static const AkUniqueID PLAY_NPC_VOICE = 253233444U;
         static const AkUniqueID PLAY_SHEEP_BAA = 1014475878U;
         static const AkUniqueID PLAY_THUNDER = 3870462868U;
         static const AkUniqueID PLAY_UI_BACK = 1386224142U;
@@ -84,6 +85,7 @@ namespace AK
         static const AkUniqueID SNOW_COVER = 384739132U;
         static const AkUniqueID THUNDER_DISTANCE = 4086082729U;
         static const AkUniqueID TIME_OF_DAY = 207908541U;
+        static const AkUniqueID VOICE_PITCH = 1990005310U;
         static const AkUniqueID VOLUME_AMBIENCE = 269715282U;
         static const AkUniqueID VOLUME_MASTER = 3695994288U;
         static const AkUniqueID VOLUME_SFX = 3673881719U;

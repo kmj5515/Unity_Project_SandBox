@@ -94,3 +94,10 @@ Kenney "RPG Audio" (www.kenney.nl/assets/rpg-audio)
   Door_Open_01~02   <- doorOpen_1.ogg, doorOpen_2.ogg
   Door_Close_01~04  <- doorClose_1.ogg ~ doorClose_4.ogg
 변환: 모노 합치기, 피크 0.8로 정규화, -60 dB 아래 앞뒤 자르고 10 ms 페이드 아웃, 16비트 48 kHz WAV.
+
+[Voice] NPC 대사 소리 (Originals/SFX/Voice) - 외부 음원 없음, numpy로 합성 (16비트 48 kHz 모노)
+  기본음 200 Hz(처음 20 ms 동안 6% 위에서 내려앉음)의 배음에 모음 포먼트를 입힌 짧은 소리.
+  Npc_Voice_01  '아' (750/1200/2600 Hz), 69 ms
+  Npc_Voice_02  '오' (480/850/2500 Hz), 73 ms
+  Npc_Voice_03  '에' (520/1850/2600 Hz), 77 ms
+  어택 4 ms, 지수 감쇠, 끝 8 ms 페이드 아웃, 피크 0.7. NPC마다 높이는 Wwise RTPC Voice_Pitch로 바꾼다.

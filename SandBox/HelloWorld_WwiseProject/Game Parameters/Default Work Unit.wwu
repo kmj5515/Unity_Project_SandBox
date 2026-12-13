@@ -75,6 +75,13 @@
 						<Property Name="Min" Type="Real64" Value="-12"/>
 					</PropertyList>
 				</GameParameter>
+				<GameParameter Name="Voice_Pitch" ID="{A14810EC-F3DF-4615-9DA3-1D167B19C847}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="0"/>
+						<Property Name="Max" Type="Real64" Value="12"/>
+						<Property Name="Min" Type="Real64" Value="-12"/>
+					</PropertyList>
+				</GameParameter>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>
