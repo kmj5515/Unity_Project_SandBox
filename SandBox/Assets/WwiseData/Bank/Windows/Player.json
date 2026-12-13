@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{A11C3ECB-B11A-423E-ADF7-21B426DB3D75}",
     "Language": "SFX",
-    "Hash": "{D939D5F3-1CF6-3FD8-B843-B1F951443F4C}",
+    "Hash": "{A2AB9A4C-F546-C521-6BE2-BFE71A5FCD58}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Player",
     "ShortName": "Player",
     "Path": "Player.bnk",
@@ -32,12 +32,28 @@
       "CachePath": "18/{18EA1874-6DE2-8AB1-6159-7C95F4CDA1D9}.wem"
      },
      {
+      "Id": "73276686",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Close_03.wav",
+      "CachePath": "36/{36B8B8D5-8AAF-8CE4-D07C-E591A2066E6F}.wem"
+     },
+     {
       "Id": "143435883",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Footsteps\\Footstep_Snow_08.wav",
       "CachePath": "FF/{FF12DE7A-0E63-2096-B8FF-22E8267F0DF9}.wem"
+     },
+     {
+      "Id": "185501743",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Close_01.wav",
+      "CachePath": "8C/{8CC50C74-D3DA-E360-FDA5-37F1B1B2040D}.wem"
      },
      {
       "Id": "223569179",
@@ -120,6 +136,14 @@
       "CachePath": "AE/{AE90B009-711A-BEF4-01A2-7A09B3E6E947}.wem"
      },
      {
+      "Id": "498888744",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Open_02.wav",
+      "CachePath": "9F/{9FCC363A-7ED1-85B7-F6A5-676E193C1956}.wem"
+     },
+     {
       "Id": "502440566",
       "Language": "SFX",
       "Streaming": "false",
@@ -200,6 +224,14 @@
       "CachePath": "05/{05287AF6-70DD-42B5-2409-958B949093D1}.wem"
      },
      {
+      "Id": "736892458",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Open_01.wav",
+      "CachePath": "40/{40F9BD46-305B-A85F-D392-C1DC805D6D9F}.wem"
+     },
+     {
       "Id": "738267005",
       "Language": "SFX",
       "Streaming": "false",
@@ -232,6 +264,22 @@
       "CachePath": "59/{59C16C84-CDEB-1C8C-478F-29E4B0AD9F91}.wem"
      },
      {
+      "Id": "825244234",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Close_02.wav",
+      "CachePath": "2D/{2DE4F1E8-317A-FECA-035D-D4A207465143}.wem"
+     },
+     {
+      "Id": "900194135",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "House\\Door_Close_04.wav",
+      "CachePath": "89/{89077CFE-DA80-3B25-6E8C-45CCBD3249D2}.wem"
+     },
+     {
       "Id": "923420356",
       "Language": "SFX",
       "Streaming": "false",
@@ -257,6 +305,48 @@
      }
     ],
     "Events": [
+     {
+      "Id": "2292458263",
+      "Name": "Play_Door_Close",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Door_Close",
+      "GUID": "{5564329B-D366-4E1B-BA00-AD251122C6D6}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.565479",
+      "DurationMax": "0.75632423",
+      "MediaRefs": [
+       {
+        "Id": "73276686"
+       },
+       {
+        "Id": "185501743"
+       },
+       {
+        "Id": "825244234"
+       },
+       {
+        "Id": "900194135"
+       }
+      ]
+     },
+     {
+      "Id": "1660008929",
+      "Name": "Play_Door_Open",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Door_Open",
+      "GUID": "{92255DCC-F0A0-4B32-90FE-83F7D87BB0B7}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "OneShot",
+      "DurationMin": "0.86696815",
+      "DurationMax": "1.4973084",
+      "MediaRefs": [
+       {
+        "Id": "498888744"
+       },
+       {
+        "Id": "736892458"
+       }
+      ]
+     },
      {
       "Id": "1602358412",
       "Name": "Play_Footstep",
@@ -452,6 +542,6 @@
     ]
    }
   ],
-  "FileHash": "{28011E6E-123A-6E5C-4F71-292A03EA9F78}"
+  "FileHash": "{D55ABB34-D960-C03A-521A-906F7E2DC293}"
  }
 }

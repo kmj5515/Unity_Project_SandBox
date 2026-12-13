@@ -2076,7 +2076,6 @@
 						<Property Name="3DSpatialization" Type="int16" Value="1"/>
 						<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
 						<Property Name="OverrideConversion" Type="bool" Value="True"/>
-						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
 						<Property Name="Pitch" Type="int32">
 							<ModifierList>
 								<ModifierInfo>
@@ -2090,6 +2089,7 @@
 								</ModifierInfo>
 							</ModifierList>
 						</Property>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
 						<Property Name="Volume" Type="Real64">
 							<ValueList>
 								<Value>-4</Value>
@@ -2221,6 +2221,230 @@
 							</RTPC>
 						</ObjectList>
 					</ObjectLists>
+				</RandomSequenceContainer>
+				<RandomSequenceContainer Name="Door_Open" ID="{32D161D8-6704-4671-BA19-E415E088A617}" ShortID="435884239">
+					<PropertyList>
+						<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="Pitch" Type="int32">
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{3AAA8637-77B7-4E5A-85FB-D90C09984422}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="100"/>
+											<Property Name="Min" Type="Real64" Value="-100"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-3</Value>
+							</ValueList>
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{7490B746-D32D-4CBD-A615-7017BA24AA91}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="1"/>
+											<Property Name="Min" Type="Real64" Value="-1"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="ADPCM As Input" ID="{844B7EC4-A8FF-43AD-821E-25B9459D4413}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="SFX" ID="{34EF0D49-BFF0-416D-9379-9440C102913D}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="Door_Open_01" ID="{94126A62-0549-40B3-BA38-1A18EF84E5CD}" ShortID="174274928">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Open_01" ID="{2B8D305E-2F94-47E1-A54C-AA954D7153B4}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Open_01.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="736892458"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Open_01" ID="{2B8D305E-2F94-47E1-A54C-AA954D7153B4}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Door_Open_02" ID="{7952938A-5607-4AD3-BB69-D9CFCA003A36}" ShortID="615474170">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Open_02" ID="{CA886CF3-7086-4FAE-8495-BEAE4613CC94}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Open_02.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="498888744"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Open_02" ID="{CA886CF3-7086-4FAE-8495-BEAE4613CC94}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</RandomSequenceContainer>
+				<RandomSequenceContainer Name="Door_Close" ID="{BEA9D2E6-937A-447B-BB22-18871D5A9505}" ShortID="578345860">
+					<PropertyList>
+						<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+						<Property Name="OverrideConversion" Type="bool" Value="True"/>
+						<Property Name="Pitch" Type="int32">
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{A69C5DBF-87E1-4977-BD81-39C85092BC54}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="100"/>
+											<Property Name="Min" Type="Real64" Value="-100"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+						<Property Name="UseGameAuxSends" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-3</Value>
+							</ValueList>
+							<ModifierList>
+								<ModifierInfo>
+									<Modifier Name="" ID="{7F416F89-5037-4E2A-A42D-622D90152692}">
+										<PropertyList>
+											<Property Name="Enabled" Type="bool" Value="True"/>
+											<Property Name="Max" Type="Real64" Value="1"/>
+											<Property Name="Min" Type="Real64" Value="-1"/>
+										</PropertyList>
+									</Modifier>
+								</ModifierInfo>
+							</ModifierList>
+						</Property>
+					</PropertyList>
+					<ReferenceList>
+						<Reference Name="Conversion">
+							<ObjectRef Name="ADPCM As Input" ID="{844B7EC4-A8FF-43AD-821E-25B9459D4413}" WorkUnitID="{F6B2880C-85E5-47FA-A126-645B5DFD9ACC}"/>
+						</Reference>
+						<Reference Name="OutputBus">
+							<ObjectRef Name="SFX" ID="{34EF0D49-BFF0-416D-9379-9440C102913D}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+						</Reference>
+					</ReferenceList>
+					<ChildrenList>
+						<Sound Name="Door_Close_01" ID="{7CEC6564-3322-4811-93BE-418EB8A537CB}" ShortID="335080686">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Close_01" ID="{9AC85EB7-2531-4974-9180-FFED81490474}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Close_01.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="185501743"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Close_01" ID="{9AC85EB7-2531-4974-9180-FFED81490474}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Door_Close_02" ID="{FA24AA75-26E1-4F48-842E-14098A3DFCC7}" ShortID="907542725">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Close_02" ID="{98DE8C35-8C1D-47D9-9AF8-67B749BAC6DF}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Close_02.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="825244234"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Close_02" ID="{98DE8C35-8C1D-47D9-9AF8-67B749BAC6DF}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Door_Close_03" ID="{9EFBDE2B-E502-4FE6-A284-4E2B90DE8AB6}" ShortID="147489399">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Close_03" ID="{B1860840-771F-4F1C-9199-4342A5169266}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Close_03.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="73276686"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Close_03" ID="{B1860840-771F-4F1C-9199-4342A5169266}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Door_Close_04" ID="{6B22DD31-B696-45D4-87C2-2ED71428344C}" ShortID="51401585">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{3561A1B2-F850-4D04-B069-4A798F85F833}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{90001421-5B00-4940-B776-4D1104502237}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Door_Close_04" ID="{B0BA8406-D2EE-45AB-8CD0-8A437CDC884D}">
+									<Language>SFX</Language>
+									<AudioFile>House\Door_Close_04.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="900194135"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Door_Close_04" ID="{B0BA8406-D2EE-45AB-8CD0-8A437CDC884D}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
 				</RandomSequenceContainer>
 			</ChildrenList>
 		</WorkUnit>

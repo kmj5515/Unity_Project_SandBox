@@ -1,5 +1,7 @@
 Event	ID	Name			Wwise Object Path	Notes
 	1602358412	Play_Footstep			\Default Work Unit\Play_Footstep	
+	1660008929	Play_Door_Open			\Default Work Unit\Play_Door_Open	
+	2292458263	Play_Door_Close			\Default Work Unit\Play_Door_Close	
 
 Switch Group	ID	Name			Wwise Object Path	Notes
 	1833605183	Footstep_Surface			\Default Work Unit\Footstep_Surface	
@@ -17,7 +19,9 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	20880743	Footstep_Wet_01	.cache\AE\{AEF8C719-6CF1-67EA-3273-5B8DBF38D136}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Wet\Footstep_Wet_01		6920
 	36175746	Footstep_Snow_07	.cache\18\{18EA1874-6DE2-8AB1-6159-7C95F4CDA1D9}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_07		12500
+	73276686	Door_Close_03	.cache\36\{36B8B8D5-8AAF-8CE4-D07C-E591A2066E6F}.wem		\Containers\Default Work Unit\Door_Close\Door_Close_03		19376
 	143435883	Footstep_Snow_08	.cache\FF\{FF12DE7A-0E63-2096-B8FF-22E8267F0DF9}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_08		12500
+	185501743	Door_Close_01	.cache\8C\{8CC50C74-D3DA-E360-FDA5-37F1B1B2040D}.wem		\Containers\Default Work Unit\Door_Close\Door_Close_01		17684
 	223569179	Footstep_Wood_03	.cache\68\{683F3BDE-EAC1-2FD1-10C4-40A35E7AA505}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_03		7460
 	264005836	Footstep_Snow_06	.cache\A7\{A72E0EE7-93D7-C30E-8CC9-2D8BE8FBA5B2}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_06		12500
 	279545525	Footstep_Wood_04	.cache\42\{426D8234-8957-E924-FD10-BEFABC86ACF9}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_04		8036
@@ -28,6 +32,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	443812392	Footstep_Dirt_03	.cache\D1\{D11046FE-B63C-E559-6E0C-A76C236F5E9F}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_03		2852
 	456364603	Footstep_Grass_03	.cache\2A\{2A6DC4CE-F189-A8CC-8655-56CBEDA6DC82}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_03		17288
 	482812089	Footstep_Grass_01	.cache\AE\{AE90B009-711A-BEF4-01A2-7A09B3E6E947}.wem		\Containers\Default Work Unit\Footstep\Footstep_Grass\Footstep_Grass_01		19376
+	498888744	Door_Open_02	.cache\9F\{9FCC363A-7ED1-85B7-F6A5-676E193C1956}.wem		\Containers\Default Work Unit\Door_Open\Door_Open_02		38240
 	502440566	Footstep_Wood_08	.cache\31\{3101A128-EA59-D14A-5AEF-35D594731750}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_08		8036
 	534218488	Footstep_Wood_05	.cache\19\{1908F786-BB5E-8494-E8C3-72876D0E8999}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_05		8036
 	557524287	Footstep_Dirt_01	.cache\C7\{C7A29455-74B1-171B-E2F1-98E7E7EBAC09}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_01		2708
@@ -38,10 +43,13 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	618139523	Footstep_Wet_07	.cache\8D\{8D268729-1073-6102-8634-318F7980D33C}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Wet\Footstep_Wet_07		7532
 	657820796	Footstep_Snow_05	.cache\CA\{CA14D1BB-E24A-C102-DE35-4DF662D0FF52}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_05		12500
 	677217539	Footstep_Wood_07	.cache\05\{05287AF6-70DD-42B5-2409-958B949093D1}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_07		8036
+	736892458	Door_Open_01	.cache\40\{40F9BD46-305B-A85F-D392-C1DC805D6D9F}.wem		\Containers\Default Work Unit\Door_Open\Door_Open_01		24884
 	738267005	Footstep_Dirt_02	.cache\D9\{D992B44A-5BDE-318A-C22F-756587CDD8F0}.wem		\Containers\Default Work Unit\Footstep\Footstep_Dirt\Footstep_Dirt_02		2888
 	742575049	Footstep_Wood_01	.cache\94\{9463D59C-F33F-E789-A66C-352A7FC32870}.wem		\Containers\Default Work Unit\Footstep\Footstep_Wood\Footstep_Wood_01		5732
 	763693059	Footstep_Snow_02	.cache\34\{34E6EF53-D04C-3108-56B5-DFB6D1AAD38C}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_02		12500
 	773446087	Footstep_Wet_02	.cache\59\{59C16C84-CDEB-1C8C-478F-29E4B0AD9F91}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Wet\Footstep_Wet_02		7532
+	825244234	Door_Close_02	.cache\2D\{2DE4F1E8-317A-FECA-035D-D4A207465143}.wem		\Containers\Default Work Unit\Door_Close\Door_Close_02		16568
+	900194135	Door_Close_04	.cache\89\{89077CFE-DA80-3B25-6E8C-45CCBD3249D2}.wem		\Containers\Default Work Unit\Door_Close\Door_Close_04		16280
 	923420356	Footstep_Snow_01	.cache\FB\{FB8BF059-FB67-EDFD-41B6-CC2AA2DFF15F}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_01		10916
 	995040210	Footstep_Wet_06	.cache\3B\{3B1DFE9B-D7DF-D17B-5A3E-C37B7244CDDD}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Wet\Footstep_Wet_06		7100
 	1063024687	Footstep_Snow_03	.cache\46\{46F0AD42-1937-8A93-231F-6DF983EF71DF}.wem		\Containers\Default Work Unit\Footstep_Weather\Footstep_Snow\Footstep_Snow_03		12500

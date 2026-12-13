@@ -88,3 +88,9 @@ Kenney "Impact Sounds" 1.0 (www.kenney.nl/assets/impact-sounds)
 
 변환: 모노, -60 dB 아래 앞뒤 자르기, 피크 0.8로 정규화, 5 ms 페이드 인 / 10 ms 페이드 아웃, 16비트 44.1 kHz WAV.
       원본이 한 마리 한 번뿐이라 높이를 바꾼 변형으로 3개를 만들었다. Wwise에서 높이를 조금 더 무작위로 흔든다.
+
+[House] 집 문 여닫는 소리 (Originals/SFX/House) - CC0 1.0, 표기 의무 없음
+Kenney "RPG Audio" (www.kenney.nl/assets/rpg-audio)
+  Door_Open_01~02   <- doorOpen_1.ogg, doorOpen_2.ogg
+  Door_Close_01~04  <- doorClose_1.ogg ~ doorClose_4.ogg
+변환: 모노 합치기, 피크 0.8로 정규화, -60 dB 아래 앞뒤 자르고 10 ms 페이드 아웃, 16비트 48 kHz WAV.

@@ -115,6 +115,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Door_Open" ID="{92255DCC-F0A0-4B32-90FE-83F7D87BB0B7}">
+					<ChildrenList>
+						<Action Name="" ID="{AD171AE0-D49B-43C7-982A-4B9244E043D4}" ShortID="872709548">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Door_Open" ID="{32D161D8-6704-4671-BA19-E415E088A617}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Door_Close" ID="{5564329B-D366-4E1B-BA00-AD251122C6D6}">
+					<ChildrenList>
+						<Action Name="" ID="{EE19077E-4CC8-4A9A-8D3E-213480CCA885}" ShortID="1023119941">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Door_Close" ID="{BEA9D2E6-937A-447B-BB22-18871D5A9505}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

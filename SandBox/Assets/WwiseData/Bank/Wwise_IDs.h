@@ -15,6 +15,8 @@ namespace AK
     {
         static const AkUniqueID PLAY_AMB_FOREST = 994146778U;
         static const AkUniqueID PLAY_AMB_VILLAGE = 3131519631U;
+        static const AkUniqueID PLAY_DOOR_CLOSE = 2292458263U;
+        static const AkUniqueID PLAY_DOOR_OPEN = 1660008929U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
         static const AkUniqueID PLAY_SHEEP_BAA = 1014475878U;
         static const AkUniqueID PLAY_THUNDER = 3870462868U;
