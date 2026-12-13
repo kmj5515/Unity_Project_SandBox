@@ -11,7 +11,7 @@ namespace Demo
     /// 카메라가 문 쪽으로 다가가며 화면이 검게 덮이고 → 반대편 문 앞으로 옮긴 뒤 → 화면을 걷는다.
     /// UI가 게임플레이 입력을 막거나 다른 전환 중이면 아무것도 하지 않는다.
     /// 실내(<see cref="InteriorRoom"/>) 안에 있으면 비·눈을 끈다 — 저장을 불러와 실내에서 시작해도 맞는다.
-    /// 소리 쪽(바깥 소리 먹먹하게)은 <see cref="ShelterAudio"/>가 같은 판단으로 한다.
+    /// 소리 쪽(바깥 소리 먹먹하게)은 <see cref="ShelterAudio"/>가 같은 판단으로 한다. 문 여닫는 소리는 <see cref="DoorSounds"/>.
     /// </summary>
     [RequireComponent(typeof(PlayerMover))]
     [DisallowMultipleComponent]
@@ -36,6 +36,7 @@ namespace Demo
         private NpcTalker talker;
         private bool traveling;
         private DoorLantern litLantern;
+        private DoorSounds sounds;
 
         /// <summary>안내(문 또는 NPC)가 떠 있는 동안 true. 같은 E를 쓰는 카메라 회전이 이때 쉰다.</summary>
         public static bool ClaimsInteractKey { get; private set; }
@@ -58,6 +59,7 @@ namespace Demo
             if (weather == null) weather = FindAnyObjectByType<Weather.WeatherVisuals>();
             // 실내 소리(바깥 소리 먹먹하게). 씬 로드 중(Awake)에 붙이면 Wwise 부트스트랩이 Start에서 초기화한다.
             if (!TryGetComponent<ShelterAudio>(out _)) gameObject.AddComponent<ShelterAudio>();
+            if (!TryGetComponent(out sounds)) sounds = gameObject.AddComponent<DoorSounds>();
         }
 
         private void OnEnable() => interact.Enable();
@@ -131,6 +133,7 @@ namespace Demo
         {
             traveling = true;
             SetTarget(null);
+            if (sounds != null) sounds.PlayOpen();
 
             var cam = Camera.main;
             var follow = cam != null ? cam.GetComponent<QuarterViewCamera>() : null;
@@ -178,6 +181,8 @@ namespace Demo
             GameSaveController.Teleport(transform, destination.ArrivalPosition, destination.ArrivalRotation);
             Physics.SyncTransforms();
             UpdateRoom();
+            // 검은 화면 동안, 반대편 문 앞에 선 뒤 닫는다.
+            if (sounds != null) sounds.PlayClose();
 
             if (follow != null)
             {

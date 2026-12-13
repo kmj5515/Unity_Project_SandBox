@@ -50,7 +50,7 @@ Unity 6 샌드박스. 쿼터뷰 마을을 걸어 다니며 옷을 갈아입고, 
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 515개(엔진 없이 몇 초), PlayMode 44개(UI Stack 20, 성능 HUD 9, 데모 10, 실제 Wwise 엔진 5).
+`Window > General > Test Runner` → EditMode 673개(엔진 없이 몇 초), PlayMode 44개(UI Stack 20, 성능 HUD 9, 데모 10, 실제 Wwise 엔진 5).
 패키지 테스트도 `testables`에 등록해 두어 함께 돈다.
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 Wwise 엔진 테스트 5개가 시간 초과).

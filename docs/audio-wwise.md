@@ -276,6 +276,14 @@ Wwise 쪽 `Play_Footstep`은 두 개를 함께 재생한다.
 
 실내 방 바닥에는 배치 도구(`VillageInteriors`)가 `FootstepSurface`를 `Wood`로 붙인다.
 
+### 문 여닫는 소리
+
+`DoorSounds`(IAudioClient)는 `DoorInteractor`가 플레이어에 붙인다. 뱅크는 발소리와 같은 `Player`다.
+E로 문을 쓰면 출발할 때 `Play_Door_Open`을 내고, 화면이 검게 덮인 동안 반대편 문 앞으로 옮긴 뒤 `Play_Door_Close`를 낸다.
+소리는 플레이어 오브젝트에서 내므로 발소리처럼 존 리버브를 받는다. 뱅크가 로딩 중이면 건너뛰고, 없으면 로그 한 줄 뒤 꺼진다.
+
+Wwise 쪽: Random Container `Door_Open`(2개)·`Door_Close`(4개). 2D, `SFX` 버스, -3 dB, 피치 ±100센트·볼륨 ±1 dB 흔들기. 음원은 Kenney "RPG Audio"(CC0).
+
 - 재질이 같으면 `SetSwitch`를 생략한다 (매 걸음 보내지 않는다)
 - **뱅크가 아직 로딩 중이면 그 걸음은 건너뛴다**
 - `FootstepSurface`가 없는 콜라이더는 무시한다
@@ -484,7 +492,7 @@ public interface IAudioClient
 메뉴 `Tools/Audio/날씨·일시정지 이름 검사`, 빌드할 때는 빌드 씬마다 자동으로 돈다.
 
 - 대상: 씬의 `WeatherDirector`(뱅크, 이벤트 2, RTPC 6)와 `PauseMenu`(`Game_Paused`). 씬에 없으면 코드 기본값.
-- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
+- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), `DoorSounds`(`Player` 뱅크, 문 이벤트 2), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
 - 심각도는 패키지 규칙과 같다. 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
 - 패키지 검증기에는 State 종류가 없어서, State 그룹과 값(`Season`·`WeatherKind` enum 이름)은 `SoundbanksInfo.json`의 `StateGroups`를 직접 읽어 검사한다(경고).
 - EditMode 테스트 `RealBanks_HaveEveryWeatherAndPauseName`이 실제 뱅크 기준으로 이름 10개와 State가 모두 있는지 확인한다.
@@ -561,7 +569,7 @@ public interface IAudioClient
 - State `Season`, `Weather`는 정의만 있고 아무 소리도 바꾸지 않는다. (RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 연결됐다 — 5장, 6-1장)
 - 발소리 `Grass`·`Dirt`는 3개씩뿐이고(`Wood`·눈·젖은 땅은 8개씩), `Dirt`는 실제로 돌길(콘크리트) 소리다.
 - 염소는 양 울음을 4반음 올려 쓴다. 따로 녹음한 음원이 없다.
-- 소리가 없는 동작: 집 문 출입, NPC 대사, 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
+- 소리가 없는 동작: NPC 대사, 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
 - `LoadBanksAsynchronously`(`WwiseRuntimeSettings.json`)가 Addressables 경로에 영향을 주는지 확인하지 않았다.
 - `AudioZoneProfile`의 Wwise 이름 피커는 미구현이다. 이름 오류는 검사 메뉴와 빌드 게이트로 잡는다.
 - 존 프로필이 씬의 `AudioZone`으로 구워지는 경로는 MapTool 쪽이다 — [maptool.md](maptool.md).

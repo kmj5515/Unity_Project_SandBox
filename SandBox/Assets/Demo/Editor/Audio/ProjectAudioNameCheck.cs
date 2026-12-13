@@ -19,6 +19,7 @@ namespace Demo.Editor
     ///   일시정지: PauseMenu의 덕킹 RTPC
     ///   메뉴: UiSounds의 UI 뱅크·이벤트, TitleMenu의 배경 환경음 뱅크·이벤트
     ///   실내: ShelterAudio의 실내 RTPC
+    ///   문: DoorInteractor가 붙이는 DoorSounds의 뱅크·여닫는 이벤트
     ///   목장: PastureArea가 붙이는 PastureSounds의 뱅크·양 울음 이벤트(씬에 목장이 있을 때만)
     /// 패키지 검증기는 State를 모르므로 State는 SoundbanksInfo.json을 직접 읽어 본다.
     /// 심각도는 패키지 규칙을 따른다: 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
@@ -124,6 +125,13 @@ namespace Demo.Editor
                     if (!string.IsNullOrEmpty(shelter.IndoorRtpc))
                         refs.Add(new AudioNameReference(AudioNameKind.Rtpc, shelter.IndoorRtpc,
                             $"{scene.path} › {shelter.name} ({nameof(ShelterAudio)})"));
+                // 문 소리는 DoorInteractor가 실행 중에 붙이므로, 붙어 있으면 그 값을, 없으면 기본 이름을 검사한다.
+                foreach (var door in root.GetComponentsInChildren<DoorInteractor>(true))
+                {
+                    string where = $"{scene.path} › {door.name} ({nameof(DoorSounds)})";
+                    if (door.TryGetComponent<DoorSounds>(out var sounds)) refs.AddRange(sounds.AudioNames(where));
+                    else refs.AddRange(DefaultDoorNames(where));
+                }
                 foreach (var title in root.GetComponentsInChildren<TitleMenu>(true))
                     refs.AddRange(title.AudioNames($"{scene.path} › {title.name} ({nameof(TitleMenu)})"));
                 // 목장 소리는 PastureArea가 실행 중에 붙이므로, 붙어 있으면 그 값을, 없으면 기본 이름을 검사한다.
@@ -163,6 +171,14 @@ namespace Demo.Editor
             refs.Add(new AudioNameReference(AudioNameKind.Bank, TitleMenu.DefaultAmbienceBank, $"{source} ({nameof(TitleMenu)})"));
             refs.Add(new AudioNameReference(AudioNameKind.Event, TitleMenu.DefaultAmbienceEvent, $"{source} ({nameof(TitleMenu)})"));
             refs.Add(new AudioNameReference(AudioNameKind.Rtpc, ShelterAudio.DefaultRtpc, $"{source} ({nameof(ShelterAudio)})"));
+            refs.AddRange(DefaultDoorNames($"{source} ({nameof(DoorSounds)})"));
+        }
+
+        private static IEnumerable<AudioNameReference> DefaultDoorNames(string where)
+        {
+            yield return new AudioNameReference(AudioNameKind.Bank, DoorSounds.DefaultBank, where);
+            yield return new AudioNameReference(AudioNameKind.Event, DoorSounds.DefaultOpenEvent, where);
+            yield return new AudioNameReference(AudioNameKind.Event, DoorSounds.DefaultCloseEvent, where);
         }
 
         /// <summary>열린 씬(없으면 코드 기본값)을 검사한다. 뱅크 정보가 없으면 null.</summary>
