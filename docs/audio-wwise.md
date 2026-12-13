@@ -374,6 +374,15 @@ Wwise 쪽: `UI` 버스(`Main Audio Bus` 바로 아래)라 일시정지 덕킹(SF
 타이틀 씬에도 Wwise(WwiseGlobal·부트스트랩·리스너)가 있다. 레지스트리는 커밋되는 `Assets/Demo/Audio/WwiseBankRegistry.asset`.
 `TitleMenu`가 숲 앰비언스(`Amb_Forest`)를 배경으로 틀고, 게임을 시작하면 페이드 아웃(0.3초)한 뒤 씬을 바꾼다.
 
+### NPC 대사 소리
+
+`NpcVoice`(IAudioClient)는 `NpcDialogueView`가 같은 오브젝트에 붙인다. 뱅크는 메뉴 소리와 같은 `UI`다.
+대사가 한 글자씩 나올 때 새로 나온 글자에 글자·숫자가 있으면 `Play_Npc_Voice`를 낸다. 공백·문장부호만 나왔으면 조용하다.
+소리 사이는 최소 0.075초라 1초에 40글자가 나와도 13번쯤만 난다(`VoiceBlipPacer`). 눌러서 한 줄을 한 번에 다 보여 줄 때와 게임이 멈춰 있을 때는 내지 않는다.
+내기 직전 말하는 사람의 목소리 높이를 RTPC `Voice_Pitch`(-12~12반음)로 보낸다. 높이는 `NpcTalker.VoiceSemitones`다. 기본값은 이름별 표(`DefaultVoiceSemitones`)에서 고르고, 인스펙터에서 바꿀 수 있다. 덕배 아저씨 -5, 순덕 할머니 -3, 뭉게 -1, 준 +1, 로즈 +3, 콩이 +6.
+
+Wwise 쪽: `UI` 묶음 아래 Random Container `Npc_Voice`(3개, Shuffle). -8 dB, 피치 ±60센트·볼륨 ±1.5 dB 흔들기, 인스턴스 2개 제한. `Voice_Pitch`가 피치 -1200~1200센트를 움직인다. 음원은 numpy로 합성한 '아·오·에' 짧은 소리(`Originals/SFX/Voice/`)다.
+
 ## 6-3. 목장 울음
 
 `PastureArea`가 스스로 `PastureSounds`를 붙인다(씬을 다시 만들 필요 없음). 뱅크 `Pasture`, 이벤트 `Play_Sheep_Baa`.
@@ -492,7 +501,7 @@ public interface IAudioClient
 메뉴 `Tools/Audio/날씨·일시정지 이름 검사`, 빌드할 때는 빌드 씬마다 자동으로 돈다.
 
 - 대상: 씬의 `WeatherDirector`(뱅크, 이벤트 2, RTPC 6)와 `PauseMenu`(`Game_Paused`). 씬에 없으면 코드 기본값.
-- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), `DoorSounds`(`Player` 뱅크, 문 이벤트 2), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
+- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), `DoorSounds`(`Player` 뱅크, 문 이벤트 2), `NpcVoice`(`UI` 뱅크, `Play_Npc_Voice`, `Voice_Pitch`), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
 - 심각도는 패키지 규칙과 같다. 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
 - 패키지 검증기에는 State 종류가 없어서, State 그룹과 값(`Season`·`WeatherKind` enum 이름)은 `SoundbanksInfo.json`의 `StateGroups`를 직접 읽어 검사한다(경고).
 - EditMode 테스트 `RealBanks_HaveEveryWeatherAndPauseName`이 실제 뱅크 기준으로 이름 10개와 State가 모두 있는지 확인한다.
@@ -569,7 +578,7 @@ public interface IAudioClient
 - State `Season`, `Weather`는 정의만 있고 아무 소리도 바꾸지 않는다. (RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 연결됐다 — 5장, 6-1장)
 - 발소리 `Grass`·`Dirt`는 3개씩뿐이고(`Wood`·눈·젖은 땅은 8개씩), `Dirt`는 실제로 돌길(콘크리트) 소리다.
 - 염소는 양 울음을 4반음 올려 쓴다. 따로 녹음한 음원이 없다.
-- 소리가 없는 동작: NPC 대사, 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
+- 소리가 없는 동작: 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
 - `LoadBanksAsynchronously`(`WwiseRuntimeSettings.json`)가 Addressables 경로에 영향을 주는지 확인하지 않았다.
 - `AudioZoneProfile`의 Wwise 이름 피커는 미구현이다. 이름 오류는 검사 메뉴와 빌드 게이트로 잡는다.
 - 존 프로필이 씬의 `AudioZone`으로 구워지는 경로는 MapTool 쪽이다 — [maptool.md](maptool.md).

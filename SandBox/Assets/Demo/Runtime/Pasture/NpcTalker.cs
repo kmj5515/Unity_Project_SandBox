@@ -60,6 +60,11 @@ namespace Demo.Pasture
         [Tooltip("대화가 끝나면 처음 보던 방향으로 돌아간다. 돌아다니는 NPC는 끈다(방향은 VillagerWander가 정한다).")]
         [SerializeField] private bool returnToHomeYaw = true;
         [SerializeField] private NpcDialogueView dialogue;
+        [Header("목소리")]
+        [Tooltip("켜면 아래 높이를 쓴다. 끄면 이름으로 정한 기본 높이(DefaultVoiceSemitones)")]
+        [SerializeField] private bool overrideVoice;
+        [Tooltip("대사 소리 높이(반음, -12~12). 0이 기본, 낮을수록 굵은 목소리")]
+        [SerializeField, Range(-12f, 12f)] private float voiceSemitones;
 
         private NpcConversation conversation;
         private Transform listener;
@@ -78,6 +83,28 @@ namespace Demo.Pasture
         public static event System.Action LocalTalkingChanged;
 
         public string DisplayName => displayName;
+
+        /// <summary>대사 소리 높이(반음).</summary>
+        public float VoiceSemitones => overrideVoice ? voiceSemitones : DefaultVoiceSemitones(displayName);
+
+        /// <summary>마을 사람 이름별 기본 목소리 높이(반음). 모르는 이름은 0. 씬을 다시 만들지 않아도 적용되게 코드에 둔다.</summary>
+        public static float DefaultVoiceSemitones(string name) => name switch
+        {
+            "순덕 할머니" => -3f,
+            "덕배 아저씨" => -5f,
+            "뭉게" => -1f,
+            "로즈" => 3f,
+            "준" => 1f,
+            "콩이" => 6f,
+            _ => 0f,
+        };
+
+        /// <summary>목소리 높이를 직접 정한다(배치 도구·테스트용).</summary>
+        public void SetVoice(float semitones)
+        {
+            overrideVoice = true;
+            voiceSemitones = Mathf.Clamp(semitones, -12f, 12f);
+        }
         public float Radius => radius;
         /// <summary>이 PC의 플레이어와 이야기 중.</summary>
         public bool IsTalking => talking;

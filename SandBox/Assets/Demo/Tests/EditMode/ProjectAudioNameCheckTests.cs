@@ -29,8 +29,8 @@ namespace Demo.Tests
             var result = ProjectAudioNameCheck.Check(catalog, ProjectAudioNameCheck.LoadStateGroups(sources), refs, states);
 
             Assert.That(result.IsClean, Is.True, result.Format());
-            // 날씨(뱅크 1 + 이벤트 2 + RTPC 6) + 일시정지 RTPC 1 + 메뉴 효과음(뱅크 1 + 이벤트 3) + 타이틀 배경음(뱅크 1 + 이벤트 1) + 실내 RTPC 1 + 문(뱅크 1 + 이벤트 2)
-            Assert.That(result.ReferenceCount, Is.EqualTo(20));
+            // 날씨(뱅크 1 + 이벤트 2 + RTPC 6) + 일시정지 RTPC 1 + 메뉴 효과음(뱅크 1 + 이벤트 3) + 타이틀 배경음(뱅크 1 + 이벤트 1) + 실내 RTPC 1 + 문(뱅크 1 + 이벤트 2) + NPC 대사(뱅크 1 + 이벤트 1 + RTPC 1)
+            Assert.That(result.ReferenceCount, Is.EqualTo(23));
         }
 
         [Test]
@@ -47,9 +47,9 @@ namespace Demo.Tests
             var result = ProjectAudioNameCheck.Check(catalog, groups, refs, states);
 
             Assert.That(result.HasErrors, Is.True);
-            // Play_Weather, Play_Thunder, UI 뱅크 + 이벤트 3, Amb_Forest 뱅크 + 이벤트, Player 뱅크 + 문 이벤트 2
-            Assert.That(result.Issues.Count(i => i.IsError), Is.EqualTo(11), result.Format());
-            Assert.That(result.Issues.Count(i => !i.IsError), Is.EqualTo(8), result.Format()); // RTPC 8개
+            // Play_Weather, Play_Thunder, UI 뱅크 + 이벤트 3, Amb_Forest 뱅크 + 이벤트, Player 뱅크 + 문 이벤트 2, NPC 대사 UI 뱅크 + 이벤트
+            Assert.That(result.Issues.Count(i => i.IsError), Is.EqualTo(13), result.Format());
+            Assert.That(result.Issues.Count(i => !i.IsError), Is.EqualTo(9), result.Format()); // RTPC 9개
             Assert.That(result.StateWarnings, Has.Count.EqualTo(2));
             Assert.That(result.StateWarnings, Has.Some.Contains("Season/Winter"));
             Assert.That(result.StateWarnings, Has.Some.Contains("'Weather'"));

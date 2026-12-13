@@ -11,7 +11,7 @@ namespace Demo.Pasture
     /// 화면 아래 대화창. UI 스택의 GameMenu 레이어 화면이다(열린 동안 캐릭터 이동·카메라를 막고, 게임은 계속 흐른다).
     /// 대사는 한 글자씩 나온다(charsPerSecond). 나오는 중에 누르면 그 줄을 한 번에 다 보여 준다.
     /// E·Space·Enter(패드 A·X)나 클릭으로 다음 줄, 마지막 줄에서 누르면 닫힌다. Esc(패드 B)는 바로 닫는다.
-    /// 요소는 코드로 만든다(DoorPrompt와 같은 방식).
+    /// 요소는 코드로 만든다(DoorPrompt와 같은 방식). 글자가 나올 때 소리는 <see cref="NpcVoice"/>(없으면 붙인다).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class NpcDialogueView : ToolkitActivatableView
@@ -35,6 +35,7 @@ namespace Demo.Pasture
         private float revealed;      // 지금까지 보여 준 글자 수(소수)
         private int shownChars = -1; // 라벨에 마지막으로 그린 글자 수
         private bool finishedByAdvance;
+        private NpcVoice voice;
 
         protected override string DefaultLayerName => "GameMenu";
         protected override string RootElementName => RootName;
@@ -58,6 +59,8 @@ namespace Demo.Pasture
             advance.AddBinding("<Keyboard>/enter");
             advance.AddBinding("<Gamepad>/buttonSouth");
             advance.AddBinding("<Gamepad>/buttonWest");
+            // 씬 로드 중(Awake)에 붙이면 Wwise 부트스트랩이 Start에서 초기화한다.
+            if (!TryGetComponent(out voice)) voice = gameObject.AddComponent<NpcVoice>();
         }
 
         protected override void OnEnable()
@@ -133,7 +136,12 @@ namespace Demo.Pasture
             if (IsOpen && HasInputFocus && Time.frameCount != openedFrame && advance.WasPressedThisFrame()) Next();
             if (IsOpen && charsPerSecond > 0f && revealed < fullText.Length)
             {
+                int before = Visible(fullText);
                 revealed += charsPerSecond * Time.unscaledDeltaTime;
+                int after = Visible(fullText);
+                // 저절로 나온 글자에만 소리를 낸다(눌러서 한 번에 다 보여 줄 때는 조용히).
+                if (after > before && voice != null && speaker != null)
+                    voice.OnReveal(speaker.VoiceSemitones, fullText, before, after, Time.unscaledTime);
                 DrawText();
             }
         }
@@ -173,6 +181,7 @@ namespace Demo.Pasture
             nameLabel.text = speaker.DisplayName;
             fullText = conversation.Current ?? "";
             shownChars = -1;
+            if (voice != null) voice.BeginLine();
             DrawText();
             UpdateHint(InputPrompts.Current);
         }
