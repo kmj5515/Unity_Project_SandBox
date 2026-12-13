@@ -30,6 +30,7 @@
       "Name": "Play_Amb_Forest",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Amb_Forest",
       "GUID": "{35D3B2A9-90BA-4711-8597-1B8030BF951F}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -60,6 +61,6 @@
     ]
    }
   ],
-  "FileHash": "{84F0DA7B-9674-9D06-F8C2-9910644BDE10}"
+  "FileHash": "{87308E8E-D4C7-17D8-67FF-17E138E0ACFF}"
  }
 }

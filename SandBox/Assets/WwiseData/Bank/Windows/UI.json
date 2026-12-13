@@ -46,6 +46,7 @@
       "Name": "Play_UI_Back",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Back",
       "GUID": "{3A38AA02-FC51-43DB-A318-F31EBFC720C8}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.22",
       "DurationMax": "0.22",
@@ -60,6 +61,7 @@
       "Name": "Play_UI_Confirm",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Confirm",
       "GUID": "{ED56F385-14AB-4776-ACA9-986E9D00ADEF}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.22",
       "DurationMax": "0.22",
@@ -74,6 +76,7 @@
       "Name": "Play_UI_Move",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_UI_Move",
       "GUID": "{72286359-1647-4A4F-B029-B5098748853D}",
+      "MaxAttenuationType": "Infinite",
       "DurationType": "OneShot",
       "DurationMin": "0.07",
       "DurationMax": "0.07",
@@ -86,6 +89,6 @@
     ]
    }
   ],
-  "FileHash": "{51B31CAC-D3EE-3E67-0723-61710DFF0638}"
+  "FileHash": "{A4115E9A-6FF2-5530-1AC7-AF4956C680DB}"
  }
 }

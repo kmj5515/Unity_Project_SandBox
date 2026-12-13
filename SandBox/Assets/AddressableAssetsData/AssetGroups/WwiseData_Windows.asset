@@ -35,6 +35,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb20de76a527c174ea47748ee10d2e2b
+    m_Address: Assets/WwiseData/Bank/Windows/Pasture.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e5ffa2dd0c34dc64e84595402c8c4fee
     m_Address: Assets/WwiseData/Bank/Windows/Amb_Forest.bnk
     m_ReadOnly: 0

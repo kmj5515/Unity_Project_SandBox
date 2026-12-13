@@ -47,6 +47,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Sheep_Baa",
       "GUID": "{A47FA7A8-D234-4103-A049-F9E269442194}",
       "MaxAttenuation": "25",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "25",
       "DurationType": "OneShot",
       "DurationMin": "0.6724281",
       "DurationMax": "1.0674118",
@@ -76,6 +78,6 @@
     ]
    }
   ],
-  "FileHash": "{9306D4EC-1D97-9AB0-2650-A6BD004DDA29}"
+  "FileHash": "{416051FD-D9B0-536D-7918-11B4AC31E766}"
  }
 }

@@ -557,7 +557,6 @@ public interface IAudioClient
 
 ## 부록: 미해결 / 확인 필요
 
-- **뱅크를 2026.1.4로 생성했다.** 프로젝트는 2026.1.5인데 작업 PC에 1.5 Authoring이 없어 `Pasture`를 추가할 때 1.4.9341로 재생성했다(스키마 139, 뱅크 버전 176 동일). 메타데이터 JSON에서 1.5 전용 `MaxAttenuationType`이 빠졌다. 1.5 Authoring이 생기면 한 번 다시 생성한다.
 - **소리를 귀로 확인하지 않았다.** 데모 에셋이 없는 환경에서 작업해 날씨·일시정지·실내·마을 앰비언스 믹스는 LUFS와 RTPC 커브 수치로만 맞췄다. 데모 씬에서 들어 보고 조정한다.
 - State `Season`, `Weather`는 정의만 있고 아무 소리도 바꾸지 않는다. (RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 연결됐다 — 5장, 6-1장)
 - 발소리 `Grass`·`Dirt`는 3개씩뿐이고(`Wood`·눈·젖은 땅은 8개씩), `Dirt`는 실제로 돌길(콘크리트) 소리다.
