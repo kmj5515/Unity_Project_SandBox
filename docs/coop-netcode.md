@@ -131,7 +131,7 @@ Demo (게임)                         Demo.Net (Netcode)
 |---|---|
 | 에디터 자동 시작 | `Tools/Demo/같이 하기 자동 시작 (에디터)` 체크 → Multiplayer Play Mode에서 플레이어를 켜고 Title 씬에서 Play. 메인 에디터는 방을 열고, 클론은 127.0.0.1로 참가(호스트가 늦으면 30초까지 2초 간격으로 다시 시도). 설정은 EditorPrefs라 클론도 같이 본다 |
 | 시험 씬 | `Tools/Demo/같이 하기 시험 씬 만들기` → `Assets/Scenes/CoopTest.unity`. 마을 에셋 없이 바닥·상자·계단·캡슐 플레이어로 시험 |
-| 시험 빌드 | `Tools/Demo/같이 하기 시험 빌드` → Addressables 빌드 후 `Builds/CoopTest/SandBox.exe`(개발 빌드) |
+| 시험 빌드 | `Tools/Demo/같이 하기 시험 빌드` → Addressables 빌드 후 `Builds/CoopTest/SandBox.exe`(개발 빌드). 릴리스는 `Tools/Demo/릴리스 빌드` → `Builds/Release/SandBox.exe` |
 | 명령줄 | `-coopHost` · `-coopJoin [주소]` · `-gameScene 이름` · `-coopQuitAfter 초`. 예: `SandBox.exe -coopHost -gameScene CoopTest` |
 
 창 여러 개를 띄워 확인할 것: 네 명 모두 들어오는가, 옷이 맞는가, 비가 모두에게 오는가, 양·콩이 자리가 같은가,

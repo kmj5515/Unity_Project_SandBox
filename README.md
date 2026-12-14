@@ -30,8 +30,8 @@ Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며
 3. `Tools/Demo/마을 데모 맵 생성` → `Assets/LocalContent/Village/Demo/VillageDemo.unity`가 열린다
 4. `Assets/Scenes/Title.unity`(타이틀)에서 플레이. 마을 씬을 바로 플레이해도 된다(새 게임과 같다)
 
-타이틀: 이어하기(가장 최근 저장) / 새 게임 / 불러오기 / 설정 / 종료. 설정(타이틀·일시정지 공통)은 볼륨 3종과 해상도·창 모드·수직 동기화·그래픽 품질.
-저장은 자동 저장 1칸 + 수동 3칸(`persistentDataPath/saves/*.json`)이고 플레이 시간, 옷차림, 날씨·계절·시각, 플레이어 위치·방향을 담는다.
+타이틀: 이어하기(가장 최근 저장) / 새 게임 / 불러오기 / 같이 하기 / 종료, 오른쪽 아래 아이콘으로 설정·크레딧. 설정(타이틀·일시정지 공통)은 볼륨 3종과 해상도·창 모드·수직 동기화·그래픽 품질.
+저장은 자동 저장 1칸 + 수동 3칸(`persistentDataPath/saves/*.json`, Windows는 `%USERPROFILE%/AppData/LocalLow/kmj5515/SandBox/saves`)이고 플레이 시간, 옷차림, 날씨·계절·시각, 플레이어 위치·방향을 담는다.
 일시정지 메뉴 '저장'으로 수동 저장하고, 5분마다·게임 종료 때·'타이틀로' 갈 때 자동 저장한다.
 타이틀 씬은 `Tools/Demo/타이틀 씬 만들기`로 다시 만들 수 있다(빌드 설정 맨 앞에 둔다).
 집 세 채는 문 앞에서 E로 드나든다. 카메라가 문 쪽으로 다가가며 화면이 검게 덮였다 걷히고, 실내(같은 씬의 마을 아래 방)로 옮겨진다.
@@ -65,6 +65,10 @@ Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 Wwise 엔진 테스트 5개가 시간 초과).
 
+## 빌드
+
+`Tools/Demo/릴리스 빌드` → `SandBox/Builds/Release/SandBox.exe`(디버그 키 없음), `Tools/Demo/같이 하기 시험 빌드` → `SandBox/Builds/CoopTest/SandBox.exe`(개발 빌드).
+둘 다 Addressables를 먼저 빌드하고 빌드 설정의 씬 중 있는 것만 넣는다(마을 에셋이 없으면 타이틀·CoopTest만 들어가고 '새 게임'은 CoopTest로 간다).
 빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 프로젝트 이름(날씨·일시정지·메뉴 소리), 맵. 오류가 있으면 빌드가 멈춘다.
 
 ## 음원
