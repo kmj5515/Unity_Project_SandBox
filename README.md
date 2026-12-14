@@ -55,19 +55,20 @@ Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며
 | 옷 갈아입기 | C | Y |
 | 일시정지 메뉴 (저장, 설정, 타이틀로, 종료) | Esc | Start (닫기·돌아가기 B) |
 | 메뉴 이동 / 결정 | 방향키·마우스 / Enter·클릭 | 왼쪽 스틱·십자키 / A |
-| 디버그: 로더 통계 / 날씨 관리자 | F1 / F2 (개발 빌드만) | — |
+| 날씨 관리자 (혼자·방장만, 왼쪽 아래 버튼) | F2 | — |
+| 디버그: 로더 통계 | F1 (개발 빌드만) | — |
 | 성능 HUD: 꺼짐 → 한 줄 → 전체 / 탭 넘기기 | F9 / Shift+F9 (에디터·개발 빌드만) | — |
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 689개(엔진 없이 몇 초), PlayMode 49개(UI Stack 20, 데모 11, 성능 HUD 9, 실제 Wwise 엔진 5, 같이 하기 4).
+`Window > General > Test Runner` → EditMode 690개(엔진 없이 몇 초), PlayMode 49개(UI Stack 20, 데모 11, 성능 HUD 9, 실제 Wwise 엔진 5, 같이 하기 4).
 패키지 테스트도 `testables`에 등록해 두어 함께 돈다.
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 Wwise 엔진 테스트 5개가 시간 초과).
 
 ## 빌드
 
-`Tools/Demo/릴리스 빌드` → `SandBox/Builds/Release/SandBox.exe`(디버그 키 없음), `Tools/Demo/같이 하기 시험 빌드` → `SandBox/Builds/CoopTest/SandBox.exe`(개발 빌드).
+`Tools/Demo/릴리스 빌드` → `SandBox/Builds/Release/SandBox.exe`(F1·F9 디버그 키 없음), `Tools/Demo/같이 하기 시험 빌드` → `SandBox/Builds/CoopTest/SandBox.exe`(개발 빌드).
 둘 다 Addressables를 먼저 빌드하고 빌드 설정의 씬 중 있는 것만 넣는다(마을 에셋이 없으면 타이틀·CoopTest만 들어가고 '새 게임'은 CoopTest로 간다).
 빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 프로젝트 이름(날씨·일시정지·메뉴 소리), 맵. 오류가 있으면 빌드가 멈춘다.
 
