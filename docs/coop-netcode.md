@@ -159,4 +159,4 @@ EditMode 15 + PlayMode 4 (`Demo.Net.Tests`, `Demo.Net.PlayModeTests`), 게임 �
 ## 부록: 확인하지 못한 것
 
 - 같은 PC(127.0.0.1) 밖, 실제 네트워크 지연·손실 환경에서는 시험하지 않았다.
-- 시험 빌드(exe) 여러 개로 같이 하기는 아직 다시 확인하지 않았다(최근 시험은 Multiplayer Play Mode 4명).
+- 시험 빌드(exe)는 2026-12-14에 한 PC에서 4개(`-coopHost` 1 + `-coopJoin` 3)로 접속·마을 입장·뱅크 로드까지 로그로 확인했다. 화면으로 동기화를 본 것은 Multiplayer Play Mode 4명에서다.
