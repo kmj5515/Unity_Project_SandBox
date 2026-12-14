@@ -2,8 +2,8 @@
   "dependencies": {
     "com.audiokinetic.wwise.addressables": "https://github.com/audiokinetic/WwiseUnityAddressables.git#v26.1.5",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.10",
-    "com.kmj5515.audio": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio#v1.2.0",
-    "com.kmj5515.audio.wwise": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio.wwise#v1.2.0",
+    "com.kmj5515.audio": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio#v1.3.0",
+    "com.kmj5515.audio.wwise": "https://github.com/kmj5515/unity-wwise-audio.git?path=com.kmj5515.audio.wwise#v1.3.0",
     "com.kmj5515.uistack": "https://github.com/kmj5515/unity-ui-stack.git?path=com.kmj5515.uistack#v1.0.0",
     "com.kmj5515.maptool": "https://github.com/kmj5515/unity-maptool.git#v1.2.0",
     "com.unity.addressables": "2.10.3",

@@ -55,6 +55,7 @@ namespace Demo
         private VolumeSettings volume;
         private DisplaySettings display;
         private UiSounds sounds;
+        private BackgroundMusic music;
         private SaveStore store;
         private bool leaving;
         private bool newGameArmed;
@@ -98,6 +99,7 @@ namespace Demo
             back.AddBinding("<Gamepad>/buttonEast");
             UiEventSystem.Ensure();
             sounds = UiSounds.Ensure(gameObject);
+            music = BackgroundMusic.Ensure(gameObject, BackgroundMusic.TitleEvent);
 
             // 게임에서 일시 정지한 채로 넘어왔어도 타이틀은 정상 시간으로.
             GamePause.ResumeAll();
@@ -416,6 +418,7 @@ namespace Demo
             Volume.Flush();
             // 환경음은 화면이 덮이는 동안 줄어들어 씬이 바뀌기(뱅크 해제) 전에 끝난다.
             if (ambience.IsValid) audioService?.Stop(ambience, AmbienceFadeOutMs);
+            music?.FadeOut();
             leaving = SceneTransition.Load(scene);
         }
 

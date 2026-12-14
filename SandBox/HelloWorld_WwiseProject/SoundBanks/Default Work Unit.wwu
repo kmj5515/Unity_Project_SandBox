@@ -51,6 +51,14 @@
 					<ObjectExclusionList/>
 					<GameSyncExclusionList/>
 				</SoundBank>
+				<SoundBank Name="Music" ID="{F832F16D-CA60-4BD1-9283-4BF95B1F219F}">
+					<ObjectInclusionList>
+						<ObjectRef Name="Play_Music_Title" ID="{88BC31F8-3763-4583-AF2A-3A583E4950C1}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Play_Music_Village" ID="{1714AF33-9B0B-46EA-A52E-E088F38A24CC}" WorkUnitID="{8265D3DA-5EBD-4D0C-89AF-172B087BD732}" Origin="Manual" Filter="7"/>
+					</ObjectInclusionList>
+					<ObjectExclusionList/>
+					<GameSyncExclusionList/>
+				</SoundBank>
 			</ChildrenList>
 		</WorkUnit>
 	</SoundBanks>

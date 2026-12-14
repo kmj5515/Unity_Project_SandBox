@@ -18,6 +18,8 @@ namespace AK
         static const AkUniqueID PLAY_DOOR_CLOSE = 2292458263U;
         static const AkUniqueID PLAY_DOOR_OPEN = 1660008929U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
+        static const AkUniqueID PLAY_MUSIC_TITLE = 1121121824U;
+        static const AkUniqueID PLAY_MUSIC_VILLAGE = 4125690526U;
         static const AkUniqueID PLAY_NPC_VOICE = 253233444U;
         static const AkUniqueID PLAY_SHEEP_BAA = 1014475878U;
         static const AkUniqueID PLAY_THUNDER = 3870462868U;
@@ -88,6 +90,7 @@ namespace AK
         static const AkUniqueID VOICE_PITCH = 1990005310U;
         static const AkUniqueID VOLUME_AMBIENCE = 269715282U;
         static const AkUniqueID VOLUME_MASTER = 3695994288U;
+        static const AkUniqueID VOLUME_MUSIC = 3891337659U;
         static const AkUniqueID VOLUME_SFX = 3673881719U;
         static const AkUniqueID WIND_INTENSITY = 855296609U;
     } // namespace GAME_PARAMETERS
@@ -97,6 +100,7 @@ namespace AK
         static const AkUniqueID INIT = 1355168291U;
         static const AkUniqueID AMB_FOREST = 1006024461U;
         static const AkUniqueID AMB_VILLAGE = 2699383670U;
+        static const AkUniqueID MUSIC = 3991942870U;
         static const AkUniqueID PASTURE = 1940927925U;
         static const AkUniqueID PLAYER = 1069431850U;
         static const AkUniqueID UI = 1551306167U;
@@ -107,6 +111,7 @@ namespace AK
     {
         static const AkUniqueID AMBIENCE = 85412153U;
         static const AkUniqueID MAIN_AUDIO_BUS = 2246998526U;
+        static const AkUniqueID MUSIC = 3991942870U;
         static const AkUniqueID SFX = 393239870U;
         static const AkUniqueID UI = 1551306167U;
         static const AkUniqueID WEATHER = 317282339U;

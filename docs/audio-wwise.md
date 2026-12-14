@@ -4,7 +4,7 @@
 > Wwise를 처음 만져도 읽을 수 있게 썼다. **게임 코드를 짤 때는 Wwise를 몰라도 된다**는 것이 이 설계의 핵심이다.
 
 - 패키지: `com.kmj5515.audio` (코어) + `com.kmj5515.audio.wwise` (Wwise 구현)
-- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.2.0
+- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.3.0
 - Wwise SDK 2026.1.5 Build 9357 / Unity Integration 2026.1.5.4494 / Wwise Addressables v26.1.5
 ---
 
@@ -186,7 +186,7 @@ Wwise Addressables의 로드는 비동기인데 완료 콜백이 없어서 **`Lo
 
 | 어드레서블 그룹 | 내용 |
 |---|---|
-| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk`, `Weather.bnk`, `UI.bnk`, `Pasture.bnk` |
+| `WwiseData_Windows` | `Player.bnk`, `Amb_Village.bnk`, `Amb_Forest.bnk`, `Weather.bnk`, `UI.bnk`, `Pasture.bnk`, `Music.bnk` |
 | `WwiseData_Windows_InitBank` | `Init.bnk` (버스, RTPC, State 정의) |
 
 레지스트리 에셋: `Assets/LocalContent/Village/Demo/WwiseBankRegistry.asset` (Init 제외)
@@ -295,12 +295,13 @@ Wwise에서 Aux Send는 emitter 단위이기 때문이다. 배치 도구가 둘 
 
 ## 6. 볼륨 설정
 
-`VolumeSettings`. 채널 3개(`Master`, `Ambience`, `Sfx`), 값은 **0~100 정수**.
+`VolumeSettings`. 채널 4개(`Master`, `Ambience`, `Sfx`, `Music`), 값은 **0~100 정수**. `Music`은 패키지 1.3.0에서 enum 맨 뒤에 붙였다(기존 값·저장 키 그대로).
 
 ```
 VolumeChannel.Master   → RTPC "Volume_Master"
 VolumeChannel.Ambience → RTPC "Volume_Ambience"
 VolumeChannel.Sfx      → RTPC "Volume_SFX"
+VolumeChannel.Music    → RTPC "Volume_Music"
 ```
 
 - 저장은 `IVolumeStore`. 기본 구현 `PlayerPrefsVolumeStore`의 키는 `Audio.Volume.{채널}`
@@ -308,9 +309,9 @@ VolumeChannel.Sfx      → RTPC "Volume_SFX"
 - `Set`은 clamp → 저장 → 적용 → `Changed` 이벤트 순. 같은 값이면 아무것도 하지 않는다
 - 서비스가 없어도 값 저장과 UI는 동작한다 (일시정지 메뉴가 Wwise 없이도 열린다)
 
-일시정지 메뉴(`PauseMenu`)가 `IAudioClient`로 이걸 쓴다. UI 요소명은 `volume-master`, `volume-ambience`, `volume-sfx`.
+일시정지 메뉴(`PauseMenu`)가 `IAudioClient`로 이걸 쓴다. UI 요소명은 `volume-master`, `volume-music`, `volume-ambience`, `volume-sfx`(화면 순서: 전체·음악·환경음·효과음).
 
-Wwise 쪽: RTPC 범위 0~100, 각각 `Main Audio Bus` / `Ambience` / `SFX`의 Bus Volume에 연결(0 → -96 dB, 25 → -12, 50 → -6, 100 → 0 dB).
+Wwise 쪽: RTPC 범위 0~100, 각각 `Main Audio Bus` / `Ambience` / `SFX` / `Music`의 Bus Volume에 연결(0 → -96 dB, 25 → -12, 50 → -6, 100 → 0 dB).
 
 ### 일시정지
 
@@ -319,7 +320,7 @@ Wwise 쪽: RTPC 범위 0~100, 각각 `Main Audio Bus` / `Ambience` / `SFX`의 Bu
 | 층 | 하는 일 |
 |---|---|
 | `IAudioService.SetPaused(true/false)` (패키지 1.2.0) | `PostEvent`로 낸 소리를 **멈춘 자리에서 세웠다가 이어서** 재생한다. 멈춘 동안 새로 낸 소리도 바로 멈춘 상태가 된다 |
-| RTPC `Game_Paused` 1 / 0 | Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10 dB로 낮춘다. Slew Rate 4/초라 0.25초에 걸쳐 바뀐다 |
+| RTPC `Game_Paused` 1 / 0 | Wwise에서 `SFX` 버스는 -96 dB(끔), `Ambience` 버스(날씨 포함)는 -10 dB, `Music` 버스는 -8 dB로 낮춘다. Slew Rate 4/초라 0.25초에 걸쳐 바뀐다 |
 
 일시정지를 따르지 않아야 하는 소리는 `PostEventIgnoringPause`로 낸다. 오디오 존 앰비언스(메뉴에서 볼륨을 바꾸면 바로 들려야 한다)와 메뉴 소리가 그렇다.
 볼륨 RTPC와 `Game_Paused`는 같은 버스 볼륨에 걸려 있어 둘이 더해진다. 그래서 멈춘 상태에서 볼륨을 바꿔도 바로 들린다.
@@ -373,6 +374,15 @@ Wwise 쪽: `UI` 버스(`Main Audio Bus` 바로 아래)라 일시정지 덕킹(SF
 
 타이틀 씬에도 Wwise(WwiseGlobal·부트스트랩·리스너)가 있다. 레지스트리는 커밋되는 `Assets/Demo/Audio/WwiseBankRegistry.asset`.
 `TitleMenu`가 숲 앰비언스(`Amb_Forest`)를 배경으로 틀고, 게임을 시작하면 페이드 아웃(0.3초)한 뒤 씬을 바꾼다.
+
+### 배경음악
+
+`BackgroundMusic`(IAudioClient)이 뱅크 `Music`을 잡고, 올라오면 반복곡 이벤트를 한 번 튼다. `TitleMenu`는 `Play_Music_Title`, 게임 씬(마을·CoopTest)의 `PauseMenu`는 `Play_Music_Village`로 Awake에서 붙인다.
+씬을 떠날 때(새 게임·이어하기, '타이틀로') `FadeOut`으로 0.6초에 걸쳐 줄이고 다시 틀지 않는다.
+일시정지 메뉴에서도 곡이 이어져야 하므로 `PostEventIgnoringPause`로 낸다. 멈춘 동안에는 `Game_Paused`가 `Music` 버스를 -8 dB 낮춘다. 같이 하기에서는 각자 자기 PC에서 튼다(동기화하지 않음).
+
+Wwise 쪽: `Music` 버스(`Main Audio Bus` 아래, `Volume_Music`·`Game_Paused`), 묶음 `Music`(Vorbis Quality Medium)에 반복 Sound `Music_Title`·`Music_Village`(-4 dB). 이벤트는 1.5초 페이드 인.
+음원은 `tools/music_synth.py`로 합성한 **임시곡**이다(`Originals/SFX/Music/`, 약 -16 LUFS). 다른 곡으로 바꿀 때는 같은 이름 wav로 덮어쓰고 뱅크를 다시 생성한다.
 
 ### NPC 대사 소리
 
@@ -478,7 +488,7 @@ public interface IAudioClient
 | 검사 대상 | 어디서 모으나 |
 |---|---|
 | 앰비언스 이벤트, 리버브 Aux 버스, 뱅크 | 모든 `AudioZoneProfile` 에셋 |
-| 볼륨 RTPC | `VolumeSettings`의 채널 3개 |
+| 볼륨 RTPC | `VolumeSettings`의 채널 4개 |
 | 발소리 이벤트, Switch 그룹, 기본 표면, 뱅크 | 프리팹과 씬의 `FootstepAudio` |
 | 표면 Switch 값 | 프리팹과 씬의 `FootstepSurface` (같은 오브젝트에 `FootstepAudio`가 없으면 그룹은 `Footstep_Surface`로 본다) |
 
@@ -501,7 +511,7 @@ public interface IAudioClient
 메뉴 `Tools/Audio/날씨·일시정지 이름 검사`, 빌드할 때는 빌드 씬마다 자동으로 돈다.
 
 - 대상: 씬의 `WeatherDirector`(뱅크, 이벤트 2, RTPC 6)와 `PauseMenu`(`Game_Paused`). 씬에 없으면 코드 기본값.
-- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), `DoorSounds`(`Player` 뱅크, 문 이벤트 2), `NpcVoice`(`UI` 뱅크, `Play_Npc_Voice`, `Voice_Pitch`), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`).
+- 그 뒤에 더한 것: `UiSounds`(UI 뱅크·이벤트 3), `TitleMenu`(배경 앰비언스), `ShelterAudio`(`Player_Indoor`), `DoorSounds`(`Player` 뱅크, 문 이벤트 2), `NpcVoice`(`UI` 뱅크, `Play_Npc_Voice`, `Voice_Pitch`), 목장이 있는 씬의 `PastureSounds`(뱅크 `Pasture`, `Play_Sheep_Baa`, `Bleat_Pitch`), `TitleMenu`·`PauseMenu`가 붙이는 `BackgroundMusic`(뱅크 `Music`, `Play_Music_Title`·`Play_Music_Village`).
 - 심각도는 패키지 규칙과 같다. 이벤트·뱅크가 없으면 오류(빌드 실패), RTPC·State가 없으면 경고.
 - 패키지 검증기에는 State 종류가 없어서, State 그룹과 값(`Season`·`WeatherKind` enum 이름)은 `SoundbanksInfo.json`의 `StateGroups`를 직접 읽어 검사한다(경고).
 - EditMode 테스트 `RealBanks_HaveEveryWeatherAndPauseName`이 실제 뱅크 기준으로 이름 10개와 State가 모두 있는지 확인한다.
@@ -578,7 +588,8 @@ public interface IAudioClient
 - State `Season`, `Weather`는 정의만 있고 아무 소리도 바꾸지 않는다. (RTPC `Ground_Wetness`·`Snow_Cover`·`Time_Of_Day`는 연결됐다 — 5장, 6-1장)
 - 발소리 `Grass`·`Dirt`는 3개씩뿐이고(`Wood`·눈·젖은 땅은 8개씩), `Dirt`는 실제로 돌길(콘크리트) 소리다.
 - 염소는 양 울음을 4반음 올려 쓴다. 따로 녹음한 음원이 없다.
-- 소리가 없는 동작: 옷장 열기·옷 갈아입기. 음악(BGM)도 없다.
+- 소리가 없는 동작: 옷장 열기·옷 갈아입기.
+- 배경음악 두 곡은 합성 임시곡이고 귀로 들어 보지 않았다(LUFS·피크·반복 이음매만 수치로 확인). 실내·대화 중 음악을 줄이는 처리는 없다.
 - `LoadBanksAsynchronously`(`WwiseRuntimeSettings.json`)가 Addressables 경로에 영향을 주는지 확인하지 않았다.
 - `AudioZoneProfile`의 Wwise 이름 피커는 미구현이다. 이름 오류는 검사 메뉴와 빌드 게이트로 잡는다.
 - 존 프로필이 씬의 `AudioZone`으로 구워지는 경로는 MapTool 쪽이다 — [maptool.md](maptool.md).

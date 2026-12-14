@@ -1,0 +1,67 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "3991942870",
+    "Type": "User",
+    "GUID": "{F832F16D-CA60-4BD1-9283-4BF95B1F219F}",
+    "Language": "SFX",
+    "Hash": "{64145CEA-02DA-C4D8-9284-6A5883C3053D}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Music",
+    "ShortName": "Music",
+    "Path": "Music.bnk",
+    "Media": [
+     {
+      "Id": "272609145",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Music\\Music_Village.wav",
+      "CachePath": "5A/{5A81E9F1-23F6-F305-78AB-F29C1CD6936B}.wem"
+     },
+     {
+      "Id": "576971979",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Music\\Music_Title.wav",
+      "CachePath": "00/{00FAFF90-6973-64A4-2905-713101F5B659}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1121121824",
+      "Name": "Play_Music_Title",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Music_Title",
+      "GUID": "{88BC31F8-3763-4583-AF2A-3A583E4950C1}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "576971979"
+       }
+      ]
+     },
+     {
+      "Id": "4125690526",
+      "Name": "Play_Music_Village",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Music_Village",
+      "GUID": "{1714AF33-9B0B-46EA-A52E-E088F38A24CC}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "272609145"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{3A8828FC-BF07-356F-3F34-1C0BD9FB1D7E}"
+ }
+}

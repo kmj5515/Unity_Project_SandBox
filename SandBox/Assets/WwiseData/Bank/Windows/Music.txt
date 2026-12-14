@@ -1,0 +1,8 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1121121824	Play_Music_Title			\Default Work Unit\Play_Music_Title	
+	4125690526	Play_Music_Village			\Default Work Unit\Play_Music_Village	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	272609145	Music_Village	.cache\5A\{5A81E9F1-23F6-F305-78AB-F29C1CD6936B}.wem		\Containers\Default Work Unit\Music\Music_Village		508292
+	576971979	Music_Title	.cache\00\{00FAFF90-6973-64A4-2905-713101F5B659}.wem		\Containers\Default Work Unit\Music\Music_Title		566122
+

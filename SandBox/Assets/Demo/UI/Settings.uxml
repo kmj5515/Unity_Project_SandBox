@@ -10,6 +10,11 @@
         <ui:Label name="volume-master-value" text="100%" class="pm-row__value" />
     </ui:VisualElement>
     <ui:VisualElement class="pm-row">
+        <ui:Label text="음악" class="pm-row__name" />
+        <ui:SliderInt name="volume-music" low-value="0" high-value="100" value="100" class="pm-slider" />
+        <ui:Label name="volume-music-value" text="100%" class="pm-row__value" />
+    </ui:VisualElement>
+    <ui:VisualElement class="pm-row">
         <ui:Label text="환경음" class="pm-row__name" />
         <ui:SliderInt name="volume-ambience" low-value="0" high-value="100" value="100" class="pm-slider" />
         <ui:Label name="volume-ambience-value" text="100%" class="pm-row__value" />

@@ -101,3 +101,10 @@ Kenney "RPG Audio" (www.kenney.nl/assets/rpg-audio)
   Npc_Voice_02  '오' (480/850/2500 Hz), 73 ms
   Npc_Voice_03  '에' (520/1850/2600 Hz), 77 ms
   어택 4 ms, 지수 감쇠, 끝 8 ms 페이드 아웃, 피크 0.7. NPC마다 높이는 Wwise RTPC Voice_Pitch로 바꾼다.
+
+[Music] 배경음악 임시곡 (Originals/SFX/Music) - 외부 음원 없음, numpy로 합성 (16비트 48 kHz 스테레오)
+  만든 스크립트: tools/music_synth.py (같은 결과를 다시 만든다, 난수 시드 고정)
+  Music_Title    F장조 76 BPM 16마디(50.5초). 패드(톱니 3개 디튠 + 저역 통과), 오르골 선율·분산화음, 사인 베이스
+  Music_Village  C장조 100 BPM 16마디(38.4초). 뜯는 줄(Karplus-Strong) 아르페지오, 마림바 선율, 플루트 긴 음, 셰이커·부드러운 킥
+  작은 Freeverb 잔향, 반복 이음매가 없도록 잔향 꼬리를 곡 앞에 겹쳐 넣었다. 피크 -3 dBFS, 약 -16 LUFS.
+  Wwise에서 Vorbis Quality Medium, 반복 재생. Suno 등으로 만든 곡으로 바꿀 때는 같은 이름 wav로 덮어쓰고 이 항목을 고친다.

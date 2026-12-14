@@ -762,7 +762,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{42DFF703-6D52-0C9A-34C7-0F12F0FEEE60}",
+    "Hash": "{CB3B170D-181F-BA2E-89C0-5FB970F8B56F}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -838,6 +838,13 @@
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
       "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
+      "MaxAttenuationType": "Infinite"
+     },
+     {
+      "Id": "3991942870",
+      "Name": "Music",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Music",
+      "GUID": "{A6263C99-FFEF-45DB-9FAC-0DB0D5C2C1D8}",
       "MaxAttenuationType": "Infinite"
      }
     ],
@@ -967,6 +974,15 @@
       "Name": "Volume_Master",
       "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Master",
       "GUID": "{92D39ADE-5CBE-4E90-8D79-03BB61E25FFD}",
+      "Min": "0",
+      "Max": "100",
+      "DefaultValue": "100"
+     },
+     {
+      "Id": "3891337659",
+      "Name": "Volume_Music",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Volume_Music",
+      "GUID": "{0954F005-E670-470D-9B7A-091D4426BB7E}",
       "Min": "0",
       "Max": "100",
       "DefaultValue": "100"
@@ -1353,8 +1369,64 @@
       "DefaultValue": "12"
      }
     ]
+   },
+   {
+    "Id": "3991942870",
+    "Type": "User",
+    "GUID": "{F832F16D-CA60-4BD1-9283-4BF95B1F219F}",
+    "Language": "SFX",
+    "Hash": "{64145CEA-02DA-C4D8-9284-6A5883C3053D}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Music",
+    "ShortName": "Music",
+    "Path": "Music.bnk",
+    "Media": [
+     {
+      "Id": "272609145",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Music\\Music_Village.wav",
+      "CachePath": "5A/{5A81E9F1-23F6-F305-78AB-F29C1CD6936B}.wem"
+     },
+     {
+      "Id": "576971979",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Music\\Music_Title.wav",
+      "CachePath": "00/{00FAFF90-6973-64A4-2905-713101F5B659}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1121121824",
+      "Name": "Play_Music_Title",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Music_Title",
+      "GUID": "{88BC31F8-3763-4583-AF2A-3A583E4950C1}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "576971979"
+       }
+      ]
+     },
+     {
+      "Id": "4125690526",
+      "Name": "Play_Music_Village",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Music_Village",
+      "GUID": "{1714AF33-9B0B-46EA-A52E-E088F38A24CC}",
+      "MaxAttenuationType": "Infinite",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "272609145"
+       }
+      ]
+     }
+    ]
    }
   ],
-  "FileHash": "{EC78588E-D6F2-9222-AAE6-532D6F383CD8}"
+  "FileHash": "{70C7CBFB-3C65-4F35-513A-3E57A8807E31}"
  }
 }

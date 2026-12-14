@@ -58,6 +58,7 @@ namespace Demo
         private VolumeSettings volume;
         private DisplaySettings display;
         private UiSounds sounds;
+        private BackgroundMusic music;
         private GameSaveController saves;
         private IAudioService audioService;
         private bool leaving;
@@ -85,6 +86,7 @@ namespace Demo
             GamePause.Changed += OnGamePauseChanged;
             UiEventSystem.Ensure();
             sounds = UiSounds.Ensure(gameObject);
+            music = BackgroundMusic.Ensure(gameObject, BackgroundMusic.VillageEvent); // 게임 씬 배경음악
         }
 
         // 저장 담당은 씬이 열린 직후(sceneLoaded) 만들어질 수 있어서 Start에서 잡는다.
@@ -215,6 +217,7 @@ namespace Demo
         {
             if (leaving || !CanGoToTitle) return;
             if (CanSave) saves.Autosave();
+            music?.FadeOut(); // 화면이 덮이는 동안 줄어든다
             // 화면이 다 덮인 뒤 메뉴를 닫아(→ 스택 일시정지 해제 → 시간·RTPC 복구) 떠난다(Wwise 엔진은 씬을 넘어 살아 있다).
             // 같이 하던 중이면 방을 나간다(호스트면 방이 닫히고 참가자들은 타이틀로 돌아간다).
             leaving = SceneTransition.Load(titleScene, beforeLoad: () =>

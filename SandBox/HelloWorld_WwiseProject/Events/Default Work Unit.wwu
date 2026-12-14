@@ -148,6 +148,34 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Music_Title" ID="{88BC31F8-3763-4583-AF2A-3A583E4950C1}">
+					<ChildrenList>
+						<Action Name="" ID="{AF109F31-B214-4F48-902B-C5D24BCC49C2}" ShortID="313652690">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Music_Title" ID="{3B0C8059-99E5-481E-A268-B95CEE6E6195}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Music_Village" ID="{1714AF33-9B0B-46EA-A52E-E088F38A24CC}">
+					<ChildrenList>
+						<Action Name="" ID="{0887D2A7-0271-45CD-9F35-011440AB7FF0}" ShortID="221489741">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Music_Village" ID="{F3A2CDA2-DF3B-48DE-9DDC-2334E591DC47}" WorkUnitID="{70156304-5F90-4865-9FBD-0BCFB9483B47}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

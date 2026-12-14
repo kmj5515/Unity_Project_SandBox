@@ -140,7 +140,13 @@ namespace Demo.Editor
                     else refs.AddRange(DefaultVoiceNames(where));
                 }
                 foreach (var title in root.GetComponentsInChildren<TitleMenu>(true))
+                {
                     refs.AddRange(title.AudioNames($"{scene.path} › {title.name} ({nameof(TitleMenu)})"));
+                    refs.AddRange(MusicNames(title.gameObject, BackgroundMusic.TitleEvent, scene));
+                }
+                // 배경음악은 TitleMenu·PauseMenu가 실행 중에 붙이므로, 붙어 있으면 그 값을, 없으면 붙을 이벤트를 검사한다.
+                foreach (var pause in root.GetComponentsInChildren<PauseMenu>(true))
+                    refs.AddRange(MusicNames(pause.gameObject, BackgroundMusic.VillageEvent, scene));
                 // 목장 소리는 PastureArea가 실행 중에 붙이므로, 붙어 있으면 그 값을, 없으면 기본 이름을 검사한다.
                 foreach (var pasture in root.GetComponentsInChildren<Demo.Pasture.PastureArea>(true))
                 {
@@ -180,6 +186,20 @@ namespace Demo.Editor
             refs.Add(new AudioNameReference(AudioNameKind.Rtpc, ShelterAudio.DefaultRtpc, $"{source} ({nameof(ShelterAudio)})"));
             refs.AddRange(DefaultDoorNames($"{source} ({nameof(DoorSounds)})"));
             refs.AddRange(DefaultVoiceNames($"{source} ({nameof(Demo.Pasture.NpcVoice)})"));
+            refs.AddRange(DefaultMusicNames(BackgroundMusic.TitleEvent, $"{source} ({nameof(BackgroundMusic)})"));
+            refs.AddRange(DefaultMusicNames(BackgroundMusic.VillageEvent, $"{source} ({nameof(BackgroundMusic)})"));
+        }
+
+        private static IEnumerable<AudioNameReference> MusicNames(GameObject go, string defaultEvent, Scene scene)
+        {
+            string where = $"{scene.path} › {go.name} ({nameof(BackgroundMusic)})";
+            return go.TryGetComponent<BackgroundMusic>(out var music) ? music.AudioNames(where) : DefaultMusicNames(defaultEvent, where);
+        }
+
+        private static IEnumerable<AudioNameReference> DefaultMusicNames(string eventName, string where)
+        {
+            yield return new AudioNameReference(AudioNameKind.Bank, BackgroundMusic.DefaultBank, where);
+            yield return new AudioNameReference(AudioNameKind.Event, eventName, where);
         }
 
         private static IEnumerable<AudioNameReference> DefaultVoiceNames(string where)

@@ -82,6 +82,11 @@
 						<Property Name="Min" Type="Real64" Value="-12"/>
 					</PropertyList>
 				</GameParameter>
+				<GameParameter Name="Volume_Music" ID="{0954F005-E670-470D-9B7A-091D4426BB7E}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="100"/>
+					</PropertyList>
+				</GameParameter>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

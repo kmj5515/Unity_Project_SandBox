@@ -90,6 +90,7 @@ namespace Demo
             VolumeChannel.Master => "volume-master",
             VolumeChannel.Ambience => "volume-ambience",
             VolumeChannel.Sfx => "volume-sfx",
+            VolumeChannel.Music => "volume-music",
             _ => throw new ArgumentOutOfRangeException(nameof(channel), channel, null),
         };
 

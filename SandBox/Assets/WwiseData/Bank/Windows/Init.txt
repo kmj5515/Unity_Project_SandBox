@@ -20,6 +20,7 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	3367563548	Game_Paused			\Default Work Unit\Game_Paused	
 	3673881719	Volume_SFX			\Default Work Unit\Volume_SFX	
 	3695994288	Volume_Master			\Default Work Unit\Volume_Master	
+	3891337659	Volume_Music			\Default Work Unit\Volume_Music	
 
 Audio Bus	ID	Name			Wwise Object Path	Notes
 	85412153	Ambience			\Default Work Unit\Main Audio Bus\Ambience	
@@ -27,6 +28,7 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	393239870	SFX			\Default Work Unit\Main Audio Bus\SFX	
 	1551306167	UI			\Default Work Unit\Main Audio Bus\UI	
 	2246998526	Main Audio Bus			\Default Work Unit\Main Audio Bus	
+	3991942870	Music			\Default Work Unit\Main Audio Bus\Music	
 
 Auxiliary Bus	ID	Name			Wwise Object Path	Notes
 	432743731	Reverb_Forest			\Default Work Unit\Main Audio Bus\Reverb_Forest	
