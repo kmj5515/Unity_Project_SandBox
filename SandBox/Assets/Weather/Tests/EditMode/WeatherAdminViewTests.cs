@@ -218,5 +218,14 @@ namespace Weather.Tests
                 AudioZoneDebugDraw.Visible = false;
             }
         }
+
+        [Test]
+        public void AdminPanel_HideForFollower_OnlyFollowerInReleaseBuild()
+        {
+            Assert.IsTrue(WeatherAdminPanel.HideForFollower(isFollower: true, isDebugBuild: false), "정식 빌드 참가자: 숨김");
+            Assert.IsFalse(WeatherAdminPanel.HideForFollower(isFollower: true, isDebugBuild: true), "개발 빌드 참가자: 읽기 전용으로 보임");
+            Assert.IsFalse(WeatherAdminPanel.HideForFollower(isFollower: false, isDebugBuild: false), "정식 빌드 혼자·호스트: 보임");
+            Assert.IsFalse(WeatherAdminPanel.HideForFollower(isFollower: false, isDebugBuild: true));
+        }
     }
 }

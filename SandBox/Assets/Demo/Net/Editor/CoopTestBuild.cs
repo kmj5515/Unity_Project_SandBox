@@ -14,7 +14,7 @@ namespace Demo.Net.Editor
     /// - 같이 하기 시험 빌드(개발 빌드, F1/F2/F9 디버그 키 있음): Builds/CoopTest/SandBox.exe
     ///   Tools/Demo/같이 하기 시험 빌드, 또는 -executeMethod Demo.Net.Editor.CoopTestBuild.Build
     ///   실행 예: SandBox.exe -coopHost -gameScene CoopTest / SandBox.exe -coopJoin 127.0.0.1
-    /// - 릴리스 빌드(디버그 키 없음, 배포본과 같다): Builds/Release/SandBox.exe
+    /// - 릴리스 빌드(배포본과 같다. F1/F9 디버그 키 없음, F2 날씨 관리자는 혼자·호스트만): Builds/Release/SandBox.exe
     ///   Tools/Demo/릴리스 빌드, 또는 -executeMethod Demo.Net.Editor.CoopTestBuild.BuildRelease
     /// </summary>
     public static class CoopTestBuild
