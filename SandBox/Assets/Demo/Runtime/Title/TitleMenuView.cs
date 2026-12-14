@@ -27,12 +27,15 @@ namespace Demo
 
         private const string HiddenClass = "pm-panel--hidden";
         private const string MessageInfoClass = "title-message--info";
+        public const string CornerHiddenClass = "title-corner--hidden";
 
         private readonly VisualElement root;
         private readonly Dictionary<Panel, VisualElement> panels = new();
         private readonly Button continueButton;
         private readonly Button newButton;
         private readonly Button creditsButton;
+        private readonly Button settingsButton;
+        private readonly VisualElement corner;
         private readonly Label continueDetail;
         private readonly Label message;
         private readonly ScrollView creditsScroll;
@@ -69,6 +72,10 @@ namespace Demo
             continueButton = root.Q<Button>("continue-button");
             newButton = root.Q<Button>("new-button");
             creditsButton = root.Q<Button>("credits-button");
+            settingsButton = root.Q<Button>("settings-button");
+            corner = root.Q("title-corner");
+            UiKit.IconButtons.DecorateHud(settingsButton, UiKit.UiIconKind.Gear, "설정");
+            UiKit.IconButtons.DecorateHud(creditsButton, UiKit.UiIconKind.Info, "크레딧");
             continueDetail = root.Q<Label>("continue-detail");
             message = root.Q<Label>("message");
 
@@ -145,9 +152,11 @@ namespace Demo
             foreach (var pair in panels)
                 pair.Value?.EnableInClassList(HiddenClass, pair.Key != panel);
             SetMessage(null);
+            corner?.EnableInClassList(CornerHiddenClass, panel != Panel.Main); // 구석 버튼은 메인에서만
             if (panel != Panel.Main) return;
-            // 크레딧·같이 하기에서 돌아오면 그 버튼에 포커스(패드로 다시 열기 쉽게)
+            // 크레딧·설정·같이 하기에서 돌아오면 그 버튼에 포커스(패드로 다시 열기 쉽게)
             if (previous == Panel.Credits && creditsButton != null) creditsButton.Focus();
+            else if (previous == Panel.Settings && settingsButton != null) settingsButton.Focus();
             else if (previous == Panel.Coop && coopButton != null) coopButton.Focus();
             else FocusMain();
         }

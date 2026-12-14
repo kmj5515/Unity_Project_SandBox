@@ -214,6 +214,20 @@
     color: var(--ui-warn);
 }
 
+/* 오른쪽 아래 아이콘 버튼(설정·크레딧). 버전 글자 바로 위. */
+.title-corner {
+    position: absolute;
+    right: 24px;
+    bottom: 44px;
+    flex-direction: row;
+}
+.title-corner > .ui-hud-button {
+    margin-left: 12px;
+}
+.title-corner--hidden {
+    display: none;
+}
+
 .title-version {
     position: absolute;
     right: 24px;

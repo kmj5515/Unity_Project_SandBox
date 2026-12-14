@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:Template name="Settings" src="Settings.uxml" />
     <Style src="project://database/Assets/UiKit/Runtime/UiTheme.uss" />
+    <Style src="project://database/Assets/UiKit/Runtime/IconButton.uss" />
     <Style src="PauseMenu.uss" />
     <Style src="SaveSlots.uss" />
     <Style src="Title.uss" />
@@ -19,8 +20,6 @@
                 <ui:Button name="new-button" text="새 게임" class="pm-button pm-button--gap" />
                 <ui:Button name="load-button" text="불러오기" class="pm-button pm-button--gap" />
                 <ui:Button name="coop-button" text="같이 하기" class="pm-button pm-button--gap" />
-                <ui:Button name="settings-button" text="설정" class="pm-button pm-button--gap" />
-                <ui:Button name="credits-button" text="크레딧" class="pm-button pm-button--gap" />
                 <ui:Button name="quit-button" text="종료" class="pm-button pm-button--quit pm-button--gap-large" />
             </ui:VisualElement>
 
@@ -135,6 +134,13 @@
             </ui:VisualElement>
 
             <ui:Label name="message" text="" class="title-message" />
+        </ui:VisualElement>
+
+        <!-- 오른쪽 아래 아이콘 버튼(메인 화면에서만). 모양은 UiKit HUD 버튼, 아이콘은 TitleMenuView가 붙인다.
+             메뉴 목록 뒤에 있어서 패드·방향키로 종료에서 아래로 가면 여기로 온다. -->
+        <ui:VisualElement name="title-corner" class="title-corner">
+            <ui:Button name="settings-button" text="설정" />
+            <ui:Button name="credits-button" text="크레딧" />
         </ui:VisualElement>
 
         <ui:Label name="version" text="" class="title-version" picking-mode="Ignore" />

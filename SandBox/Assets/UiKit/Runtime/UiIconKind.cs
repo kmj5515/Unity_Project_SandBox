@@ -40,5 +40,7 @@ namespace UiKit
         // HUD
         HangerShirt,
         Weather,
+        Gear,
+        Info,
     }
 }

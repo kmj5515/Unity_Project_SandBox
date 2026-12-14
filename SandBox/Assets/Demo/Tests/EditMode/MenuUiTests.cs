@@ -262,15 +262,24 @@ namespace Demo.Tests
             Assert.IsNotNull(credits);
             Assert.IsTrue(credits.ClassListContains("pm-panel--hidden"));
 
-            // 크레딧 버튼은 종료 바로 앞
+            // 설정·크레딧은 목록이 아니라 오른쪽 아래 아이콘 버튼. 종료는 목록 맨 아래에 남는다.
+            var corner = root.Q("title-corner");
             var creditsButton = root.Q<Button>("credits-button");
-            Assert.IsNotNull(creditsButton);
-            Assert.AreEqual(main.IndexOf(root.Q<Button>("quit-button")) - 1, main.IndexOf(creditsButton));
+            var settingsButton = root.Q<Button>("settings-button");
+            Assert.AreSame(corner, creditsButton.parent);
+            Assert.AreSame(corner, settingsButton.parent);
+            Assert.IsTrue(creditsButton.ClassListContains("ui-hud-button"));
+            Assert.IsTrue(settingsButton.ClassListContains("ui-hud-button"));
+            Assert.AreEqual("크레딧", creditsButton.tooltip);
+            Assert.AreEqual("설정", settingsButton.tooltip);
+            Assert.AreEqual(main.childCount - 1, main.IndexOf(root.Q<Button>("quit-button")));
+            Assert.IsFalse(corner.ClassListContains(TitleMenuView.CornerHiddenClass));
 
             view.ShowCredits();
             Assert.AreEqual(TitleMenuView.Panel.Credits, view.Current);
             Assert.IsFalse(credits.ClassListContains("pm-panel--hidden"));
             Assert.IsTrue(main.ClassListContains("pm-panel--hidden"));
+            Assert.IsTrue(corner.ClassListContains(TitleMenuView.CornerHiddenClass), "다른 화면에서는 구석 버튼을 숨긴다");
             Assert.IsNotNull(view.CreditsScroll);
             var entries = view.CreditsScroll.Query(className: TitleMenuView.CreditsEntryClass).ToList();
             Assert.IsNotEmpty(entries);
@@ -285,6 +294,7 @@ namespace Demo.Tests
             Assert.AreEqual(TitleMenuView.Panel.Main, view.Current);
             Assert.IsTrue(credits.ClassListContains("pm-panel--hidden"));
             Assert.IsFalse(main.ClassListContains("pm-panel--hidden"));
+            Assert.IsFalse(corner.ClassListContains(TitleMenuView.CornerHiddenClass));
         }
 
         [Test]

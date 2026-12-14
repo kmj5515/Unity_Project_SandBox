@@ -170,6 +170,26 @@ namespace UiKit
                     Dot(p, P(27, 28), 9f * s);
                     break;
 
+                case UiIconKind.Gear: // 톱니바퀴: 굵은 고리 + 톱니 8개
+                    p.lineWidth = 6f * s;
+                    Ring(p, P(24, 24), 11f * s);
+                    p.lineWidth = 7f * s;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        float a = i * 45f * Mathf.Deg2Rad;
+                        var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                        Polyline(p, P(24 + dir.x * 15f, 24 + dir.y * 15f), P(24 + dir.x * 18f, 24 + dir.y * 18f));
+                    }
+                    break;
+
+                case UiIconKind.Info: // 동그라미 안 i
+                    p.lineWidth = 3.5f * s;
+                    Ring(p, P(24, 24), 18f * s);
+                    Dot(p, P(24, 15), 3f * s);
+                    p.lineWidth = 4.5f * s;
+                    Polyline(p, P(24, 22), P(24, 34));
+                    break;
+
                 case UiIconKind.Shirt:
                     p.BeginPath();
                     p.MoveTo(P(17, 7));
