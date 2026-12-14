@@ -15,6 +15,7 @@ MonoBehaviour:
   banks:
   - {fileID: 11400000, guid: 290bac15bc9a4424d8c1bb157cd5896f, type: 2}
   - {fileID: 11400000, guid: 6884a4d5ecf60f849a0acddb4b344e0b, type: 2}
+  - {fileID: 11400000, guid: e52f7061bef903b40937dc1b4a54c0ea, type: 2}
   - {fileID: 11400000, guid: 8d86c1af21d095f4ca9ec640d751981d, type: 2}
   - {fileID: 11400000, guid: 64cd29aac0ccc9d4da1112cf07685234, type: 2}
   - {fileID: 11400000, guid: ac72c7676f5a6264fbb5a98b232430ff, type: 2}

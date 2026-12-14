@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 340e88283aba9d8419e749e6bfc80932
+    m_Address: Assets/WwiseData/Bank/Windows/Music.bnk
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 361dcf39d3faee94a83a09577639163e
     m_Address: Assets/WwiseData/Bank/Windows/Amb_Village.bnk
     m_ReadOnly: 0
