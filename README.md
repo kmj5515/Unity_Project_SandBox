@@ -3,6 +3,12 @@
 Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며 옷을 갈아입고 마을 사람과 이야기하고, 장소·날씨에 따라 소리가 바뀌는 작은 데모 위에서
 기반 시스템(에셋 로더, 맵 저작 도구, Wwise 사운드, UI 스택, 성능 HUD, 같이 하기 네트워크)을 설계·검증한다.
 
+![4명이 같이 하는 마을 — 호스트가 켠 비가 모든 창에 내린다](docs/images/coop-rain.jpg)
+
+| 옷 갈아입기 | 날씨 관리자 (F2, 혼자·방장만) | 집 안 — 비가 멈추고 밖에서는 안 보인다 |
+|---|---|---|
+| ![옷장](docs/images/wardrobe.jpg) | ![날씨 관리자](docs/images/weather-admin.jpg) | ![집 안](docs/images/coop-house.jpg) |
+
 | 시스템 | 위치 | 문서 |
 |---|---|---|
 | AssetLoader — Addressables 공유·지연 해제 로더 | `SandBox/Assets/AssetLoader` | [docs/asset-loader.md](docs/asset-loader.md) |
