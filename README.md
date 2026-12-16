@@ -13,7 +13,7 @@ Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며
 |---|---|---|
 | AssetLoader — Addressables 공유·지연 해제 로더 | `SandBox/Assets/AssetLoader` | [docs/asset-loader.md](docs/asset-loader.md) |
 | MapTool — 격자 기반 맵 저작 도구 | UPM `com.kmj5515.maptool` v1.2.0 | [docs/maptool.md](docs/maptool.md) |
-| Audio — Wwise 사운드 서비스, 존·발소리·볼륨·날씨 | UPM `com.kmj5515.audio(.wwise)` v1.3.0 | [docs/audio-wwise.md](docs/audio-wwise.md) |
+| Audio — Wwise 사운드 서비스, 존·발소리·볼륨·날씨 | UPM `com.kmj5515.audio(.wwise)` v1.3.1 | [docs/audio-wwise.md](docs/audio-wwise.md) |
 | UI Stack — 레이어 스택, 입력 포커스·뒤로가기·일시정지를 한곳에서 결정 | UPM `com.kmj5515.uistack` v1.0.0 | [docs/ui-stack-design.md](docs/ui-stack-design.md) |
 | PerfHud — 게임 안 성능 HUD(F9), 규칙 진단, AI 조언(선택) | `SandBox/Assets/PerfHud` | [docs/perf-hud.md](docs/perf-hud.md) |
 | 같이 하기 — Netcode for GameObjects 최대 4명, 이동은 각자·세계는 호스트 기준 | `SandBox/Assets/Demo/Net` | [docs/coop-netcode.md](docs/coop-netcode.md) |
@@ -67,7 +67,7 @@ Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며
 
 ## 테스트
 
-`Window > General > Test Runner` → EditMode 690개(엔진 없이 몇 초), PlayMode 49개(UI Stack 20, 데모 11, 성능 HUD 9, 실제 Wwise 엔진 5, 같이 하기 4).
+`Window > General > Test Runner` → EditMode 690개(엔진 없이 몇 초), PlayMode 50개(UI Stack 20, 데모 11, 성능 HUD 9, 실제 Wwise 엔진 6, 같이 하기 4).
 패키지 테스트도 `testables`에 등록해 두어 함께 돈다.
 명령줄: `Unity -batchmode -nographics -projectPath SandBox -runTests -testPlatform EditMode -testResults results.xml`
 PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWithNoGraphics`를 붙인다(없으면 batchmode에서 Wwise가 초기화되지 않아 Wwise 엔진 테스트 5개가 시간 초과).

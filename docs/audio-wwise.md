@@ -4,7 +4,7 @@
 > Wwise를 처음 만져도 읽을 수 있게 썼다. **게임 코드를 짤 때는 Wwise를 몰라도 된다**는 것이 이 설계의 핵심이다.
 
 - 패키지: `com.kmj5515.audio` (코어) + `com.kmj5515.audio.wwise` (Wwise 구현)
-- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.3.0
+- 출처: 같은 저장소 `kmj5515/unity-wwise-audio`의 두 경로, 둘 다 v1.3.1
 - Wwise SDK 2026.1.5 Build 9357 / Unity Integration 2026.1.5.4494 / Wwise Addressables v26.1.5
 ---
 
