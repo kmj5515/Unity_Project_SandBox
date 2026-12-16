@@ -54,7 +54,7 @@ namespace Demo.Pasture
             SetInputConfig(UIInputConfig.Menu);
             SetPausesGame(false);
             advance = new InputAction("DialogueNext", InputActionType.Button);
-            advance.AddBinding("<Keyboard>/e");
+            advance.AddBinding("<Keyboard>/f");
             advance.AddBinding("<Keyboard>/space");
             advance.AddBinding("<Keyboard>/enter");
             advance.AddBinding("<Gamepad>/buttonSouth");

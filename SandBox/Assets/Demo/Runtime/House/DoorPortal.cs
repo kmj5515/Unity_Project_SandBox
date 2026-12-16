@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Demo
 {
     /// <summary>
-    /// 드나들 수 있는 문 한 짝. 반경 안에 서서 E를 누르면 <see cref="Destination"/> 문의 도착 지점으로 옮겨진다.
+    /// 드나들 수 있는 문 한 짝. 반경 안에 서서 F를 누르면 <see cref="Destination"/> 문의 도착 지점으로 옮겨진다.
     /// 집 바깥 문과 실내 문이 서로를 가리키는 한 쌍으로 쓴다. 판정은 <see cref="DoorInteractor"/>가 한다.
     /// 이 오브젝트의 위치는 문 바로 앞(바닥), 앞쪽(forward)은 문에서 바깥으로 나오는 방향이다.
     /// </summary>
@@ -13,7 +13,7 @@ namespace Demo
     {
         private static readonly List<DoorPortal> active = new();
 
-        [Tooltip("E를 누르면 옮겨 갈 반대편 문")]
+        [Tooltip("F를 누르면 옮겨 갈 반대편 문")]
         [SerializeField] private DoorPortal destination;
         [Tooltip("다른 문에서 이 문으로 올 때 설 자리. 앞쪽이 바라볼 방향. 비우면 문 앞 1.5m")]
         [SerializeField] private Transform arrival;

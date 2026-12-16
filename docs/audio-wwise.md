@@ -279,7 +279,7 @@ Wwise 쪽 `Play_Footstep`은 두 개를 함께 재생한다.
 ### 문 여닫는 소리
 
 `DoorSounds`(IAudioClient)는 `DoorInteractor`가 플레이어에 붙인다. 뱅크는 발소리와 같은 `Player`다.
-E로 문을 쓰면 출발할 때 `Play_Door_Open`을 내고, 화면이 검게 덮인 동안 반대편 문 앞으로 옮긴 뒤 `Play_Door_Close`를 낸다.
+F로 문을 쓰면 출발할 때 `Play_Door_Open`을 내고, 화면이 검게 덮인 동안 반대편 문 앞으로 옮긴 뒤 `Play_Door_Close`를 낸다.
 소리는 플레이어 오브젝트에서 내므로 발소리처럼 존 리버브를 받는다. 뱅크가 로딩 중이면 건너뛰고, 없으면 로그 한 줄 뒤 꺼진다.
 
 Wwise 쪽: Random Container `Door_Open`(2개)·`Door_Close`(4개). 2D, `SFX` 버스, -3 dB, 피치 ±100센트·볼륨 ±1 dB 흔들기. 음원은 Kenney "RPG Audio"(CC0).

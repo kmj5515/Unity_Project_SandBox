@@ -16,7 +16,7 @@ namespace Demo
     }
 
     /// <summary>
-    /// 마지막으로 쓴 장치를 따라 버튼 안내("Esc 돌아가기", "[E] 들어가기")를 바꾼다.
+    /// 마지막으로 쓴 장치를 따라 버튼 안내("Esc 돌아가기", "[F] 들어가기")를 바꾼다.
     /// 키보드·마우스를 만지면 키보드 글자, 패드 버튼을 누르거나 스틱을 절반 넘게 밀면 패드 글자로 바뀐다.
     /// 센서처럼 저절로 흔들리는 값(noisy)과 작은 스틱 떨림은 무시하므로 손대지 않은 장치 때문에 깜빡이지 않는다.
     /// 플레이스테이션 패드는 □/○, 그 밖의 패드는 Xbox 배치(X/B)로 보여 준다.
@@ -49,7 +49,7 @@ namespace Demo
         {
             InputScheme.Xbox => "X",
             InputScheme.PlayStation => "□",
-            _ => "E",
+            _ => "F",
         };
 
         public static string Back() => Back(Current);

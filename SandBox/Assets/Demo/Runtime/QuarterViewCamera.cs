@@ -116,8 +116,7 @@ namespace Demo
                 distance = Mathf.Clamp(distance - stick * padZoomSpeed * Time.deltaTime, distanceRange.x, distanceRange.y);
 
             if (rotateLeft.WasPressedThisFrame()) yaw += rotateStep;
-            // 문 앞에서는 E가 "들어가기"라 회전하지 않는다(패드 RB 도 같은 액션이라 함께 쉰다).
-            if (rotateRight.WasPressedThisFrame() && !DoorInteractor.ClaimsInteractKey) yaw -= rotateStep;
+            if (rotateRight.WasPressedThisFrame()) yaw -= rotateStep;
         }
 
         private void LateUpdate()

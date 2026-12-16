@@ -38,21 +38,19 @@ namespace Demo
         private DoorLantern litLantern;
         private DoorSounds sounds;
 
-        /// <summary>안내(문 또는 NPC)가 떠 있는 동안 true. 같은 E를 쓰는 카메라 회전이 이때 쉰다.</summary>
-        public static bool ClaimsInteractKey { get; private set; }
-
         private bool Blocked => traveling || GameplayInput.IsBlocked(uiRouter);
 
-        /// <summary>지금 E로 드나들 수 있는 문. 없거나 막혀 있으면 null.</summary>
+        /// <summary>지금 F로 드나들 수 있는 문. 없거나 막혀 있으면 null.</summary>
         public DoorPortal Target => target;
 
-        /// <summary>지금 E로 말을 걸 수 있는 NPC(가까운 문이 없을 때만). 없으면 null.</summary>
+        /// <summary>지금 F로 말을 걸 수 있는 NPC(가까운 문이 없을 때만). 없으면 null.</summary>
         public NpcTalker Talker => talker;
 
         private void Awake()
         {
             interact = new InputAction("Interact", InputActionType.Button);
-            interact.AddBinding("<Keyboard>/e");
+            // E는 카메라 오른쪽 회전(Q/E)이라 겹치지 않게 F를 쓴다.
+            interact.AddBinding("<Keyboard>/f");
             interact.AddBinding("<Gamepad>/buttonWest");
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UIRouter>();
             if (prompt == null) prompt = FindAnyObjectByType<DoorPrompt>();
@@ -104,7 +102,6 @@ namespace Demo
         {
             target = door;
             talker = door != null ? null : npc;
-            ClaimsInteractKey = door != null || talker != null;
             SetLantern(door != null ? door.Lantern : null);
             if (prompt == null) return;
             if (door != null) prompt.Show(door.Prompt);
@@ -192,8 +189,5 @@ namespace Demo
             // 카메라가 새 자리로 옮긴 뒤 컷어웨이 벽을 바로 맞춰, 화면이 걷힐 때 벽이 내려가는 모습이 보이지 않게 한다.
             InteriorWall.SnapAll();
         }
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => ClaimsInteractKey = false;
     }
 }

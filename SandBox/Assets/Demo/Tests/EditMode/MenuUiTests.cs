@@ -350,7 +350,7 @@ namespace Demo.Tests
         [TearDown]
         public void TearDown() => InputPrompts.Use(saved);
 
-        [TestCase(InputScheme.KeyboardMouse, "Esc", "E")]
+        [TestCase(InputScheme.KeyboardMouse, "Esc", "F")]
         [TestCase(InputScheme.Xbox, "B", "X")]
         [TestCase(InputScheme.PlayStation, "○", "□")]
         public void Glyphs(InputScheme scheme, string back, string interact)

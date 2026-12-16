@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace Demo
 {
     /// <summary>
-    /// 문 앞에 섰을 때 화면 아래에 뜨는 "[E] 들어가기" 안내. UI 스택 밖의 작은 문서 하나다(입력을 받지 않는다).
+    /// 문 앞에 섰을 때 화면 아래에 뜨는 "[F] 들어가기" 안내. UI 스택 밖의 작은 문서 하나다(입력을 받지 않는다).
     /// 키 글자는 마지막으로 쓴 장치를 따른다(키보드 E, Xbox 패드 X, 플레이스테이션 패드 □). <see cref="InputPrompts"/>
     /// </summary>
     [RequireComponent(typeof(UIDocument))]

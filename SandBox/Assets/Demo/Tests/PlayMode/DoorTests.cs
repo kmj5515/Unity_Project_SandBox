@@ -118,7 +118,7 @@ namespace Demo.Tests
             var interactor = player.AddComponent<DoorInteractor>();
 
             yield return null; // Update 에서 문을 찾는다
-            Assert.IsTrue(DoorInteractor.ClaimsInteractKey, "문 앞에서는 E를 문이 가져간다");
+            Assert.IsNotNull(interactor.Target, "문 앞에서는 F로 쓸 문이 잡힌다");
             Assert.IsTrue(interactor.TryUseDoor());
             Assert.IsFalse(interactor.TryUseDoor(), "전환 중에는 다시 쓰지 않는다");
 

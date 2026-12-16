@@ -7,8 +7,8 @@ using Weather;
 namespace Demo.Pasture
 {
     /// <summary>
-    /// 말을 걸 수 있는 NPC. 플레이어가 radius 안에 들어오면 문과 같은 안내("[E] 뭉게와 이야기하기")가 뜨고,
-    /// E를 누르면 <see cref="NpcDialogueView"/>에 대사를 띄운다. 이야기하는 동안은 말 건 사람 쪽으로 돌아본다.
+    /// 말을 걸 수 있는 NPC. 플레이어가 radius 안에 들어오면 문과 같은 안내("[F] 뭉게와 이야기하기")가 뜨고,
+    /// F를 누르면 <see cref="NpcDialogueView"/>에 대사를 띄운다. 이야기하는 동안은 말 건 사람 쪽으로 돌아본다.
     /// 안내·키 처리는 플레이어의 <see cref="DoorInteractor"/>가 문과 함께 맡는다(같은 E, 같은 안내).
     /// 비·폭풍·눈이면 날씨 대사 한 줄을 먼저 한다(날씨가 바뀐 뒤 처음 말 걸 때 한 번).
     /// 옷장 권유(wardrobeOffer)가 있으면 늘 마지막 줄로 붙이고, 그 줄에서 넘기면 꾸미기 화면을 연다.
@@ -234,7 +234,7 @@ namespace Demo.Pasture
         /// <summary>who가 말을 건다. 대화창이 없거나 이미 다른 창이 떠 있으면 false.</summary>
         public bool Talk(Transform who)
         {
-            // 마지막 줄을 닫은 그 E로 다시 말을 걸지 않게 한다.
+            // 마지막 줄을 닫은 그 F로 다시 말을 걸지 않게 한다.
             if (talking || Time.frameCount == closedFrame) return false;
             if (dialogue == null) dialogue = FindAnyObjectByType<NpcDialogueView>();
             if (dialogue == null)
