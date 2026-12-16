@@ -9,7 +9,8 @@
         "Unity.Netcode.Editor",
         "Unity.Networking.Transport",
         "Unity.Addressables",
-        "Unity.Addressables.Editor"
+        "Unity.Addressables.Editor",
+        "AK.Wwise.Unity.API.Editor"
     ],
     "includePlatforms": [
         "Editor"

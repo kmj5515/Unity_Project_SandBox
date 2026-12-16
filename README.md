@@ -76,6 +76,7 @@ PlayMode를 명령줄로 돌릴 때는 `-nographics`를 빼고 `-wwiseEnableWith
 
 `Tools/Demo/릴리스 빌드` → `SandBox/Builds/Release/SandBox.exe`(F1·F9 디버그 키 없음), `Tools/Demo/같이 하기 시험 빌드` → `SandBox/Builds/CoopTest/SandBox.exe`(개발 빌드).
 둘 다 Addressables를 먼저 빌드하고 빌드 설정의 씬 중 있는 것만 넣는다(마을 에셋이 없으면 타이틀·CoopTest만 들어가고 '새 게임'은 CoopTest로 간다).
+릴리스 빌드에는 Wwise Release 엔진이 들어간다. 기본인 Profile 엔진은 프로파일러 연결 포트를 열어서 첫 실행 때 Windows 방화벽 창이 뜨기 때문이다. 시험 빌드와 에디터는 Profile 엔진을 그대로 쓴다.
 빌드 전에는 검증 게이트 세 개가 돈다 — Wwise 이름, 프로젝트 이름(날씨·일시정지·메뉴 소리), 맵. 오류가 있으면 빌드가 멈춘다.
 
 ## 음원
