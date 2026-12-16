@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16c92319019cc59439e2d52e71b79841, type: 3}
+  m_Name: Cliff_2
+  m_EditorClassIdentifier: MapTool.Editor::MapTool.Editor.MapObjectDefinition
+  id: village.cliff_2
+  kind: 0
+  size: {x: 14, y: 3, z: 14}
+  prefab: {fileID: 1667066036674548369, guid: 60a2e129395e02b4d8473472d11f5bb2, type: 3}
+  category: "\uC9C0\uD615"

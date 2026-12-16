@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Glasses_Round
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.glasses.round
+  slot: {fileID: 11400000, guid: 596d4ca6d0fdcdc46addddfae09fc06d, type: 2}
+  prefab:
+    m_AssetGUID: d0ee6640b5388454c897d2a6a536470f
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: 9b9378c9964afe246b667c53230be463
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels:
+  - Name: "\uD14C"
+    DefaultColor: {r: 0.41960785, g: 0.2901961, b: 0.18039216, a: 1}
+  supportsPattern: 0

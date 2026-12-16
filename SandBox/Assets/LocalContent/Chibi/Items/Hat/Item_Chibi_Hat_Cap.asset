@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Hat_Cap
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.hat.cap
+  slot: {fileID: 11400000, guid: ac8b9b2affc265941a0676b1e4073e92, type: 2}
+  prefab:
+    m_AssetGUID: c6be6b8ba1c575845b728f60f665e580
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: 1eee4e2f24e28bc40a757b0ac757abab
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels:
+  - Name: "\uBA54\uC778"
+    DefaultColor: {r: 0.94509804, g: 0.94509804, b: 0.94509804, a: 1}
+  - Name: "\uBCF4\uC870"
+    DefaultColor: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 1}
+  supportsPattern: 1

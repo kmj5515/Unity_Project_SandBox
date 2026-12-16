@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Socks_Socks
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.socks.socks
+  slot: {fileID: 11400000, guid: a5145c8ae8397704ea8af276e582c9be, type: 2}
+  prefab:
+    m_AssetGUID: 5dec99c71afbb5644bb7ef1005eb91f4
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: d3300ef1fbd738547a2b82454ab9013d
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels:
+  - Name: "\uBA54\uC778"
+    DefaultColor: {r: 1, g: 0.972549, b: 0.972549, a: 1}
+  supportsPattern: 1

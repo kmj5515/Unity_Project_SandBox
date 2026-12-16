@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Eyebrows_Default
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.eyebrows.default
+  slot: {fileID: 11400000, guid: 99592efea6e47914992df31961a94bdb, type: 2}
+  prefab:
+    m_AssetGUID: d9b08b28b13c44e4db49f9bcb3e448d9
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: a697b3e19c13e79449a1b0b21ac7e925
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels: []
+  supportsPattern: 0

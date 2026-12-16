@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b87c5d1de32fd64409d70f33a04faa76, type: 3}
+  m_Name: DressDemoSettings_Chibi
+  m_EditorClassIdentifier: AvatarDress.Demo::AvatarDress.Demo.DressDemoSettings
+  catalog: {fileID: 11400000, guid: 92a26d2bdb4734242bed61b3af232f50, type: 2}
+  slotRules: {fileID: 11400000, guid: dd3f55bc4e4be3344ad56abc651b247e, type: 2}
+  tabLayout: {fileID: 11400000, guid: 6f3d363e82934be4db39bcec83451f01, type: 2}
+  defaultLoadout:
+  - {fileID: 11400000, guid: 2f0eadfcfbc040c488a1f38864c39fb0, type: 2}
+  - {fileID: 11400000, guid: 1992431467080a34a8b0329b87f538a7, type: 2}
+  - {fileID: 11400000, guid: 426cc06f914694b4cab76a35337a6977, type: 2}
+  - {fileID: 11400000, guid: 6b183825119559248aae199112ac11d9, type: 2}
+  - {fileID: 11400000, guid: bc2641a21b97a494f8ffe881c97bee6c, type: 2}
+  - {fileID: 11400000, guid: 4964a57bd3374014bb1c4fe91d4ea10f, type: 2}
+  - {fileID: 11400000, guid: 5754be8d4f9bc1f469f391b0394dafb6, type: 2}
+  - {fileID: 11400000, guid: 2e10c79e75bdc3d4c98bebad159f13bb, type: 2}
+  palette: {fileID: 11400000, guid: 1bdf436743fd8ee4b82f1cd6afbea391, type: 2}
+  randomRules: {fileID: 11400000, guid: 0ad951ed978679141843f8e3646ff8e0, type: 2}
+  outfits: {fileID: 11400000, guid: 28635bba83fad1247b03d49eea1dddce, type: 2}

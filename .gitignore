@@ -146,12 +146,6 @@ ehthumbs.db
 Desktop.ini
 
 # ---------------------------------------------------------------------
-# 외부 에셋 파생 콘텐츠 전용 어드레서블 그룹(Chibi 콘텐츠 생성 메뉴가 만듦)
-# ---------------------------------------------------------------------
-/SandBox/[Aa]ssets/AddressableAssetsData/AssetGroups/LocalContent_*
-/SandBox/[Aa]ssets/AddressableAssetsData/AssetGroups/Schemas/LocalContent_*
-
-# ---------------------------------------------------------------------
 # Wwise 2026.1.4 — 생성 사운드뱅크·캐시·설치 부산물 제외
 #   Wwise 저작 프로젝트: /SandBox/HelloWorld_WwiseProject (Launcher 통합 기본 위치)
 # ---------------------------------------------------------------------
@@ -181,18 +175,3 @@ Desktop.ini
 /SandBox/[Aa]ssets/Wwise/**/*.dSYM.meta
 /SandBox/[Aa]ssets/Wwise/Documentation/
 /SandBox/[Aa]ssets/Wwise/Documentation.meta
-
-# ---------------------------------------------------------------------
-# 외부 에셋 (에셋스토어 라이선스: 재배포 금지)
-# ---------------------------------------------------------------------
-/SandBox/[Aa]ssets/Cookii Studio/
-/SandBox/[Aa]ssets/Cookii Studio.meta
-/SandBox/[Aa]ssets/OccaSoftware/
-/SandBox/[Aa]ssets/OccaSoftware.meta
-/SandBox/[Aa]ssets/Cozy_Sheep/
-/SandBox/[Aa]ssets/Cozy_Sheep.meta
-/SandBox/[Aa]ssets/UrsaAnimation/
-/SandBox/[Aa]ssets/UrsaAnimation.meta
-# 위 에셋을 참조하는 파생 콘텐츠(프리팹, 아이템 정의, 데모 설정)
-/SandBox/[Aa]ssets/LocalContent/
-/SandBox/[Aa]ssets/LocalContent.meta

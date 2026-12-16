@@ -1,0 +1,213 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: LocalContent_Chibi
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: LocalContent_Chibi
+  m_GUID: 39cedf2bda4601f4b94fb138ada24c54
+  m_SerializeEntries:
+  - m_GUID: 09da2cc409d0cd24f9caba42fdd40c1b
+    m_Address: chibi.hat.ribbon.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e87b60f16964b54b9f2eecfdbd95895
+    m_Address: chibi.hat.beret
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12d1bea97bcca824dbaf8395a8459f96
+    m_Address: chibi.mouth.default
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1eee4e2f24e28bc40a757b0ac757abab
+    m_Address: chibi.hat.cap.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2a206fc11cc63ad43bd6b9ac7f23ec82
+    m_Address: chibi.top.hoodie
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3043abbc046150d4b9952fee1f80ca21
+    m_Address: chibi.top.hoodie.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 366632e3c3ba10849893ecf425b4daa1
+    m_Address: chibi.hair.hairstyle_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ef55f02c86c49d4d97156d939b4bcd4
+    m_Address: chibi.accessory.headphone
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45f4c772e7901794da3ceafec54e2b67
+    m_Address: chibi.bottom.shorts
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4903a121a58408f4bbb0b07c74ac7007
+    m_Address: chibi.hat.catears
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4957bd38ef23a5b40bd27d0f9f890526
+    m_Address: chibi.hat.beret.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a97f7ff36259354b843be26a80c9dc7
+    m_Address: chibi.hat.witchhat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58f4504bcc0e9f7439678c21555cd427
+    m_Address: chibi.hair.hairstyle_2.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b6e5812cd3f6f54d82bd3f2f70faf4e
+    m_Address: chibi.hat.catears.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dec99c71afbb5644bb7ef1005eb91f4
+    m_Address: chibi.socks.socks
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ee280fa92afb1a498c3b5e57ee76c75
+    m_Address: chibi.hat.witchhat.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6151ec9c935d02c42964a77e4fbbcdac
+    m_Address: chibi.top.tshirt
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 67bfaf42d01e35642b081b9230f2ba6c
+    m_Address: chibi.hair.hairstyle_1.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6efd115f741814343ada61a7457ab443
+    m_Address: chibi.hat.flowercrown.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7838495a34bed8f4db5b25eab0a43fdb
+    m_Address: chibi.hair.hairstyle_1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fe8b27c4c1c04f4094e63a7d4630882
+    m_Address: chibi.shoes.shoes.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9a144e93d4bc112478ccdf064bac1d55
+    m_Address: chibi.bottom.skirt.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b9378c9964afe246b667c53230be463
+    m_Address: chibi.glasses.round.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ce875312559a9b429508d79612c3018
+    m_Address: chibi.bottom.skirt
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3a1ee586ed6e204f81973d36a9aad67
+    m_Address: chibi.bottom.shorts.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a697b3e19c13e79449a1b0b21ac7e925
+    m_Address: chibi.eyebrows.default.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a70392267e2542949848a475bc944545
+    m_Address: chibi.eyes.default.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b0753b0825d570441a8041bf07074b37
+    m_Address: chibi.hat.ribbon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b190da2edd805ff459d2035793946ee0
+    m_Address: chibi.hat.flowercrown
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5a89be2c03b49344832499d00f42d98
+    m_Address: chibi.shoes.shoes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd3688cc100a6554b903c29b1b27fc41
+    m_Address: chibi.eyes.default
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6be6b8ba1c575845b728f60f665e580
+    m_Address: chibi.hat.cap
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccdadfebbcb7fef4da38534c432fec87
+    m_Address: chibi.accessory.headphone.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0ee6640b5388454c897d2a6a536470f
+    m_Address: chibi.glasses.round
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3300ef1fbd738547a2b82454ab9013d
+    m_Address: chibi.socks.socks.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d9b08b28b13c44e4db49f9bcb3e448d9
+    m_Address: chibi.eyebrows.default
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9e9cf308634d1641989fac12e1c5ed2
+    m_Address: chibi.top.tshirt.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5180b2ec2f110c4094c7be68714310d
+    m_Address: chibi.mouth.default.icon
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5d56bcddbc39d5a4bb78394db6c6faa4, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 473270b1e47883d45b1f2dcc2c668d18, type: 2}
+    - {fileID: 11400000, guid: 37429f4341d4fcb47b1345722382cf64, type: 2}

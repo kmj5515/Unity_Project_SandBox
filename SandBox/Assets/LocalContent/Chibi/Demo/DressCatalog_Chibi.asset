@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b3753d7d0a126489cc99b8555e2362, type: 3}
+  m_Name: DressCatalog_Chibi
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressCatalog
+  items:
+  - {fileID: 11400000, guid: 2f0eadfcfbc040c488a1f38864c39fb0, type: 2}
+  - {fileID: 11400000, guid: 24b03c005eaca18498b698fd2c62825f, type: 2}
+  - {fileID: 11400000, guid: 96face766021e3f4fb63cc0c56d81fa9, type: 2}
+  - {fileID: 11400000, guid: 1992431467080a34a8b0329b87f538a7, type: 2}
+  - {fileID: 11400000, guid: 426cc06f914694b4cab76a35337a6977, type: 2}
+  - {fileID: 11400000, guid: 662ba4901692bd14e918a6bba958e2e7, type: 2}
+  - {fileID: 11400000, guid: 6b183825119559248aae199112ac11d9, type: 2}
+  - {fileID: 11400000, guid: bc2641a21b97a494f8ffe881c97bee6c, type: 2}
+  - {fileID: 11400000, guid: 4964a57bd3374014bb1c4fe91d4ea10f, type: 2}
+  - {fileID: 11400000, guid: 5754be8d4f9bc1f469f391b0394dafb6, type: 2}
+  - {fileID: 11400000, guid: 2e10c79e75bdc3d4c98bebad159f13bb, type: 2}
+  - {fileID: 11400000, guid: 630e1e72438f39947b38d87ab42653a9, type: 2}
+  - {fileID: 11400000, guid: f1c1e09dbd84abf4aa5111220dd1f557, type: 2}
+  - {fileID: 11400000, guid: dd372474b002da44cb3b7fc05be22e60, type: 2}
+  - {fileID: 11400000, guid: a42eb052ffe39464384f07341736fe95, type: 2}
+  - {fileID: 11400000, guid: 4bb5cdb84e2f3b842926a2358db42d59, type: 2}
+  - {fileID: 11400000, guid: 39dd513768f7e58448d958534c077bf2, type: 2}
+  - {fileID: 11400000, guid: abd57dbc50986fd4489e22b82c096e7e, type: 2}
+  - {fileID: 11400000, guid: eb0d146f0aa121f40a28eb8ebc8d5d5f, type: 2}

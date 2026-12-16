@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Eyes_Default
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.eyes.default
+  slot: {fileID: 11400000, guid: 47718f9aa7133114c8760b6521f96d60, type: 2}
+  prefab:
+    m_AssetGUID: bd3688cc100a6554b903c29b1b27fc41
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: a70392267e2542949848a475bc944545
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels: []
+  supportsPattern: 0

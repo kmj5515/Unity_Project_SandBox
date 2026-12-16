@@ -1,0 +1,473 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac129497ab7870e44b08b8caab545b66, type: 3}
+  m_Name: VillageMap
+  m_EditorClassIdentifier: MapTool.Editor::MapTool.Editor.MapAsset
+  data:
+    size: {x: 64, y: 16, z: 64}
+    grid:
+      Origin: {x: 0, y: 0, z: 0}
+      CellSize: {x: 1, y: 1, z: 1}
+    objects:
+    - instanceId: 1
+      definitionId: village.path_1
+      cell: {x: 29, y: 0, z: 0}
+      rotation: 0
+    - instanceId: 2
+      definitionId: village.path_2
+      cell: {x: 29, y: 0, z: 5}
+      rotation: 3
+    - instanceId: 3
+      definitionId: village.path_1
+      cell: {x: 29, y: 0, z: 10}
+      rotation: 0
+    - instanceId: 4
+      definitionId: village.path_2
+      cell: {x: 29, y: 0, z: 15}
+      rotation: 2
+    - instanceId: 5
+      definitionId: village.path_1
+      cell: {x: 29, y: 0, z: 20}
+      rotation: 2
+    - instanceId: 6
+      definitionId: village.path_2
+      cell: {x: 29, y: 0, z: 25}
+      rotation: 1
+    - instanceId: 7
+      definitionId: village.path_1
+      cell: {x: 29, y: 0, z: 30}
+      rotation: 0
+    - instanceId: 8
+      definitionId: village.path_2
+      cell: {x: 29, y: 0, z: 35}
+      rotation: 3
+    - instanceId: 9
+      definitionId: village.path_1
+      cell: {x: 29, y: 0, z: 40}
+      rotation: 2
+    - instanceId: 10
+      definitionId: village.path_2
+      cell: {x: 29, y: 0, z: 45}
+      rotation: 1
+    - instanceId: 11
+      definitionId: village.path_1
+      cell: {x: 4, y: 0, z: 25}
+      rotation: 2
+    - instanceId: 12
+      definitionId: village.path_2
+      cell: {x: 9, y: 0, z: 25}
+      rotation: 0
+    - instanceId: 13
+      definitionId: village.path_1
+      cell: {x: 14, y: 0, z: 25}
+      rotation: 3
+    - instanceId: 14
+      definitionId: village.path_2
+      cell: {x: 19, y: 0, z: 25}
+      rotation: 1
+    - instanceId: 15
+      definitionId: village.path_1
+      cell: {x: 24, y: 0, z: 25}
+      rotation: 3
+    - instanceId: 16
+      definitionId: village.path_1
+      cell: {x: 34, y: 0, z: 25}
+      rotation: 3
+    - instanceId: 17
+      definitionId: village.path_2
+      cell: {x: 39, y: 0, z: 25}
+      rotation: 0
+    - instanceId: 18
+      definitionId: village.path_1
+      cell: {x: 44, y: 0, z: 25}
+      rotation: 3
+    - instanceId: 19
+      definitionId: village.path_2
+      cell: {x: 49, y: 0, z: 25}
+      rotation: 3
+    - instanceId: 20
+      definitionId: village.path_1
+      cell: {x: 54, y: 0, z: 25}
+      rotation: 2
+    - instanceId: 21
+      definitionId: village.house_1
+      cell: {x: 15, y: 0, z: 9}
+      rotation: 2
+    - instanceId: 22
+      definitionId: village.house_2
+      cell: {x: 38, y: 0, z: 10}
+      rotation: 2
+    - instanceId: 23
+      definitionId: village.house_3
+      cell: {x: 13, y: 0, z: 32}
+      rotation: 3
+    - instanceId: 24
+      definitionId: village.lantern
+      cell: {x: 27, y: 0, z: 2}
+      rotation: 0
+    - instanceId: 25
+      definitionId: village.lantern
+      cell: {x: 36, y: 0, z: 2}
+      rotation: 2
+    - instanceId: 26
+      definitionId: village.lantern
+      cell: {x: 27, y: 0, z: 12}
+      rotation: 0
+    - instanceId: 27
+      definitionId: village.lantern
+      cell: {x: 36, y: 0, z: 12}
+      rotation: 2
+    - instanceId: 28
+      definitionId: village.lantern
+      cell: {x: 27, y: 0, z: 20}
+      rotation: 0
+    - instanceId: 29
+      definitionId: village.lantern
+      cell: {x: 36, y: 0, z: 20}
+      rotation: 2
+    - instanceId: 30
+      definitionId: village.lantern
+      cell: {x: 27, y: 0, z: 34}
+      rotation: 0
+    - instanceId: 31
+      definitionId: village.lantern
+      cell: {x: 36, y: 0, z: 34}
+      rotation: 2
+    - instanceId: 32
+      definitionId: village.lantern
+      cell: {x: 27, y: 0, z: 44}
+      rotation: 0
+    - instanceId: 33
+      definitionId: village.lantern
+      cell: {x: 36, y: 0, z: 45}
+      rotation: 2
+    - instanceId: 34
+      definitionId: village.fence
+      cell: {x: 12, y: 0, z: 3}
+      rotation: 0
+    - instanceId: 35
+      definitionId: village.fence
+      cell: {x: 15, y: 0, z: 3}
+      rotation: 0
+    - instanceId: 36
+      definitionId: village.fence
+      cell: {x: 18, y: 0, z: 3}
+      rotation: 0
+    - instanceId: 37
+      definitionId: village.fence
+      cell: {x: 21, y: 0, z: 3}
+      rotation: 0
+    - instanceId: 38
+      definitionId: village.fence
+      cell: {x: 24, y: 0, z: 3}
+      rotation: 0
+    - instanceId: 39
+      definitionId: village.bench
+      cell: {x: 36, y: 0, z: 31}
+      rotation: 0
+    - instanceId: 40
+      definitionId: village.bench
+      cell: {x: 24, y: 0, z: 31}
+      rotation: 0
+    - instanceId: 41
+      definitionId: village.crate
+      cell: {x: 51, y: 0, z: 9}
+      rotation: 0
+    - instanceId: 42
+      definitionId: village.crate
+      cell: {x: 52, y: 0, z: 9}
+      rotation: 0
+    - instanceId: 43
+      definitionId: village.crate
+      cell: {x: 51, y: 0, z: 10}
+      rotation: 0
+    - instanceId: 44
+      definitionId: village.crate
+      cell: {x: 52, y: 0, z: 11}
+      rotation: 0
+    - instanceId: 45
+      definitionId: village.flower_pot
+      cell: {x: 27, y: 0, z: 7}
+      rotation: 0
+    - instanceId: 46
+      definitionId: village.flower_pot
+      cell: {x: 37, y: 0, z: 22}
+      rotation: 0
+    - instanceId: 47
+      definitionId: village.flower_pot
+      cell: {x: 27, y: 0, z: 36}
+      rotation: 0
+    - instanceId: 48
+      definitionId: village.cliff_8
+      cell: {x: 10, y: 0, z: 50}
+      rotation: 3
+    - instanceId: 49
+      definitionId: village.cliff_8
+      cell: {x: 18, y: 0, z: 55}
+      rotation: 1
+    - instanceId: 50
+      definitionId: village.cliff_7
+      cell: {x: 1, y: 0, z: 56}
+      rotation: 1
+    - instanceId: 51
+      definitionId: village.tree_1
+      cell: {x: 41, y: 0, z: 47}
+      rotation: 1
+    - instanceId: 52
+      definitionId: village.tree_4
+      cell: {x: 58, y: 0, z: 40}
+      rotation: 0
+    - instanceId: 53
+      definitionId: village.pine_tree_5
+      cell: {x: 38, y: 0, z: 57}
+      rotation: 2
+    - instanceId: 54
+      definitionId: village.pine_tree_4
+      cell: {x: 59, y: 0, z: 46}
+      rotation: 3
+    - instanceId: 55
+      definitionId: village.pine_tree_2
+      cell: {x: 51, y: 0, z: 56}
+      rotation: 3
+    - instanceId: 56
+      definitionId: village.tree_7
+      cell: {x: 48, y: 0, z: 46}
+      rotation: 3
+    - instanceId: 57
+      definitionId: village.pine_tree_1
+      cell: {x: 53, y: 0, z: 33}
+      rotation: 0
+    - instanceId: 58
+      definitionId: village.pine_tree_5
+      cell: {x: 44, y: 0, z: 59}
+      rotation: 2
+    - instanceId: 59
+      definitionId: village.tree_2
+      cell: {x: 51, y: 0, z: 62}
+      rotation: 1
+    - instanceId: 60
+      definitionId: village.tree_5
+      cell: {x: 61, y: 0, z: 52}
+      rotation: 0
+    - instanceId: 61
+      definitionId: village.pine_tree_3
+      cell: {x: 44, y: 0, z: 34}
+      rotation: 2
+    - instanceId: 62
+      definitionId: village.tree_2
+      cell: {x: 45, y: 0, z: 40}
+      rotation: 0
+    - instanceId: 63
+      definitionId: village.tree_6
+      cell: {x: 52, y: 0, z: 40}
+      rotation: 0
+    - instanceId: 64
+      definitionId: village.tree_3
+      cell: {x: 61, y: 0, z: 59}
+      rotation: 1
+    - instanceId: 65
+      definitionId: village.pine_tree_5
+      cell: {x: 26, y: 0, z: 48}
+      rotation: 1
+    - instanceId: 66
+      definitionId: village.pine_tree_5
+      cell: {x: 31, y: 0, z: 52}
+      rotation: 1
+    - instanceId: 67
+      definitionId: village.pine_tree_1
+      cell: {x: 26, y: 0, z: 59}
+      rotation: 2
+    - instanceId: 68
+      definitionId: village.pine_tree_4
+      cell: {x: 17, y: 0, z: 48}
+      rotation: 2
+    - instanceId: 69
+      definitionId: village.pine_tree_5
+      cell: {x: 32, y: 0, z: 58}
+      rotation: 2
+    - instanceId: 70
+      definitionId: village.tree_6
+      cell: {x: 1, y: 0, z: 14}
+      rotation: 0
+    - instanceId: 71
+      definitionId: village.tree_4
+      cell: {x: 2, y: 0, z: 6}
+      rotation: 3
+    - instanceId: 72
+      definitionId: village.tree_6
+      cell: {x: 8, y: 0, z: 14}
+      rotation: 0
+    - instanceId: 73
+      definitionId: village.tree_5
+      cell: {x: 53, y: 0, z: 1}
+      rotation: 2
+    - instanceId: 74
+      definitionId: village.tree_2
+      cell: {x: 53, y: 0, z: 21}
+      rotation: 1
+    - instanceId: 75
+      definitionId: village.tree_2
+      cell: {x: 56, y: 0, z: 13}
+      rotation: 1
+    - instanceId: 76
+      definitionId: village.rock_4
+      cell: {x: 63, y: 0, z: 21}
+      rotation: 3
+    - instanceId: 77
+      definitionId: village.rock_4
+      cell: {x: 60, y: 0, z: 13}
+      rotation: 0
+    - instanceId: 78
+      definitionId: village.rock_2
+      cell: {x: 3, y: 0, z: 41}
+      rotation: 1
+    - instanceId: 79
+      definitionId: village.rock_1
+      cell: {x: 28, y: 0, z: 44}
+      rotation: 0
+    - instanceId: 80
+      definitionId: village.rock_4
+      cell: {x: 54, y: 0, z: 31}
+      rotation: 0
+    - instanceId: 81
+      definitionId: village.rock_4
+      cell: {x: 46, y: 0, z: 45}
+      rotation: 3
+    - instanceId: 82
+      definitionId: village.rock_3
+      cell: {x: 34, y: 0, z: 1}
+      rotation: 3
+    - instanceId: 83
+      definitionId: village.rock_1
+      cell: {x: 19, y: 0, z: 63}
+      rotation: 2
+    - instanceId: 84
+      definitionId: village.rock_2
+      cell: {x: 52, y: 0, z: 59}
+      rotation: 3
+    - instanceId: 85
+      definitionId: village.rock_2
+      cell: {x: 62, y: 0, z: 48}
+      rotation: 2
+    - instanceId: 86
+      definitionId: village.flower_3
+      cell: {x: 48, y: 0, z: 42}
+      rotation: 3
+    - instanceId: 87
+      definitionId: village.flower_1
+      cell: {x: 34, y: 0, z: 36}
+      rotation: 3
+    - instanceId: 88
+      definitionId: village.flower_4
+      cell: {x: 51, y: 0, z: 46}
+      rotation: 1
+    - instanceId: 90
+      definitionId: village.flower_4
+      cell: {x: 27, y: 0, z: 9}
+      rotation: 2
+    - instanceId: 92
+      definitionId: village.flower_5
+      cell: {x: 52, y: 0, z: 10}
+      rotation: 2
+    - instanceId: 93
+      definitionId: village.flower_1
+      cell: {x: 38, y: 0, z: 43}
+      rotation: 2
+    - instanceId: 94
+      definitionId: village.flower_4
+      cell: {x: 8, y: 0, z: 46}
+      rotation: 3
+    - instanceId: 95
+      definitionId: village.flower_5
+      cell: {x: 36, y: 0, z: 49}
+      rotation: 3
+    - instanceId: 96
+      definitionId: village.flower_2
+      cell: {x: 21, y: 0, z: 47}
+      rotation: 1
+    - instanceId: 97
+      definitionId: village.flower_2
+      cell: {x: 37, y: 0, z: 37}
+      rotation: 0
+    - instanceId: 98
+      definitionId: village.flower_1
+      cell: {x: 53, y: 0, z: 32}
+      rotation: 0
+    - instanceId: 99
+      definitionId: village.flower_3
+      cell: {x: 37, y: 0, z: 45}
+      rotation: 0
+    - instanceId: 100
+      definitionId: village.flower_5
+      cell: {x: 36, y: 0, z: 36}
+      rotation: 0
+    - instanceId: 101
+      definitionId: village.flower_2
+      cell: {x: 53, y: 0, z: 31}
+      rotation: 0
+    - instanceId: 102
+      definitionId: village.flower_4
+      cell: {x: 50, y: 0, z: 17}
+      rotation: 1
+    - instanceId: 103
+      definitionId: village.flower_3
+      cell: {x: 46, y: 0, z: 37}
+      rotation: 2
+    - instanceId: 164
+      definitionId: village.rock_1
+      cell: {x: 40, y: 0, z: 0}
+      rotation: 0
+    - instanceId: 165
+      definitionId: village.rock_1
+      cell: {x: 34, y: 0, z: 0}
+      rotation: 0
+    nextInstanceId: 166
+    zones:
+    - id: 1
+      name: "\uB9C8\uC744"
+      profileId: 82e02028e52691044958fc976402c3b2
+      priority: 0
+      boxes:
+      - min: {x: 0, y: 0, z: 0}
+        size: {x: 64, y: 16, z: 32}
+      - min: {x: 0, y: 0, z: 32}
+        size: {x: 38, y: 16, z: 18}
+    - id: 2
+      name: "\uC232"
+      profileId: 23a6bc8f37766454fa4838c55c8bdc4e
+      priority: 0
+      boxes:
+      - min: {x: 38, y: 0, z: 32}
+        size: {x: 26, y: 16, z: 32}
+      - min: {x: 0, y: 0, z: 50}
+        size: {x: 38, y: 16, z: 14}
+    - id: 3
+      name: "\uC808\uBCBD \uBA54\uC544\uB9AC"
+      profileId: 9566add7ba8b3ae43a265e93fd2459d9
+      priority: 10
+      boxes:
+      - min: {x: 0, y: 0, z: 50}
+        size: {x: 30, y: 16, z: 14}
+    nextZoneId: 4
+    scatters: []
+    nextScatterId: 1
+    spawns:
+    - id: 1
+      name: "\uB9C8\uC744 \uC785\uAD6C"
+      cell: {x: 31, y: 0, z: 14}
+      rotation: 0
+    - id: 2
+      name: "\uAD11\uC7A5"
+      cell: {x: 30, y: 0, z: 31}
+      rotation: 2
+    nextSpawnId: 3
+    defaultSpawnId: 1

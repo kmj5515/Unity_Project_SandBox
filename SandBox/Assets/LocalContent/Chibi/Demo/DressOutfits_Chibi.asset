@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cdfd296c78be2840839ac0d8f4062e0, type: 3}
+  m_Name: DressOutfits_Chibi
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressOutfitCollection
+  outfitSlots:
+  - {fileID: 11400000, guid: e2fd5f0dde0b41b46a67f28baccaea64, type: 2}
+  - {fileID: 11400000, guid: 0d5b57b80c3e9ff46bc242af85ceef74, type: 2}
+  - {fileID: 11400000, guid: 970ab9f040c9a484882e12208e16f90a, type: 2}
+  - {fileID: 11400000, guid: a5145c8ae8397704ea8af276e582c9be, type: 2}
+  - {fileID: 11400000, guid: ac8b9b2affc265941a0676b1e4073e92, type: 2}
+  - {fileID: 11400000, guid: 16a887847c8829744a5363c2ddb1fac3, type: 2}
+  - {fileID: 11400000, guid: 596d4ca6d0fdcdc46addddfae09fc06d, type: 2}
+  outfits:
+  - Name: "\uBD04 \uC18C\uD48D"
+    Description: "\uC791\uC740 \uAF43\uBB34\uB2AC \uD2F0\uC154\uCE20\uC5D0 \uAF43
+      \uD654\uAD00"
+    Photo: {fileID: 2800000, guid: 76b56aaa071390d45b528068d6ab7d08, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.tshirt
+        colors:
+        - '#FFF1C9'
+        pattern: flower_small
+        patternColor: '#EF8FB8'
+      - itemId: chibi.bottom.skirt
+        colors:
+        - '#8FC9E8'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.flowercrown
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uB9C8\uBC95 \uD559\uAD50"
+    Description: "\uB0A8\uC0C9 \uD6C4\uB4DC\uC5D0 \uC904\uBB34\uB2AC \uC591\uB9D0,
+      \uB9C8\uBC95\uC0AC \uBAA8\uC790"
+    Photo: {fileID: 2800000, guid: b4f047c649c04144fabcb7535afe1be5, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.hoodie
+        colors:
+        - '#2B3F7A'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.bottom.skirt
+        colors:
+        - '#2A2A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#2A2A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#8E62C9'
+        pattern: stripe_thin
+        patternColor: '#F4F4F4'
+      - itemId: chibi.hat.witchhat
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uACE0\uC591\uC774 \uCE74\uD398"
+    Description: "\uBB3C\uBC29\uC6B8 \uD6C4\uB4DC\uC640 \uACE0\uC591\uC774 \uADC0"
+    Photo: {fileID: 2800000, guid: 959dc61a8d3a6f64dad52b284dbe78d2, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.hoodie
+        colors:
+        - '#F4F4F4'
+        pattern: dot_small
+        patternColor: '#2A2A2E'
+      - itemId: chibi.bottom.shorts
+        colors:
+        - '#2A2A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#2A2A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.catears
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uD30C\uB9AC \uC0B0\uCC45"
+    Description: "\uAD75\uC740 \uC904\uBB34\uB2AC \uD2F0\uC154\uCE20, \uBE68\uAC04
+      \uCE58\uB9C8, \uBCA0\uB808\uBAA8"
+    Photo: {fileID: 2800000, guid: f16c2aff42b87564e893ef57fad9ad04, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.tshirt
+        colors:
+        - '#F4F4F4'
+        pattern: stripe_wide
+        patternColor: '#2B3F7A'
+      - itemId: chibi.bottom.skirt
+        colors:
+        - '#D94141'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#2A2A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.beret
+        colors: []
+        pattern: 
+        patternColor: 
+      - itemId: chibi.glasses.round
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uD558\uD2B8 \uB370\uC774\uD2B8"
+    Description: "\uD558\uD2B8\uBB34\uB2AC \uBD84\uD64D \uD2F0\uC154\uCE20\uC5D0
+      \uB9AC\uBCF8"
+    Photo: {fileID: 2800000, guid: 301cdf4af7daec942a8ef452340f0419, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.tshirt
+        colors:
+        - '#FFD3E2'
+        pattern: heart
+        patternColor: '#D94141'
+      - itemId: chibi.bottom.skirt
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#D94141'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.ribbon
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uCCB4\uD06C \uC18C\uB140"
+    Description: "\uD070 \uCCB4\uD06C \uCE58\uB9C8\uC640 \uBE68\uAC04 \uB9AC\uBCF8"
+    Photo: {fileID: 2800000, guid: b6905f127387d42489569567666c6cfa, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.tshirt
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.bottom.skirt
+        colors:
+        - '#D94141'
+        pattern: gingham_big
+        patternColor: '#F4F4F4'
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#6B4A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.ribbon
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uC6B4\uB3D9\uD558\uB294 \uB0A0"
+    Description: "\uD558\uB298\uC0C9 \uD6C4\uB4DC\uC640 \uD770 \uBAA8\uC790"
+    Photo: {fileID: 2800000, guid: d5e2bd62e25786f4c91fc1a87652354a, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.hoodie
+        colors:
+        - '#5AA9E6'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.bottom.shorts
+        colors:
+        - '#2A2A2E'
+        pattern: stripe_diagonal
+        patternColor: '#5AA9E6'
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.hat.cap
+        colors:
+        - '#F4F4F4'
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []
+  - Name: "\uB3C4\uC11C\uAD00"
+    Description: "\uACA9\uC790\uBB34\uB2AC \uD6C4\uB4DC\uC5D0 \uB3D9\uADF8\uB780
+      \uC548\uACBD"
+    Photo: {fileID: 2800000, guid: 1fa02412c85ea474095a4ec285ef0a33, type: 3}
+    Preset:
+      version: 1
+      items:
+      - itemId: chibi.top.hoodie
+        colors:
+        - '#E3CDA4'
+        pattern: grid
+        patternColor: '#6B4A2E'
+      - itemId: chibi.bottom.shorts
+        colors:
+        - '#6B4A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.shoes.shoes
+        colors:
+        - '#6B4A2E'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.socks.socks
+        colors:
+        - '#E3CDA4'
+        pattern: 
+        patternColor: 
+      - itemId: chibi.glasses.round
+        colors: []
+        pattern: 
+        patternColor: 
+      appearance:
+        colors: []
+        scales: []

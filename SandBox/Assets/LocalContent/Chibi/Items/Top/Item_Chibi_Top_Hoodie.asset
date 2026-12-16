@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Top_Hoodie
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.top.hoodie
+  slot: {fileID: 11400000, guid: e2fd5f0dde0b41b46a67f28baccaea64, type: 2}
+  prefab:
+    m_AssetGUID: 2a206fc11cc63ad43bd6b9ac7f23ec82
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts:
+  - {fileID: 11400000, guid: a45620e488289414ba97682eb27dd954, type: 2}
+  icon:
+    m_AssetGUID: 3043abbc046150d4b9952fee1f80ca21
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels:
+  - Name: "\uBA54\uC778"
+    DefaultColor: {r: 0.90588236, g: 0.654902, b: 0.8, a: 1}
+  - Name: "\uBCF4\uC870"
+    DefaultColor: {r: 0.9372549, g: 0.9372549, b: 0.9372549, a: 1}
+  - Name: "\uD3EC\uC778\uD2B8"
+    DefaultColor: {r: 0.7372549, g: 0.5254902, b: 0.6431373, a: 1}
+  supportsPattern: 1

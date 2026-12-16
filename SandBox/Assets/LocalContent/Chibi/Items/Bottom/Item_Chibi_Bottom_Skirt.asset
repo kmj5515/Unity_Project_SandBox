@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6442349053aabd847b83e0e53d4e13a4, type: 3}
+  m_Name: Item_Chibi_Bottom_Skirt
+  m_EditorClassIdentifier: AvatarDress::AvatarDress.DressItemDefinition
+  itemId: chibi.bottom.skirt
+  slot: {fileID: 11400000, guid: 0d5b57b80c3e9ff46bc242af85ceef74, type: 2}
+  prefab:
+    m_AssetGUID: 9ce875312559a9b429508d79612c3018
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  loadPriority: 0
+  tags: []
+  hidesBaseParts: []
+  icon:
+    m_AssetGUID: 9a144e93d4bc112478ccdf064bac1d55
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  colorChannels:
+  - Name: "\uBA54\uC778"
+    DefaultColor: {r: 0.05882353, g: 0.16862746, b: 0.34117648, a: 1}
+  - Name: "\uBCF4\uC870"
+    DefaultColor: {r: 1, g: 0.99215686, b: 0.99215686, a: 1}
+  supportsPattern: 1
