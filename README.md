@@ -3,7 +3,7 @@
 Unity 6 샌드박스. 쿼터뷰 마을을 최대 4명이 같이 걸어 다니며 옷을 갈아입고 마을 사람과 이야기하고, 장소·날씨에 따라 소리가 바뀌는 작은 데모 위에서
 기반 시스템(에셋 로더, 맵 저작 도구, Wwise 사운드, UI 스택, 성능 HUD, 같이 하기 네트워크)을 설계·검증한다.
 
-**다운로드 (Windows 64비트):** [SandBox_v0.1.0.zip](https://drive.google.com/file/d/1zom3HB_DupVv8oHwekiU8-r_CY-1HXVC/view?usp=drive_link) — 압축을 풀고 `SandBox.exe` 실행
+**다운로드 (Windows 64비트):** [SandBox_v1.0.0.zip](https://drive.google.com/file/d/1zom3HB_DupVv8oHwekiU8-r_CY-1HXVC/view?usp=drive_link) — 압축을 풀고 `SandBox.exe` 실행
 
 ![4명이 같이 하는 마을 — 호스트가 켠 비가 모든 창에 내린다](docs/images/coop-rain.jpg)
 
